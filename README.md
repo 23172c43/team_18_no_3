@@ -164,3 +164,36 @@ frontend/
 
 
 3. **Tránh xung đột Git cho 3 người:** Mỗi người chỉ code trong thư mục con riêng (`api/<module>/` và `src/pages/<module>/`). Chỉ có 2 file dùng chung là `App.jsx` và `sql/schema.sql`, nên chốt trước ngày đầu rồi mới tách nhánh `feature/auth`, `feature/customers`, `feature/orders-report`.
+
+---
+
+## 5. Hợp đồng kỹ thuật (đọc trước khi code)
+
+**Bắt buộc:** [docs/CONTRACT.md](docs/CONTRACT.md) — chốt sẵn thư viện nền, chuẩn JSON, HTTP code, session, route và cách gọi API ở frontend.
+
+Tóm tắt 4 quy tắc:
+
+1. Mọi API chỉ cần `require_once __DIR__ . '/../../app/common/auth.php';` — `db.php` (PDO + `session_start()`) và `response.php` tự được nạp kèm.
+2. `requireUser()` / `requireAdmin()` đã lo phần quyền và tự `exit` khi lỗi — **không** tự kiểm tra `$_SESSION` nữa.
+3. Trả dữ liệu bằng `jsonSuccess($data)`; lỗi theo trường bằng `jsonValidation(['field' => 'thông báo'])`.
+4. Frontend gọi qua `axiosClient` (đã unwrap) → `const { data } = await api.x()`; đọc lỗi validate ở `err.errors`.
+
+### Cài đặt nhanh trên máy cá nhân
+
+```bash
+cd final-api
+cp .env.example .env                       # .env bị gitignore, ai cũng phải tự tạo
+
+# Chưa có composer trong máy -> tải bản local (không cần sudo), chỉ làm 1 lần
+curl -sS https://getcomposer.org/installer -o /tmp/composer-setup.php
+/opt/lampp/bin/php /tmp/composer-setup.php --install-dir=. --filename=composer.phar
+/opt/lampp/bin/php composer.phar install   # tạo vendor/ cho PHPMailer
+
+sudo ln -sfn "$PWD" /opt/lampp/htdocs/final-api
+
+cd ../frontend && npm install && npm run dev
+```
+
+Khi dev để `MAIL_DRIVER=log` trong `.env`: email (link kích hoạt, mật khẩu reset) ghi vào `final-api/batch/log/mail.log` thay vì gửi thật.
+
+Nếu XAMPP báo session không ghi được (`/opt/lampp/temp` bị chặn quyền), `db.php` tự chuyển sang thư mục dự phòng. Muốn ép đường dẫn khác thì thêm `SESSION_SAVE_PATH=/đường/dẫn/ghi/được` vào `.env`.

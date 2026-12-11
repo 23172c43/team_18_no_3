@@ -10,3 +10,8 @@ final-api/batch/log/*
 *.log
 .DS_Store
 
+# Composer phar tải về máy (mỗi người tự tải, không commit binary 3.7MB)
+final-api/composer.phar
+# Thư mục session dự phòng khi /opt/lampp/temp không ghi được
+final-api/runtime/**
+
