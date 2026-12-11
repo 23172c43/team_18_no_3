@@ -1,0 +1,10 @@
+{
+    "name": "team18/crm-no3-api",
+    "description": "Backend PHP API for No3 Quan ly khach hang (CRM)",
+    "type": "project",
+    "require": {
+        "php": ">=8.0",
+        "phpmailer/phpmailer": "^6.9"
+    }
+}
+

@@ -1,0 +1,12 @@
+node_modules/
+final-api/vendor/
+frontend/dist/
+.env
+**/.env
+final-api/web/avatar/*
+!final-api/web/avatar/.gitkeep
+final-api/batch/log/*
+!final-api/batch/log/.gitkeep
+*.log
+.DS_Store
+
