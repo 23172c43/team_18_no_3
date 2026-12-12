@@ -130,6 +130,11 @@ test('Member 3 React foundation in Chromium', async (t) => {
       await page.locator('.crm-nav a[href="/profile"]').click();
       await page.getByRole('heading', { name: 'Hồ sơ', exact: true }).waitFor();
       assert.equal(await page.locator('.crm-nav').isVisible(), false);
+      await page.getByRole('button', { name: 'Mở menu', exact: true }).click();
+      await page.locator('.crm-nav a[href="/orders"]').focus();
+      await page.keyboard.press('Escape');
+      assert.equal(await page.locator('.crm-nav').isVisible(), false);
+      assert.equal(await page.locator('.crm-nav-toggle').evaluate((node) => node === document.activeElement), true);
       await page.locator('.crm-account summary').focus();
       await page.keyboard.press('Enter');
       await page.locator('.crm-account-menu a[href="/profile"]').waitFor();

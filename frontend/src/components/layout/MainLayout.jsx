@@ -34,6 +34,7 @@ export default function MainLayout({ publicView = false, children }) {
   const [navOpen, setNavOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const account = useRef(null);
+  const navToggle = useRef(null);
   const role = publicView ? 'public' : user?.role;
   const links = navigation[role] ?? [];
   const home = user?.role === 'admin' ? '/admin' : user?.role === 'user' ? '/home' : '/login';
@@ -52,6 +53,9 @@ export default function MainLayout({ publicView = false, children }) {
       if (account.current?.open) {
         account.current.removeAttribute('open');
         account.current.querySelector('summary')?.focus();
+      }
+      if (navToggle.current?.getAttribute('aria-expanded') === 'true') {
+        navToggle.current.focus();
       }
       setNavOpen(false);
     };
@@ -105,7 +109,7 @@ export default function MainLayout({ publicView = false, children }) {
               </div>
             </details>
           ) : <Link className="btn" to="/login">Đăng nhập</Link>}
-          <button type="button" className="btn crm-nav-toggle" aria-controls="crm-navigation"
+          <button ref={navToggle} type="button" className="btn crm-nav-toggle" aria-controls="crm-navigation"
             aria-expanded={navOpen} onClick={() => setNavOpen((open) => !open)}>
             {navOpen ? 'Đóng menu' : 'Mở menu'}
           </button>
