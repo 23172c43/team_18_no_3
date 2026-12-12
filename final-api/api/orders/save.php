@@ -121,8 +121,8 @@ try {
     }
     $code = $existing['order_code'] ?? null;
     if ($id === null) {
-        // Intentionally local: shared helper is TODO locally and origin/main
-        // uses id DESC instead of MAX suffix. Do not call that unsafe allocator.
+        // Local allocation enforces six-digit exhaustion under the user lock.
+        // Shared helper integration must preserve both guarantees (see TASK 06).
         $stmt = $pdo->prepare("SELECT COALESCE(MAX(CAST(SUBSTRING(order_code,3) AS UNSIGNED)),0)
             FROM orders WHERE user_id = :uid AND order_code REGEXP '^DH[0-9]{6}$'");
         $stmt->execute([':uid' => $uid]);

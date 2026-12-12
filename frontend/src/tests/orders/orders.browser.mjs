@@ -80,7 +80,7 @@ test('Orders frontend with mocked HTTP', async (t) => {
       await page.waitForFunction(() => new URL(location.href).searchParams.get('customer') === 'Alpha');
       await page.getByRole('table').waitFor();
       assert.equal(calls.at(-1).url.searchParams.get('customer'), 'Alpha');
-      await page.getByLabel('Số dòng mỗi trang').selectOption('20');
+      await page.getByLabel(/Số dòng mỗi trang|Hiển thị/).selectOption('20');
       await page.getByRole('table').waitFor();
       assert.equal(calls.at(-1).url.searchParams.get('page_size'), '20');
       await page.getByRole('button', { name: 'Sau ›', exact: true }).click();

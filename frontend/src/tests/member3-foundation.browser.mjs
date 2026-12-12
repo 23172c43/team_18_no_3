@@ -39,8 +39,25 @@ test('Member 3 React foundation in Chromium', async (t) => {
         options.onLogout?.();
         return route.fulfill({ status: options.logoutFails ? 500 : 200, json: { success: !options.logoutFails } });
       }
-      if (url.pathname === '/api/orders/index.php' && options.expireSession) {
+      if (url.pathname === '/api/orders/index.php' && options.expireSession && url.searchParams.has('foundation_expire')) {
         return route.fulfill({ status: 401, json: { success: false, message: 'Phiên đã hết hạn.' } });
+      }
+      // Routing/layout tests now mount real Orders/Dashboard/Profile pages.
+      // Supply their read contracts, keeping business authorization in PHP suites.
+      if (url.pathname === '/api/dashboard/reminders.php') return route.fulfill({ json: {
+        success: true, message: '', data: { summary: { need_contact_count: 0, overdue_count: 0,
+          unpaid_order_count: 0, unpaid_amount: '0' }, customers: [], orders: [] },
+      } });
+      if (url.pathname === '/api/user/profile.php') return route.fulfill({ json: { success: true, message: '', data: identity } });
+      if (url.pathname === '/api/orders/index.php') {
+        const customer = { id: 123, code: 'KH00123', name: 'Routing fixture', customer_type: 1 };
+        const data = url.searchParams.has('id') ? { order: { id: 123, order_code: 'DH000123', customer_id: 123,
+          customer_code: customer.code, customer_name: customer.name, order_date: '2026-01-01', product_name: 'Routing fixture',
+          quantity: 1, unit_price: '1000', total_amount: '1000', paid_amount: '0', payment_status: 1, note: null } }
+          : { items: url.searchParams.get('mode') === 'customers' ? [customer] : [],
+            pagination: { page: 1, page_size: 10, total: url.searchParams.get('mode') === 'customers' ? 1 : 0, total_pages: 1 },
+            totals: { total_amount: '0', paid_amount: '0', remaining_amount: '0' } };
+        return route.fulfill({ json: { success: true, message: '', data } });
       }
       throw new Error(`Unexpected API call: ${url.pathname}`);
     });
@@ -99,7 +116,7 @@ test('Member 3 React foundation in Chromium', async (t) => {
         assert.equal(new URL(page.url()).search, '?customer_id=123');
         const status = await page.evaluate(async () => {
           const { default: client } = await import('/src/api/axiosClient.js');
-          try { await client.get('/api/orders/index.php'); } catch (error) { return error.status; }
+          try { await client.get('/api/orders/index.php?foundation_expire=1'); } catch (error) { return error.status; }
         });
         assert.equal(status, 401);
         await page.waitForURL('**/login');
@@ -194,13 +211,17 @@ test('Member 3 React foundation in Chromium', async (t) => {
     await t.test('styles integrate actual member2 components from origin/main without merging', async () => {
       const page = await pageFor(user);
       const ref = process.env.CRM_MEMBER2_REF ?? 'origin/main';
+      // Resolve the app's React instance even with a temporary Vite cacheDir.
+      const transformedAuth = await (await fetch(`${baseURL}/src/context/AuthContext.jsx`)).text();
+      const reactURL = transformedAuth.match(/from\s+["']([^"']*\/react\.js(?:\?[^"']*)?)["']/)?.[1];
+      assert.ok(reactURL, 'Vite exposes the actual optimized React module URL');
       for (const name of ['ConfirmDialog', 'ImageModal', 'Pagination']) {
         const source = execFileSync('git', ['show', `${ref}:frontend/src/components/common/${name}.jsx`], { encoding: 'utf8' });
         const { code } = transformSync(source, { loader: 'jsx', format: 'esm', jsxFactory: 'React.createElement',
-          banner: 'import React from "/node_modules/.vite/deps/react.js";' });
+          banner: `import React from ${JSON.stringify(reactURL)};` });
         await page.route(`${baseURL}/__member2/${name}.js`, (route) => route.fulfill({ contentType: 'application/javascript', body: code }));
       }
-      const fixture = `import React from '/node_modules/.vite/deps/react.js';
+      const fixture = `import React from ${JSON.stringify(reactURL)};
         import ConfirmDialog from '/__member2/ConfirmDialog.js';
         import ImageModal from '/__member2/ImageModal.js';
         import Pagination from '/__member2/Pagination.js';

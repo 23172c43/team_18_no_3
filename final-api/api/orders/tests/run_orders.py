@@ -9,6 +9,7 @@ import concurrent.futures
 import datetime as dt
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import socket
@@ -365,6 +366,18 @@ class OrdersHTTP(unittest.TestCase):
                         "SELECT trx_mysql_thread_id,trx_state,trx_query FROM information_schema.INNODB_TRX").splitlines() if line]
                     waiters = len({row[0] for row in rows if len(row) == 3 and row[1] == "LOCK WAIT"
                                    and "SELECT id, status FROM users" in row[2] and "FOR UPDATE" in row[2]})
+                    if waiters < 2:
+                        # MariaDB's information_schema transaction cache can omit
+                        # a waiter. Cross-check the live engine monitor without
+                        # relaxing the requirement for two distinct locked reads.
+                        engine = ENV.mysql('SHOW ENGINE INNODB STATUS').replace('\\n', '\n')
+                        thread_ids = {row[0] for row in rows if len(row) == 3 and row[1] == 'LOCK WAIT'
+                                      and 'SELECT id, status FROM users' in row[2] and 'FOR UPDATE' in row[2]}
+                        for block in engine.split('---TRANSACTION')[1:]:
+                            thread = re.search(r'(?:MySQL|MariaDB) thread id (\d+)', block)
+                            if thread and 'LOCK WAIT' in block and 'SELECT id, status FROM users' in block and 'FOR UPDATE' in block:
+                                thread_ids.add(thread.group(1))
+                        waiters = len(thread_ids)
                     if waiters >= 2:
                         break
                     time.sleep(0.05)
