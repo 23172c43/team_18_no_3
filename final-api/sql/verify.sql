@@ -34,6 +34,7 @@ BEGIN
         RESIGNAL;
     END;
     CALL task01a_assert(DATABASE() LIKE 'crm\_no3\_task01a\_test%', 'disposable test database guard');
+    CALL task01a_assert(@@foreign_key_checks = 1, 'foreign key checks enabled');
     START TRANSACTION;
     CALL task01a_assert((SELECT COUNT(*) FROM information_schema.tables
         WHERE table_schema = DATABASE() AND table_type = 'BASE TABLE') = 5, 'exactly five tables');
@@ -53,6 +54,14 @@ BEGIN
         'tenant one has all payment statuses');
     CALL task01a_assert((SELECT COUNT(DISTINCT DATE_FORMAT(order_date, '%Y-%m')) FROM orders
         WHERE user_id = 1) = 6, 'six months of orders');
+    CALL task01a_assert((SELECT COUNT(*) FROM orders WHERE order_date > CURDATE()) = 0,
+        'seed order dates are not in the future');
+    CALL task01a_assert((SELECT COUNT(*) FROM customer_activities WHERE activity_at > NOW()) = 0,
+        'seed activity times are not in the future');
+    CALL task01a_assert((SELECT COUNT(*) FROM customers WHERE
+        (customer_type=1 AND converted_at IS NOT NULL)
+        OR (customer_type=2 AND (converted_at IS NULL OR converted_at < created OR converted_at > NOW()))) = 0,
+        'seed conversion dates agree with type and creation time');
     CALL task01a_assert((SELECT SUM(total_amount) FROM orders WHERE user_id = 1 AND payment_status <> 4)
         = 13100000, 'tenant one revenue excludes cancelled order');
     CALL task01a_assert((SELECT SUM(paid_amount) FROM orders WHERE user_id = 1) = 9600000,
@@ -94,6 +103,10 @@ BEGIN
     CALL task01a_reject('UPDATE orders SET user_id = 2 WHERE id = 3', 1452);
     CALL task01a_reject('UPDATE customer_activities SET customer_id = 5 WHERE id = 1', 1452);
     CALL task01a_reject('UPDATE customer_activities SET user_id = 2 WHERE id = 1', 1452);
+    CALL task01a_reject('INSERT INTO orders (user_id,customer_id,order_code,order_date,product_name,quantity,unit_price,total_amount) VALUES (1,5,''REVIEW-CROSS'',CURDATE(),''Cross owner'',1,1,1)', 1452);
+    CALL task01a_reject('INSERT INTO customer_activities (user_id,customer_id,activity_type,activity_at,content) VALUES (1,5,1,NOW(),''Cross owner'')', 1452);
+    CALL task01a_reject('UPDATE orders SET customer_id = NULL WHERE id = 1', 1048);
+    CALL task01a_reject('UPDATE customer_activities SET user_id = NULL WHERE id = 1', 1048);
     CALL task01a_reject('UPDATE customers SET user_id = 999999 WHERE id = 4', 1452);
     CALL task01a_reject('UPDATE orders SET customer_id = 999999 WHERE id = 1', 1452);
     CALL task01a_reject('UPDATE customer_activities SET customer_id = 999999 WHERE id = 1', 1452);
@@ -142,6 +155,10 @@ BEGIN
     CALL task01a_assert((SELECT COUNT(*) FROM customers)=7 AND (SELECT COUNT(*) FROM orders)=8
         AND (SELECT COUNT(*) FROM customer_activities)=5 AND (SELECT COUNT(*) FROM users)=4,
         'test mutations rolled back');
+    CALL task01a_assert((SELECT total_amount FROM orders WHERE id=5)=1500000
+        AND (SELECT status FROM users WHERE id=3)=0
+        AND (SELECT customer_type FROM customers WHERE id=3)=2,
+        'rollback restored modified values as well as counts');
 END$$
 DELIMITER ;
 CALL task01a_verify();

@@ -9,6 +9,12 @@ Dùng database mới, tên chưa tồn tại. Không import vào database đang 
 Các file không chứa DROP TABLE, TRUNCATE, reset database hoặc tắt FK. Schema dùng
 DDL có implicit commit; nếu import lỗi, dừng và kiểm tra, không chạy tiếp seed.
 Seed không idempotent: chạy lần hai sẽ báo trùng khóa, không ghi đè dữ liệu.
+Seed dùng procedure tạm `task01a_seed` với EXIT HANDLER: lỗi SQL khi INSERT sẽ
+ROLLBACK rồi RESIGNAL, nên trình import tiếp tục sau lỗi cũng không COMMIT dữ
+liệu một phần. Procedure chỉ phục vụ import, được xóa khi chạy thành công, không
+thêm bảng vào mô hình. Cần quyền CREATE ROUTINE / EXECUTE / ALTER ROUTINE cho cả
+seed lẫn verify. Nếu client dừng ngay khi CALL lỗi, procedure có thể còn trong
+database thử; chọn database mới cho lần import tiếp theo.
 
 Ví dụ mở CLI XAMPP từ thư mục repository (thay đường dẫn executable nếu cần):
 
@@ -120,7 +126,7 @@ Database kiểm thử hoàn chỉnh: `crm_no3_task01a_test_final_20261212`.
 - Import schema vào database mới: exit 0; đủ năm bảng.
 - Import seed hoàn chỉnh trực tiếp, không truyền tham số hay sửa nội dung: exit 0;
   counts 1 / 4 / 7 / 5 / 8 như trên; FK checks bật, strict SQL mode bật.
-- `verify.sql`: **69 assertion PASS**, gồm FK chéo tenant/orphan, unique trong
+- `verify.sql` ban đầu: **69 assertion PASS**, gồm FK chéo tenant/orphan, unique trong
   owner và lặp giữa owner, nhiều NULL, từ chối chuỗi rỗng, trạng thái, CHECK tiền,
   số lớn DECIMAL chính xác, xóa RESTRICT/CASCADE, kích hoạt xóa token, rollback.
 - SELECT nghiệp vụ tenant 1: doanh thu **13.100.000**, đã thu **9.600.000**, còn
@@ -135,3 +141,86 @@ chuyển Lead/cập nhật hẹn (các API liên quan hiện còn TODO); MySQL s
 SQL test chỉ xác minh dữ liệu/ràng buộc và các thao tác DB, không tuyên bố các
 luồng API đã PASS. Không còn câu hỏi thiết kế DB chờ xác nhận; phụ thuộc tích hợp
 là code login admin dùng bcrypt đã chốt và các API thực hiện transaction đúng đặc tả.
+
+## SELF-REVIEW TASK 01A
+
+Kết quả sau sửa: **PASS**, không còn lỗi blocking trong phạm vi DB. Chỉ sửa
+`seed.sql`, `verify.sql`, tài liệu này; schema giữ nguyên. Hai commit ban đầu
+`4fddad4`, `1a9b579` chỉ thay đổi bốn file trong `final-api/sql/`.
+
+**Blocking đã sửa — seed có thể commit một phần nếu importer tiếp tục sau lỗi.**
+Đã tái hiện trên bản cũ bằng trigger chủ động báo lỗi khi INSERT orders: chạy
+importer tiếp tục sau lỗi để mô phỏng SOURCE tương tác, counts còn
+`1 / 4 / 7 / 5 / 0`. START TRANSACTION đơn thuần không tự rollback mọi lỗi
+statement; COMMIT phía sau vẫn có thể ghi các statement đã thành công. Bản mới
+đưa toàn bộ INSERT vào procedure có EXIT HANDLER ROLLBACK + RESIGNAL; COMMIT
+chỉ chạy khi mọi INSERT thành công.
+
+**Nonblocking đã cải thiện — thiếu một số phép kiểm tra hồi quy.** Verify ban đầu
+có điều kiện thật và SIGNAL khi sai, không chỉ in PASS; tuy nhiên thiếu thử INSERT
+chéo owner và kiểm tra giá trị sau rollback. Đã thêm các trường hợp đó, kiểm tra
+FK được bật, NOT NULL, thời gian seed và ngày chuyển đổi. Hiện có **78 assertion**.
+
+Đối chiếu trực tiếp mục DB: 55/55 trường khớp metadata thực tế về tên, kiểu,
+nullable/default, AUTO_INCREMENT và ON UPDATE. Các default số được nêu trong
+đặc tả đều khớp: admin.actived_flag=1, users.status=0/reset_requested=0,
+customers.customer_type=1, orders.payment_status=1/paid_amount=0. `id` là
+AUTO_INCREMENT bắt đầu từ 1, không phải DEFAULT 1 lặp cho mọi dòng. Default khác
+(CURRENT_TIMESTAMP, avatar rỗng, nullable NULL) là lựa chọn hỗ trợ API, vì đặc tả
+không quy định default cho những ô này.
+
+| Bảng | Trường nullable (các trường còn lại NOT NULL) |
+|---|---|
+| admins | reset_password_token |
+| users | activation_token, token_expired, last_login, reset_requested_at |
+| customers | email, phone, facebook_url, note, next_contact_at, converted_at |
+| customer_activities | next_contact_at |
+| orders | note |
+
+Metadata thực tế có 5 PK, 5 FK, 15 CHECK và 23 index (gồm PK/UNIQUE). Đã kiểm tra
+thứ tự cột trong từng index, đặc biệt FK kép tham chiếu đúng
+`customers(user_id,id)`, RESTRICT/CASCADE như mô tả phía trên. Các ràng buộc bắt
+buộc ở DB giữ đúng mô hình; định dạng email/Facebook, tên/nội dung không rỗng,
+ngày không ở tương lai, chuẩn hóa liên hệ và transaction chuyển Lead/cập nhật
+hẹn vẫn là validation/nghiệp vụ phía API theo đặc tả, không có trigger tự xử lý.
+
+Bằng chứng chạy lại trên MariaDB 10.4.32, cùng instance tạm cổng 13316:
+
+- Database mới `crm_no3_task01a_test_review_fixed`: import schema/seed exit 0,
+  counts `1 / 4 / 7 / 5 / 8`; verify exit 0, **78 PASS**, không còn routine tạm.
+- Cố ý thay kỳ vọng doanh thu 13100000 thành 13100001 trong bản test chỉ nằm
+  trong bộ nhớ: exit 1, lỗi 1644. Chứng minh assertion không in PASS vô điều kiện.
+- Bỏ guard FK chỉ trong bản test trong bộ nhớ và tắt kiểm tra FK trong session:
+  thao tác chéo owner không bị chặn, helper lập tức báo lỗi 1644
+  `reject errno 1452`, rollback giữ counts gốc. Không sửa schema hay file verify
+  được commit để làm phép thử này.
+- Bản seed mới với trigger lỗi ở orders: cả importer dừng lẫn tiếp tục sau lỗi
+  đều để counts `0 / 0 / 0 / 0 / 0`, kiểm tra bằng kết nối mới sau khi import.
+- DB thử có sẵn một user: lỗi trùng user sau INSERT admin rollback admin, giữ
+  nguyên user/mật khẩu có sẵn; counts `0 / 1 / 0 / 0 / 0`.
+- PHP xác minh lại hash đọc từ DB: admin và bốn users đúng mật khẩu demo, sai
+  mật khẩu bị từ chối. `login.php` hiện vẫn TODO nên chưa test được endpoint.
+
+Tái lập phép thử lỗi seed (chỉ trong database kiểm thử mới đã import schema,
+chưa import seed): tạo trigger dưới đây rồi import seed. Phải thấy lỗi
+`review injected order failure`; kết nối lại để kiểm tra năm bảng đều rỗng.
+`--force` chỉ dùng trong kiểm thử lỗi có chủ đích này, không dùng để import thật.
+
+```sql
+CREATE TRIGGER review_fail_order BEFORE INSERT ON orders
+FOR EACH ROW SIGNAL SQLSTATE '45000'
+SET MESSAGE_TEXT = 'review injected order failure';
+```
+
+Điểm cần nhóm trưởng phối hợp (nonblocking cho TASK 01A):
+
+- Hiện đặc tả vẫn ghi admin dùng “cơ chế cũ”; xác nhận bcrypt trong phiên trước
+  được ghi tại đây. `login.php` cần tìm users trước, rồi admins có actived_flag=1,
+  dùng password_verify; mọi hash admin được tạo mới phải vừa VARCHAR(64).
+- TASK_ASSIGNMENT mục 3.2.7 ghi reset_requested=1 sau admin reset, nhưng đặc tả
+  No2 yêu cầu reset_requested=0 khi reset thành công. Cần thống nhất tài liệu và
+  code theo đặc tả; schema/seed không thay đổi ý nghĩa cờ này.
+- Cần kiểm thử tích hợp API khi login/activation/reset và transaction chuyển Lead,
+  cập nhật hẹn đã triển khai. MySQL server độc lập vẫn chưa được chạy thử.
+
+TASK 01A đủ điều kiện chuyển sang TASK 01B; vòng review này không triển khai 01B.
