@@ -5,6 +5,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
+import { execFileSync } from 'node:child_process';
+import { transformSync } from 'esbuild';
 
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE
   ? pathToFileURL(process.env.PLAYWRIGHT_MODULE).href : 'playwright-core');
@@ -15,11 +17,17 @@ const admin = { id: 1, login_id: 'admin-test', role: 'admin' };
 test('Member 3 React foundation in Chromium', async (t) => {
   const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_EXECUTABLE });
   const errors = [];
+  const consoleErrors = [];
   async function pageFor(identity, options = {}) {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await context.newPage();
     page.setDefaultTimeout(8000);
     page.on('pageerror', (error) => errors.push(error.message));
+    page.on('console', (message) => {
+      // 401/404/500 are deliberate HTTP fixtures below. React/import/runtime
+      // errors must still fail the suite; expected HTTP resource logs are omitted.
+      if (message.type() === 'error' && !/^Failed to load resource:/.test(message.text())) consoleErrors.push(message.text());
+    });
     await page.route(`${baseURL}/api/**`, async (route) => {
       const url = new URL(route.request().url());
       if (url.pathname === '/api/auth/me.php') {
@@ -30,6 +38,9 @@ test('Member 3 React foundation in Chromium', async (t) => {
         assert.equal(route.request().method(), 'POST');
         options.onLogout?.();
         return route.fulfill({ status: options.logoutFails ? 500 : 200, json: { success: !options.logoutFails } });
+      }
+      if (url.pathname === '/api/orders/index.php' && options.expireSession) {
+        return route.fulfill({ status: 401, json: { success: false, message: 'Phiên đã hết hạn.' } });
       }
       throw new Error(`Unexpected API call: ${url.pathname}`);
     });
@@ -49,6 +60,7 @@ test('Member 3 React foundation in Chromium', async (t) => {
           ['/activate?token=demo', 'Kích hoạt email'], ['/forgot-password', 'Quên mật khẩu']]) {
           await visit(page, path, title);
           assert.equal(new URL(page.url()).pathname, path.split('?')[0]);
+          assert.equal(new URL(page.url()).search, path.includes('?') ? `?${path.split('?')[1]}` : '');
         }
       } finally { release(); await page.context().close(); }
     });
@@ -67,8 +79,35 @@ test('Member 3 React foundation in Chromium', async (t) => {
       await visit(page, '/customers?need_contact=1', 'Khách hàng');
       assert.equal(await page.locator('.crm-nav a[aria-current="page"]').textContent(), 'Khách hàng');
       assert.equal(await page.locator('.crm-nav a').count(), 5);
+      await visit(page, '/orders?payment_status=1,2', 'Đơn hàng');
+      assert.equal(new URL(page.url()).searchParams.get('payment_status'), '1,2');
       await visit(page, '/not-a-route', 'Không tìm thấy trang');
       await page.context().close();
+    });
+
+    await t.test('protected routes wait for session restoration; business 401 expires the UI session', async () => {
+      let release;
+      const meGate = new Promise((resolve) => { release = resolve; });
+      const page = await pageFor(user, { meGate, expireSession: true });
+      try {
+        await page.goto(`${baseURL}/orders/new?customer_id=123`);
+        await page.locator('.page-loading').waitFor();
+        assert.equal(new URL(page.url()).pathname, '/orders/new');
+        assert.equal(await page.getByRole('heading', { name: 'Thêm đơn hàng' }).count(), 0);
+        release();
+        await page.getByRole('heading', { name: 'Thêm đơn hàng' }).waitFor();
+        assert.equal(new URL(page.url()).search, '?customer_id=123');
+        const status = await page.evaluate(async () => {
+          const { default: client } = await import('/src/api/axiosClient.js');
+          try { await client.get('/api/orders/index.php'); } catch (error) { return error.status; }
+        });
+        assert.equal(status, 401);
+        await page.waitForURL('**/login');
+        await page.getByRole('heading', { name: 'Đăng nhập', exact: true }).waitFor();
+        // Follow-up for the auth owner: ProtectedRoute currently stores pathname
+        // only in state.from. It does not preserve search for post-login return.
+        t.diagnostic(`ProtectedRoute return state: ${await page.evaluate(() => history.state?.usr?.from)}`);
+      } finally { release(); await page.context().close(); }
     });
 
     await t.test('a real default-export page replaces the pending notice automatically', async () => {
@@ -152,6 +191,61 @@ test('Member 3 React foundation in Chromium', async (t) => {
       await page.context().close();
     });
 
+    await t.test('styles integrate actual member2 components from origin/main without merging', async () => {
+      const page = await pageFor(user);
+      const ref = process.env.CRM_MEMBER2_REF ?? 'origin/main';
+      for (const name of ['ConfirmDialog', 'ImageModal', 'Pagination']) {
+        const source = execFileSync('git', ['show', `${ref}:frontend/src/components/common/${name}.jsx`], { encoding: 'utf8' });
+        const { code } = transformSync(source, { loader: 'jsx', format: 'esm', jsxFactory: 'React.createElement',
+          banner: 'import React from "/node_modules/.vite/deps/react.js";' });
+        await page.route(`${baseURL}/__member2/${name}.js`, (route) => route.fulfill({ contentType: 'application/javascript', body: code }));
+      }
+      const fixture = `import React from '/node_modules/.vite/deps/react.js';
+        import ConfirmDialog from '/__member2/ConfirmDialog.js';
+        import ImageModal from '/__member2/ImageModal.js';
+        import Pagination from '/__member2/Pagination.js';
+        export default function Fixture() {
+          const [confirm,setConfirm]=React.useState(true), [image,setImage]=React.useState(false);
+          return <section className="blk"><h1>Member2 integration</h1>
+            <Pagination page={2} totalPages={8} pageSize={10} onPageSizeChange={()=>{}}/>
+            <button className="button button--primary" onClick={()=>setImage(true)}>Open image</button>
+            <ConfirmDialog open={confirm} onCancel={()=>setConfirm(false)} onConfirm={()=>setConfirm(false)}/>
+            <ImageModal open={image} src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3C/svg%3E" onClose={()=>setImage(false)}/>
+          </section>;
+        }`;
+      const { code } = transformSync(fixture, { loader: 'jsx', format: 'esm', jsxFactory: 'React.createElement' });
+      await page.route(`${baseURL}/src/pages/user/UserHomePage.jsx*`, (route) => route.fulfill({ contentType: 'application/javascript', body: code }));
+      await visit(page, '/home', 'Member2 integration');
+      assert.equal(await page.locator('.dialog-backdrop').evaluate((node) => getComputedStyle(node).position), 'fixed');
+      assert.equal(await page.locator('.button--primary').first().evaluate((node) => getComputedStyle(node).backgroundColor), 'rgb(43, 138, 219)');
+      for (const width of [1440, 768, 375, 320]) {
+        await page.setViewportSize({ width, height: 900 });
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `member2 overflow at ${width}`);
+        const box = await page.locator('.dialog').boundingBox();
+        assert.ok(box.x >= 0 && box.x + box.width <= width, `dialog outside viewport at ${width}`);
+      }
+      await page.getByRole('button', { name: 'Hủy', exact: true }).click();
+      assert.equal(await page.locator('.dialog-backdrop').count(), 0);
+      assert.equal(await page.locator('.pagination button[aria-current="page"]').textContent(), '2');
+      await page.getByRole('button', { name: 'Open image' }).click();
+      assert.equal(await page.locator('.image-modal').evaluate((node) => getComputedStyle(node).position), 'fixed');
+      await page.getByRole('button', { name: 'Đóng', exact: true }).click();
+      assert.equal(await page.locator('.image-modal').count(), 0);
+      await page.context().close();
+    });
+
+    await t.test('member2 StepBar source can be compiled for integration', (stepTest) => {
+      const ref = process.env.CRM_MEMBER2_REF ?? 'origin/main';
+      const source = execFileSync('git', ['show', `${ref}:frontend/src/components/common/StepBar.jsx`], { encoding: 'utf8' });
+      try {
+        transformSync(source, { loader: 'jsx', format: 'esm' });
+      } catch (error) {
+        // Report the external blocker explicitly; never repair another owner's
+        // source in memory and then claim that their real component passed.
+        stepTest.skip(`BLOCKED by ${ref}:StepBar.jsx: ${error.errors?.[0]?.text ?? error.message}`);
+      }
+    });
+
     await t.test('logout calls the existing contract and failure is not reported as server success', async () => {
       for (const logoutFails of [false, true]) {
         let calls = 0;
@@ -166,5 +260,6 @@ test('Member 3 React foundation in Chromium', async (t) => {
       }
     });
     assert.deepEqual(errors, [], 'no unhandled React/browser errors');
+    assert.deepEqual(consoleErrors, [], 'no unexpected browser console errors');
   } finally { await browser.close(); }
 });

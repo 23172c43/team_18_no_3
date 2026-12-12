@@ -103,6 +103,35 @@ body { margin: 0; }
 .crm-shell .nw { white-space: nowrap; }
 .crm-shell .center { text-align: center; }
 
+/* Class contract used by Member 2's shared components on origin/main.
+   Keep scoped: components elsewhere must not inherit CRM presentation. */
+.crm-shell .button { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 5px 14px; border: 1px solid var(--sky); border-radius: 3px; background: #fff; color: var(--sky-d); cursor: pointer; }
+.crm-shell .button:hover:not(:disabled) { background: var(--sky-l); }
+.crm-shell .button--primary { background: var(--sky); color: #fff; }
+.crm-shell .button--primary:hover:not(:disabled) { background: #1A75C4; }
+.crm-shell .button--danger { border-color: #A52B2B; background: #A52B2B; color: #fff; }
+.crm-shell .button--danger:hover:not(:disabled) { background: #8A1F1F; }
+.crm-shell :where(.dialog-backdrop, .image-modal) { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px; background: #17324D73; }
+.crm-shell .dialog { width: min(760px, 100%); max-height: 90vh; overflow: auto; padding: 20px 24px; border-radius: 8px; background: #fff; box-shadow: 0 10px 30px #0004; }
+.crm-shell .dialog h2 { margin-top: 0; }
+.crm-shell .dialog__message { overflow-wrap: anywhere; }
+.crm-shell .dialog__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+.crm-shell .image-modal { z-index: 60; }
+.crm-shell .image-modal__image { display: block; max-width: 100%; max-height: calc(100vh - 96px); object-fit: contain; border-radius: 4px; }
+.crm-shell .image-modal__close { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border: 1px solid #fff; border-radius: 4px; color: #fff; background: var(--sky-d); font-size: 26px; cursor: pointer; }
+.crm-shell .pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
+.crm-shell .pagination button { min-height: 34px; min-width: 34px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 3px; background: #fff; color: var(--sky-d); cursor: pointer; }
+.crm-shell .pagination button:hover:not(:disabled) { background: var(--sky-l); }
+.crm-shell .pagination button.is-active { background: var(--sky); color: #fff; border-color: var(--sky); }
+.crm-shell .pagination__size { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.crm-shell .pagination__size select { min-height: 34px; border: 1px solid var(--line); border-radius: 3px; background: #fff; color: var(--ink); }
+.crm-shell .step-bar { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 20px; }
+.crm-shell .step-bar__item { display: flex; align-items: center; gap: 8px; color: var(--crm-muted); }
+.crm-shell .step-bar__number { display: grid; place-items: center; flex: 0 0 30px; height: 30px; border: 1px solid var(--line); border-radius: 50%; background: var(--sky-xl); }
+.crm-shell .step-bar__item--active { color: var(--sky-d); font-weight: 600; }
+.crm-shell .step-bar__item--active .step-bar__number { background: var(--sky); color: #fff; border-color: var(--sky); }
+.crm-shell .step-bar__item--complete .step-bar__number { color: #1F6B3A; background: #EAF7EE; border-color: #A9D9B8; }
+
 @media (max-width: 640px) {
   .crm-header { padding: 12px; flex-wrap: wrap; gap: 12px; }
   .crm-header-actions { margin-left: auto; }
