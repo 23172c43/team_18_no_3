@@ -48,10 +48,15 @@ function randomPassword(int $length = 10): string { return generateRandomPasswor
 function generateScopedCode(PDO $pdo, string $table, string $column, string $prefix, int $width, int $userId): string
 {
     if (!preg_match('/^[a-z_]+$/', $table) || !preg_match('/^[a-z_]+$/', $column)) throw new InvalidArgumentException('Tên bảng hoặc cột không hợp lệ.');
-    $stmt = $pdo->prepare("SELECT {$column} FROM {$table} WHERE user_id = :uid AND {$column} LIKE :prefix ORDER BY id DESC LIMIT 1 FOR UPDATE");
+    if (!$pdo->inTransaction()) throw new LogicException('Sinh mã phải được thực hiện trong transaction.');
+    // The caller must have started a transaction. Lock all existing scoped codes,
+    // then calculate the numeric maximum rather than relying on row/id ordering.
+    $stmt = $pdo->prepare("SELECT {$column} FROM {$table} WHERE user_id = :uid AND {$column} LIKE :prefix FOR UPDATE");
     $stmt->execute([':uid' => $userId, ':prefix' => $prefix . '%']);
-    $last = $stmt->fetchColumn();
-    $next = is_string($last) && preg_match('/(\d+)$/', $last, $m) ? (int) $m[1] + 1 : 1;
+    $next = 1;
+    foreach ($stmt->fetchAll(PDO::FETCH_COLUMN) as $existing) {
+        if (is_string($existing) && preg_match('/(\d+)$/', $existing, $m)) $next = max($next, (int) $m[1] + 1);
+    }
     do {
         $code = $prefix . str_pad((string) $next++, $width, '0', STR_PAD_LEFT);
         $check = $pdo->prepare("SELECT 1 FROM {$table} WHERE user_id = :uid AND {$column} = :code LIMIT 1");
