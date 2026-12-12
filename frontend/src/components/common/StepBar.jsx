@@ -12,4 +12,4 @@ export default function StepBar({ steps = DEFAULT_STEPS, currentStep = 1, active
       </div>;
     })}
   </nav>;
-
+}
