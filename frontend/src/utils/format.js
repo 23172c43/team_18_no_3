@@ -11,6 +11,8 @@ const pad = (value) => String(value).padStart(2, '0');
 export function formatCurrency(value) {
   if (typeof value !== 'number' && typeof value !== 'string') return EMPTY;
   if (typeof value === 'string' && !/^[+-]?\d+(?:\.\d+)?$/.test(value.trim())) return EMPTY;
+  // SQL SUM(DECIMAL) can exceed JS's exact integer range. Preserve integer strings.
+  if (typeof value === 'string' && /^[+-]?\d+$/.test(value.trim())) return money.format(BigInt(value.trim()));
   const amount = Number(value);
   return Number.isFinite(amount) ? money.format(amount) : EMPTY;
 }

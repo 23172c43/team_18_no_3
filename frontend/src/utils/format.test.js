@@ -14,6 +14,12 @@ test('VND accepts DECIMAL strings, zero and large exact amounts; rejects missing
   }
 });
 
+test('VND preserves odd signed integer strings beyond Number.MAX_SAFE_INTEGER', () => {
+  assert.equal(formatCurrency('9007199254740993'), '9.007.199.254.740.993 ₫');
+  assert.equal(formatCurrency('-9007199254740993'), '-9.007.199.254.740.993 ₫');
+  assert.equal(formatCurrency(' +9999999989989999 '), '9.999.999.989.989.999 ₫');
+});
+
 test('SQL dates keep their calendar date and SQL DATETIME is Vietnam time', () => {
   assert.equal(formatDate('2026-12-12'), '2026-12-12');
   assert.equal(formatDateTime('2026-12-12 00:01:09'), '2026-12-12 00:01');
