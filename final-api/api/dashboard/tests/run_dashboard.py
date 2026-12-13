@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location('orders_environment', HERE.parents[1] / 'orders/tests/run_orders.py')
 orders = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(orders)
-TODAY = dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).date()
+VIETNAM = dt.timezone(dt.timedelta(hours=7))
 
 
 def start_environment():
@@ -54,6 +54,9 @@ ENV = None
 class DashboardHTTP(unittest.TestCase):
     def setUp(self):
         ENV.reset()
+        # A long runner can import this module before Vietnam midnight and run
+        # cases after it. Build each case's dates at setup, never at import time.
+        self.today = dt.datetime.now(VIETNAM).date()
         # Deliberately disagree with Vietnam. MySQL also starts in UTC.
         with (ENV.web / '.env').open('a', encoding='utf-8') as file:
             file.write('APP_TIMEZONE=Pacific/Honolulu\n')
@@ -97,8 +100,8 @@ class DashboardHTTP(unittest.TestCase):
         self.assertEqual(two['customers'][0]['last_activity_type'], 5)
 
     def test_03_vietnam_whole_day_and_null(self):
-        yesterday, tomorrow = TODAY - dt.timedelta(days=1), TODAY + dt.timedelta(days=1)
-        self.contacts([f'{TODAY} 00:00:00', f'{TODAY} 23:59:59', f'{tomorrow} 00:00:00',
+        yesterday, tomorrow = self.today - dt.timedelta(days=1), self.today + dt.timedelta(days=1)
+        self.contacts([f'{self.today} 00:00:00', f'{self.today} 23:59:59', f'{tomorrow} 00:00:00',
                        None, f'{yesterday} 23:59:59'])
         data = self.api()
         self.assertEqual(data['summary']['need_contact_count'], 3)
@@ -108,14 +111,14 @@ class DashboardHTTP(unittest.TestCase):
         self.assertTrue(all(row['last_activity_type'] is None for row in data['customers']))
 
     def test_04_month_and_year_calendar_days(self):
-        month_end = TODAY.replace(day=1) - dt.timedelta(days=1)
-        year_end = dt.date(TODAY.year - 1, 12, 31)
+        month_end = self.today.replace(day=1) - dt.timedelta(days=1)
+        year_end = dt.date(self.today.year - 1, 12, 31)
         self.contacts([f'{month_end} 23:59:59', f'{year_end} 23:59:59'])
         values = {row['id']: row['overdue_days'] for row in self.api()['customers']}
-        self.assertEqual(values, {100: (TODAY-month_end).days, 101: (TODAY-year_end).days})
+        self.assertEqual(values, {100: (self.today-month_end).days, 101: (self.today-year_end).days})
 
     def test_05_latest_activity_time_then_id_no_duplicates(self):
-        self.contacts([f'{TODAY} 12:00:00'])
+        self.contacts([f'{self.today} 12:00:00'])
         ENV.mysql("INSERT INTO customer_activities(id,user_id,customer_id,activity_type,activity_at,content) VALUES"
                   "(100,1,100,1,'2020-01-02 10:00:00','tie first'),"
                   "(101,1,100,4,'2020-01-02 10:00:00','tie last'),"
@@ -125,7 +128,7 @@ class DashboardHTTP(unittest.TestCase):
         self.assertEqual(rows[0]['last_activity_type'], 4)
 
     def test_06_contact_limit_full_summary_and_stable_ties(self):
-        self.contacts([f'{TODAY} 12:00:00'] * 14)
+        self.contacts([f'{self.today} 12:00:00'] * 14)
         first = self.api()
         self.assertEqual(first['summary']['need_contact_count'], 14)
         self.assertEqual(first['summary']['overdue_count'], 0)
@@ -137,7 +140,7 @@ class DashboardHTTP(unittest.TestCase):
         digits = '(' + ' UNION ALL '.join(f'SELECT {i} AS n' for i in range(10)) + ')'
         ENV.mysql("INSERT INTO orders(user_id,customer_id,order_code,order_date,product_name,quantity,"
                   "unit_price,total_amount,payment_status,paid_amount) "
-                  f"SELECT 1,1,CONCAT('BIG',a.n+10*b.n+100*c.n+1000*d.n),'{TODAY}',"
+                  f"SELECT 1,1,CONCAT('BIG',a.n+10*b.n+100*c.n+1000*d.n),'{self.today}',"
                   f"'Exact decimal',1000,999999999,999999999000,2,1 FROM {digits} a CROSS JOIN "
                   f"{digits} b CROSS JOIN {digits} c CROSS JOIN {digits} d")
         ENV.mysql('UPDATE orders SET paid_amount=2 ORDER BY id DESC LIMIT 1')

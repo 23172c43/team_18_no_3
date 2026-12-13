@@ -32,14 +32,26 @@ test('Member 3 React foundation in Chromium', async (t) => {
       const url = new URL(route.request().url());
       if (url.pathname === '/api/auth/me.php') {
         await options.meGate;
-        return route.fulfill({ status: identity ? 200 : 401, json: { success: Boolean(identity), data: identity } });
+        return route.fulfill({ status: identity ? 200 : 401, json: { success: Boolean(identity), message: identity ? '' : 'Vui lòng đăng nhập.', data: identity } });
+      }
+      if (url.pathname === '/api/auth/login.php') {
+        assert.equal(route.request().method(), 'POST');
+        const input = route.request().postDataJSON();
+        assert.equal(input.login_id, options.loginIdentity?.email ?? options.loginIdentity?.login_id);
+        assert.equal(input.password, 'FixturePassword2026');
+        identity = options.loginIdentity;
+        return route.fulfill({ json: { success: true, message: 'Đăng nhập thành công.', data: identity } });
       }
       if (url.pathname === '/api/auth/logout.php') {
         assert.equal(route.request().method(), 'POST');
         options.onLogout?.();
-        return route.fulfill({ status: options.logoutFails ? 500 : 200, json: { success: !options.logoutFails } });
+        if (!options.logoutFails) identity = null;
+        return route.fulfill({ status: options.logoutFails ? 500 : 200, json: options.logoutFails
+          ? { success: false, message: 'Fixture logout failure.' }
+          : { success: true, message: 'Đã đăng xuất.', data: null } });
       }
       if (url.pathname === '/api/orders/index.php' && options.expireSession && url.searchParams.has('foundation_expire')) {
+        identity = null;
         return route.fulfill({ status: 401, json: { success: false, message: 'Phiên đã hết hạn.' } });
       }
       // Routing/layout tests now mount real Orders/Dashboard/Profile pages.
@@ -49,6 +61,20 @@ test('Member 3 React foundation in Chromium', async (t) => {
           unpaid_order_count: 0, unpaid_amount: '0' }, customers: [], orders: [] },
       } });
       if (url.pathname === '/api/user/profile.php') return route.fulfill({ json: { success: true, message: '', data: identity } });
+      const customer = { id: 123, code: 'KH00123', name: 'Routing fixture', customer_type: 1,
+        email: 'customer@example.test', phone: null, facebook_url: null, note: null,
+        next_contact_at: null, converted_at: null, created: '2026-01-01 10:00:00' };
+      if (url.pathname === '/api/customers/index.php') {
+        const needContact = url.searchParams.get('need_contact');
+        if (needContact && !['0', '1'].includes(needContact)) return route.fulfill({ status: 422, json: {
+          success: false, message: 'Dữ liệu không hợp lệ.', errors: { need_contact: 'Bộ lọc không hợp lệ.' },
+        } });
+        return route.fulfill({ json: { success: true, message: '', data: url.searchParams.has('id')
+          ? { customer } : { items: [], pagination: { page: 1, page_size: 10, total: 0, total_pages: 1 } } } });
+      }
+      if (url.pathname === '/api/customers/detail.php') return route.fulfill({ json: { success: true, message: '',
+        data: { customer, stats: { order_count: 0, revenue: '0', paid: '0', remaining: '0',
+          last_activity_at: null, next_contact_at: null }, activities: [], orders: [] } } });
       if (url.pathname === '/api/orders/index.php') {
         const customer = { id: 123, code: 'KH00123', name: 'Routing fixture', customer_type: 1 };
         const data = url.searchParams.has('id') ? { order: { id: 123, order_code: 'DH000123', customer_id: 123,
@@ -59,7 +85,8 @@ test('Member 3 React foundation in Chromium', async (t) => {
             totals: { total_amount: '0', paid_amount: '0', remaining_amount: '0' } };
         return route.fulfill({ json: { success: true, message: '', data } });
       }
-      throw new Error(`Unexpected API call: ${url.pathname}`);
+      errors.push(`Unexpected API call: ${url.pathname}`);
+      return route.fulfill({ status: 501, json: { success: false, message: 'Missing test fixture.' } });
     });
     return page;
   }
@@ -68,6 +95,21 @@ test('Member 3 React foundation in Chromium', async (t) => {
     await page.getByRole('heading', { name: heading, exact: true }).waitFor();
   }
   try {
+    await t.test('login fixture returns identity directly and me restores User/Admin header', async () => {
+      for (const identity of [user, admin]) {
+        const page = await pageFor(null, { loginIdentity: identity });
+        try {
+          await visit(page, '/login', 'Đăng nhập');
+          await page.locator('#login_id').fill(identity.email ?? identity.login_id);
+          await page.locator('#password').fill('FixturePassword2026');
+          await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click();
+          await page.waitForURL(identity.role === 'admin' ? '**/admin' : '**/home');
+          await page.reload();
+          await page.locator('.crm-account-name').waitFor();
+          assert.equal(await page.locator('.crm-account-name').innerText(), identity.name ?? identity.login_id);
+        } finally { await page.context().close(); }
+      }
+    });
     await t.test('public routes render while session restoration is still pending', async () => {
       let release;
       const meGate = new Promise((resolve) => { release = resolve; });
@@ -89,7 +131,8 @@ test('Member 3 React foundation in Chromium', async (t) => {
       assert.equal(routes.length, 17);
       assert.equal(new Set(routes.map((route) => route.path)).size, 17);
       for (const route of routes.filter((route) => route.group === 'user')) {
-        await visit(page, route.path.replace(':id', '123'), route.title);
+        // CustomerDetail now titles the page with the loaded customer's name.
+        await visit(page, route.path.replace(':id', '123'), route.page === 'customers/CustomerDetailPage' ? 'Routing fixture' : route.title);
       }
       await visit(page, '/orders/new?customer_id=123', 'Thêm đơn hàng');
       assert.equal(new URL(page.url()).search, '?customer_id=123');

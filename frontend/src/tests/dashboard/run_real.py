@@ -25,6 +25,7 @@ if __name__ == '__main__':
         raise SystemExit('BLOCKED: Node is not installed')
     env = module.start_environment()
     try:
+        shutil.copytree(REPO / 'final-api/api/customers', env.web / 'api/customers')
         port = module.orders.free_port()
         env.spawn([node, str(FRONTEND / 'node_modules/vite/bin/vite.js'), '--host', '127.0.0.1',
                    '--port', str(port), '--strictPort'], 'vite', cwd=FRONTEND)
