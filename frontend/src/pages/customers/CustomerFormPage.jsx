@@ -1,1 +1,26 @@
-// TODO: [Người 2] No7 & No8 - Thêm/Sửa khách hàng (3 bước)
+import { useEffect, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import StepBar from '../../components/common/StepBar';
+import { getCustomer, saveCustomer, validateCustomer } from '../../api/customerApi';
+
+const empty = { code: '', name: '', customer_type: '1', email: '', phone: '', facebook: '', note: '' };
+const errorText = (failure) => failure.status === 422 ? failure.message : failure.status === 404 ? 'Không tìm thấy khách hàng.' : 'Không thể xử lý yêu cầu.';
+
+export default function CustomerFormPage() {
+  const { id } = useParams(); const editing = Boolean(id); const navigate = useNavigate(); const [form, setForm] = useState(empty); const [step, setStep] = useState(1); const [confirmed, setConfirmed] = useState(null); const [result, setResult] = useState(null); const [errors, setErrors] = useState({}); const [error, setError] = useState(''); const [loading, setLoading] = useState(editing); const [busy, setBusy] = useState(false);
+  useEffect(() => { if (!editing) return; const controller = new AbortController(); getCustomer(id, { signal: controller.signal }).then((response) => { const customer = response.data.customer; setForm({ code: customer.code ?? '', name: customer.name ?? '', customer_type: String(customer.customer_type), email: customer.email ?? '', phone: customer.phone ?? '', facebook: customer.facebook_url ?? '', note: customer.note ?? '' }); }).catch((failure) => { if (!controller.signal.aborted) setError(errorText(failure)); }).finally(() => { if (!controller.signal.aborted) setLoading(false); }); return () => controller.abort(); }, [editing, id]);
+  const change = (name, value) => { setForm({ ...form, [name]: value }); setErrors({ ...errors, [name]: undefined }); };
+  const submit = async (event) => { event.preventDefault(); setBusy(true); setError(''); try { const response = await validateCustomer({ ...form, ...(editing ? { id } : {}) }); setConfirmed(response.data.customer); setStep(2); } catch (failure) { setErrors(failure.errors ?? {}); setError(errorText(failure)); } finally { setBusy(false); } };
+  const commit = async () => { setBusy(true); setError(''); try { const response = await saveCustomer({ ...form, ...(editing ? { id } : {}) }); setResult(response); setStep(3); } catch (failure) { setErrors(failure.errors ?? {}); setError(errorText(failure)); setStep(1); } finally { setBusy(false); } };
+  if (loading) return <section className="blk"><p role="status">Đang tải khách hàng…</p></section>;
+  return <section className="blk"><h1>{editing ? 'Sửa khách hàng' : 'Thêm khách hàng'}</h1><StepBar currentStep={step} />{error && <p className="crm-alert crm-alert-error" role="alert">{error}</p>}
+    {step === 1 && <form onSubmit={submit} noValidate>{[['name','Tên khách hàng','text'],['email','Email','email'],['phone','Số điện thoại','tel'],['facebook','Facebook','url']].map(([name,label,type]) => <div className="fr" key={name}><label htmlFor={`customer-${name}`}>{label}</label><div className="ctl"><input id={`customer-${name}`} type={type} value={form[name]} maxLength={name === 'name' ? 100 : name === 'email' ? 100 : 255} onChange={(event) => change(name, event.target.value)} aria-invalid={Boolean(errors[name])} />{errors[name] && <span className="field-error" role="alert">{errors[name]}</span>}</div></div>)}
+      <div className="fr"><label htmlFor="customer-type">Phân loại</label><div className="ctl"><select id="customer-type" value={form.customer_type} onChange={(event) => change('customer_type', event.target.value)}><option value="1">Lead</option><option value="2">Khách hàng</option></select></div></div>
+      <div className="fr"><label htmlFor="customer-code">Mã khách hàng</label><div className="ctl"><input id="customer-code" value={form.code} maxLength="20" onChange={(event) => change('code', event.target.value)} placeholder="Để trống để tự sinh" /></div></div>
+      <div className="fr"><label htmlFor="customer-note">Ghi chú</label><div className="ctl"><textarea id="customer-note" maxLength="1000" rows="4" value={form.note} onChange={(event) => change('note', event.target.value)} />{errors.note && <span className="field-error" role="alert">{errors.note}</span>}</div></div>
+      <div className="btns"><button className="btn pri" type="submit" disabled={busy}>{busy ? 'Đang kiểm tra…' : 'Xác nhận'}</button><Link className="btn" to="/customers">Hủy</Link></div>
+    </form>}
+    {step === 2 && confirmed && <><h2>Xác nhận thông tin</h2><dl>{[['Tên', confirmed.name],['Loại', confirmed.customer_type === 1 ? 'Lead' : 'Khách hàng'],['Email', confirmed.email || '—'],['Số điện thoại', confirmed.phone || '—'],['Facebook', confirmed.facebook_url || '—'],['Ghi chú', confirmed.note || '—']].map(([label,value]) => <div className="fr" key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl><div className="btns"><button className="btn" type="button" onClick={() => setStep(1)} disabled={busy}>Sửa lại</button><button className="btn pri" type="button" onClick={commit} disabled={busy}>{busy ? 'Đang lưu…' : editing ? 'Cập nhật' : 'Lưu khách hàng'}</button></div></>}
+    {step === 3 && result && <div className="crm-alert crm-alert-success" role="status"><p>{result.message} Mã khách hàng: <strong>{result.data.customer.code}</strong></p><button className="btn" type="button" onClick={() => navigate(`/customers/${result.data.customer.id}`)}>Xem chi tiết</button><Link className="btn" to="/customers">Về danh sách</Link></div>}
+  </section>;
+}
