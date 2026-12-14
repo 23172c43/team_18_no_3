@@ -46,6 +46,23 @@ test('Profile API uses shared Axios contract', async (t) => {
       await api.updateProfile(form);
       assert.equal(calls.at(-1).data, form);
     });
+    await t.test('Registration validate/commit and activation coexist with Profile exports', async () => {
+      const payload = { email: 'register@example.test', name: 'Registration', password: 'Register2026', password_confirm: 'Register2026' };
+      await api.register(payload, 'validate');
+      assert.equal(calls.at(-1).url, '/api/user/register.php');
+      assert.deepEqual(JSON.parse(calls.at(-1).data), { ...payload, phase: 'validate' });
+      const avatar = new File(['fixture'], 'registration.png', { type: 'image/png' });
+      await api.register({ ...payload, avatar });
+      assert.equal(calls.at(-1).url, '/api/user/register.php');
+      assert.ok(calls.at(-1).data instanceof FormData);
+      assert.equal(calls.at(-1).data.get('phase'), 'commit');
+      assert.equal(calls.at(-1).data.get('avatar').name, 'registration.png');
+      assert.equal(calls.at(-1).data.get('email'), payload.email);
+      assert.ok(!String(calls.at(-1).headers.get('Content-Type')).includes('multipart/form-data'));
+      await api.activate('fixture-token');
+      assert.equal(calls.at(-1).url, '/api/user/activate.php');
+      assert.deepEqual(JSON.parse(calls.at(-1).data), { token: 'fixture-token' });
+    });
     await t.test('password request includes only three editable fields', async () => {
       await api.changePassword({ current_password: 'DemoCrm2026', new_password: 'NewCrm2026', confirm_password: 'NewCrm2026', user_id: 2 });
       assert.equal(calls.at(-1).url, '/api/user/change_password.php');

@@ -38,7 +38,7 @@ test('Dashboard with mocked Axios adapter in Chromium', async (t) => {
     // Login now redirects an authenticated identity immediately. Bootstrap on a
     // public page that remains mounted, then install the Axios adapter before Home.
     await page.goto(base + '/register');
-    await page.getByRole('heading', { name: 'Đăng ký', exact: true }).waitFor();
+    await page.getByRole('heading', { name: 'Đăng ký tài khoản', exact: true }).waitFor();
     await restored;
     await page.evaluate(async (data) => {
       const client = (await import('/src/api/axiosClient.js')).default;

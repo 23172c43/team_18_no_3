@@ -107,6 +107,7 @@ if __name__ == '__main__':
     # Separate real application regressions from fixture compatibility. Preserve
     # nonzero status for known bugs; never mark them skip/todo/expected-failure.
     run('postmerge-regressions', [sys.executable, 'src/tests/audit/run_postmerge.py'], FRONTEND)
+    run('core-http', [sys.executable, 'src/tests/audit/run_core.py'], FRONTEND)
     (ARTIFACTS / 'results.json').write_text(json.dumps(results, indent=2), encoding='utf-8')
     print('Integration artifacts:', ARTIFACTS, flush=True)
     raise SystemExit(1 if any(item['exit'] for item in results) else 0)
