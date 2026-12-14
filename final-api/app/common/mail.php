@@ -28,7 +28,19 @@ function sendMail(string $to, string $toName, string $subject, string $htmlBody)
             str_repeat('-', 60)
         );
 
-        file_put_contents($dir . '/mail.log', $line, FILE_APPEND | LOCK_EX);
+        // Không nuốt lỗi: thư mục có thể không ghi được (vd. Apache chạy user
+        // daemon còn thư mục thuộc user khác). Ghi được hay không phải phản ánh
+        // đúng cho nơi gọi, vì đặc tả bắt buộc rollBack khi gửi mail thất bại.
+        $target = $dir . '/mail.log';
+        $written = @file_put_contents($target, $line, FILE_APPEND | LOCK_EX);
+
+        if ($written === false) {
+            $error = '[MAIL] Không ghi được ' . $target . '. Hãy cấp quyền ghi cho user chạy PHP (vd. sudo chmod 777 final-api/batch/log) hoặc đổi LOG_MAIL_PATH trong .env.';
+            error_log($error);
+
+            throw new RuntimeException($error);
+        }
+
         return;
     }
 

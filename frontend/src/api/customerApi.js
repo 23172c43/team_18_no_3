@@ -12,3 +12,17 @@ export const saveCustomer = (payload) => axiosClient.post('/api/customers/save.p
 export const deleteCustomer = (id) => axiosClient.post('/api/customers/delete.php', { id });
 export const exportCustomers = (filters = {}) => axiosClient.get('/api/customers/export_csv.php', { params: filters, responseType: 'blob' });
 
+export function importPreview(file, onDuplicate = 'skip') {
+  const form = new FormData();
+  if (file) form.append('file', file);
+  form.append('on_duplicate', onDuplicate);
+  return axiosClient.post('/api/customers/import_preview.php', form);
+}
+
+export const clearImportPreview = () =>
+  axiosClient.post('/api/customers/import_preview.php', { action: 'clear' });
+
+export const importConfirm = () =>
+  axiosClient.post('/api/customers/import_confirm.php', {});
+
+
