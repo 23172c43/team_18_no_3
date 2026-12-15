@@ -1,5 +1,9 @@
 # TASK 04 — Dashboard & Reminders
 
+> Historical TASK 04 report below. For main `0958c947` and TASK 07, see
+> [TASK07.md](../audit/TASK07.md). Auth/Customers are now implemented; their old
+> TODO-based integration limits below are superseded by the new measured results.
+
 Production changes are limited to `final-api/api/dashboard/reminders.php` and
 `frontend/src/pages/user/UserHomePage.jsx`. Tests reuse TASK 02's isolated
 environment and CLI session fixture without editing Orders/Auth/SQL/shared files.

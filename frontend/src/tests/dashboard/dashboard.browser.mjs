@@ -31,12 +31,14 @@ test('Dashboard with mocked Axios adapter in Chromium', async (t) => {
     if (message.type() === 'error' && !/^Failed to load resource:/.test(message.text())) errors.push(message.text());
   });
   await page.route(`${base}/api/auth/me.php`, (route) => route.fulfill({ json: {
-    success: true, message: '', data: { id: 1, name: 'Dashboard test', role: 'user', avatar: '' },
+    success: true, message: '', data: { id: 1, email: 'dashboard@example.test', name: 'Dashboard test', role: 'user', avatar: '' },
   } }));
   try {
     const restored = page.waitForResponse(`${base}/api/auth/me.php`);
-    await page.goto(base + '/login');
-    await page.getByRole('heading', { name: 'Đăng nhập', exact: true }).waitFor();
+    // Login now redirects an authenticated identity immediately. Bootstrap on a
+    // public page that remains mounted, then install the Axios adapter before Home.
+    await page.goto(base + '/register');
+    await page.getByRole('heading', { name: 'Đăng ký tài khoản', exact: true }).waitFor();
     await restored;
     await page.evaluate(async (data) => {
       const client = (await import('/src/api/axiosClient.js')).default;
@@ -44,6 +46,14 @@ test('Dashboard with mocked Axios adapter in Chromium', async (t) => {
       client.defaults.adapter = async (config) => {
         const mock = window.dashboardMock;
         mock.calls.push({ url: config.url, method: config.method, credentials: config.withCredentials, signal: Boolean(config.signal) });
+        if (config.url === '/api/customers/index.php') {
+          const invalid = !['', '0', '1'].includes(String(config.params?.need_contact ?? ''));
+          const response = { config, status: invalid ? 422 : 200, statusText: '', headers: {}, data: invalid
+            ? { success: false, message: 'Dữ liệu không hợp lệ.', errors: { need_contact: 'Bộ lọc không hợp lệ.' } }
+            : { success: true, message: '', data: { items: [], pagination: { page: 1, page_size: 10, total: 0, total_pages: 1 } } } };
+          if (invalid) throw Object.assign(new Error('Fixture validation'), { config, response });
+          return response;
+        }
         if (config.url !== '/api/dashboard/reminders.php') throw new Error(`Unexpected adapter URL ${config.url}`);
         const status = mock.status;
         const data = mock.hold ? await new Promise((resolve) => mock.pending.push(resolve)) : structuredClone(mock.data);

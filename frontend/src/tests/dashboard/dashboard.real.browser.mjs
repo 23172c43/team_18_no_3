@@ -26,7 +26,7 @@ test('Dashboard with real PHP/MariaDB and CLI session fixtures', async (t) => {
         success: true, message: '', data: { id, name: `Fixture User ${id}`, role: 'user', avatar: '' },
       } });
       assert.equal(route.request().method(), 'GET');
-      assert.ok(['/api/dashboard/reminders.php', '/api/orders/index.php'].includes(url.pathname), url.pathname);
+      assert.ok(['/api/dashboard/reminders.php', '/api/orders/index.php', '/api/customers/index.php'].includes(url.pathname), url.pathname);
       const response = await route.fetch({ url: php + url.pathname + url.search });
       return route.fulfill({ response });
     });
@@ -49,6 +49,9 @@ test('Dashboard with real PHP/MariaDB and CLI session fixtures', async (t) => {
         await page.locator('a[href="/customers?need_contact=1"]').click();
         await page.getByRole('heading', { name: 'Khách hàng', exact: true }).waitFor();
         assert.equal(new URL(page.url()).searchParams.get('need_contact'), '1');
+        // This case checks Dashboard navigation only. The independent postmerge
+        // regression requires Customers to render successfully and stays red on
+        // the real boolean serialization bug; no 422 is replaced with fake data.
         await page.locator('.crm-nav a[href="/home"]').click();
         await page.locator('a[href="/orders?payment_status=1,2"]').click();
         await page.getByRole('table').waitFor();
