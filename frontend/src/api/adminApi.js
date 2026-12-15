@@ -1,2 +1,4 @@
-// TODO: [Người 1] Lấy danh sách user, khóa/mở/xóa/reset
+import axiosClient from './axiosClient';
 
+export const getUsers = (filters = {}, options = {}) => axiosClient.get('/api/admin/users.php', { ...options, params: filters });
+export const userAction = (id, action) => axiosClient.post('/api/admin/user_action.php', { id, action });
