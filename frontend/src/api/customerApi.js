@@ -2,7 +2,7 @@ import axiosClient from './axiosClient.js';
 const index = '/api/customers/index.php';
 const pick = (value, keys) => Object.fromEntries(keys.filter((key) => value[key] !== undefined).map((key) => [key, value[key]]));
 const body = (payload, phase) => ({ ...pick(payload, ['id', 'code', 'name', 'customer_type', 'email', 'phone', 'facebook', 'facebook_url', 'note']), phase });
-export const getCustomers = (filters = {}, options = {}) => axiosClient.get(index, { ...options, params: { ...pick(filters, ['q', 'search', 'date_from', 'date_to', 'need_contact', 'page', 'page_size']), ...(filters.customer_type !== undefined ? { customer_type: Array.isArray(filters.customer_type) ? filters.customer_type.join(',') : filters.customer_type } : {}) } });
+export const getCustomers = (filters = {}, options = {}) => axiosClient.get(index, { ...options, params: { ...pick(filters, ['q', 'search', 'date_from', 'date_to', 'page', 'page_size']), ...(filters.need_contact !== undefined ? { need_contact: filters.need_contact ? '1' : '0' } : {}), ...(filters.customer_type !== undefined ? { customer_type: Array.isArray(filters.customer_type) ? filters.customer_type.join(',') : filters.customer_type } : {}) } });
 export const getCustomer = (id, options = {}) => axiosClient.get(index, { ...options, params: { id } });
 export const getCustomerDetail = (id, options = {}) => axiosClient.get('/api/customers/detail.php', { ...options, params: { id } });
 export const addCustomerActivity = (payload) => axiosClient.post('/api/customers/activity.php', payload);
