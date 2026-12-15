@@ -19,6 +19,8 @@ function setSessionUser(array $row): void
         'name'   => (string) $row['name'],
         'avatar' => (string) ($row['avatar'] ?? ''),
         'role'   => 'user',
+        // Stamped once by login.php; profile/password updates must not move it.
+        'login_at' => (string) ($row['login_at'] ?? $_SESSION['user']['login_at'] ?? ''),
     ];
 }
 
@@ -31,6 +33,8 @@ function setSessionAdmin(array $row): void
         'id'       => (int) $row['id'],
         'login_id' => (string) $row['login_id'],
         'role'     => 'admin',
+        // Stamped once by login.php; admins have no last_login column.
+        'login_at' => (string) ($row['login_at'] ?? $_SESSION['admin']['login_at'] ?? ''),
     ];
 }
 
@@ -82,6 +86,7 @@ function currentUser(): ?array
         'name'   => (string) $row['name'],
         'avatar' => (string) ($row['avatar'] ?? ''),
         'role'   => 'user',
+        'login_at' => (string) ($_SESSION['user']['login_at'] ?? ''),
     ];
 }
 
@@ -105,6 +110,7 @@ function currentAdmin(): ?array
         'id'       => (int) $row['id'],
         'login_id' => (string) $row['login_id'],
         'role'     => 'admin',
+        'login_at' => (string) ($_SESSION['admin']['login_at'] ?? ''),
     ];
 }
 

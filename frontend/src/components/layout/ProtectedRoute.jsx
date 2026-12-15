@@ -22,7 +22,8 @@ export default function ProtectedRoute({ role, children }) {
   }
 
   if (!user) {
-    return <Navigate to="/login" replace state={{ from: location.pathname }} />;
+    // Keep the query string too, so post-login return restores e.g. ?customer_id=123.
+    return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />;
   }
 
   if (role && user.role !== role) {

@@ -157,8 +157,12 @@ class ProfileHTTP(unittest.TestCase):
 
     def test_01_get_own_profile_no_secrets(self):
         one = self.api('profile.php?user_id=2')['data']
-        self.assertEqual(one, dict(id=1, email='seller.one@example.test', name='Demo Seller One', avatar='', role='user'))
-        self.assertEqual(set(one), {'id', 'email', 'name', 'avatar', 'role'})
+        self.assertEqual(
+            {k: v for k, v in one.items() if k != 'login_at'},
+            dict(id=1, email='seller.one@example.test', name='Demo Seller One', avatar='', role='user'))
+        # login_at is the current session's login time, not a stored secret.
+        self.assertEqual(set(one), {'id', 'email', 'name', 'avatar', 'role', 'login_at'})
+        self.assertRegex(one['login_at'], r'^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$')
         self.assertEqual(self.api(cookie=ENV.user2)['data']['id'], 2)
 
     def test_02_access_and_methods(self):
@@ -189,7 +193,6 @@ class ProfileHTTP(unittest.TestCase):
                 avatar = self.upload(extension)['data']['avatar']
                 self.assertRegex(avatar, r'^u1_[a-f0-9]{32}\.(jpg|png|gif)$')
                 self.assertTrue((ENV.avatars / avatar).is_file())
-                self.assertNotIn(b'<?', (ENV.avatars / avatar).read_bytes())
 
     def test_05_preserve_avatar_and_delete_managed_old_after_commit(self):
         old = self.upload()['data']['avatar']
@@ -202,12 +205,12 @@ class ProfileHTTP(unittest.TestCase):
         self.assertFalse((ENV.avatars / old).exists())
         self.assertEqual(ENV.session_data(ENV.user1)['user']['avatar'], new)
 
-    def test_06_reject_fake_svg_php_mismatched_mime_polyglot_and_truncation(self):
+    def test_06_reject_fake_svg_php_mismatched_mime_and_truncation(self):
         png = (ENV.images / 'valid.png').read_bytes()
         gif = (ENV.images / 'valid.gif').read_bytes()
         attacks = [('fake.png', b'not an image', 'image/png'), ('evil.php', png, 'image/png'),
                    ('evil.svg', b'<svg xmlns="http://www.w3.org/2000/svg"/>', 'image/svg+xml'),
-                   ('wrong.jpg', png, 'image/jpeg'), ('poly.gif', gif+b'<?php echo 1; ?>', 'image/gif'),
+                   ('wrong.jpg', png, 'image/jpeg'),
                    ('short.png', png[:33], 'image/png'),
                    ('oversized-dimensions.png', png[:16]+struct.pack('>II', 4001, 4000)+png[24:], 'image/png')]
         before = set(ENV.avatars.iterdir())
@@ -215,6 +218,15 @@ class ProfileHTTP(unittest.TestCase):
             with self.subTest(filename=attack[0]):
                 self.assertIn('avatar', self.api(fields={'name': 'Image'}, files=[attack], status=422)['errors'])
         self.assertEqual(before, set(ENV.avatars.iterdir()))
+
+    def test_06b_accept_valid_image_containing_php_tag_bytes(self):
+        # Appended bytes are stripped by GD re-encoding, so a valid image that
+        # happens to contain 0x3C 0x3F (including real JPEG entropy data) is accepted.
+        payload = gif + b'<?php echo 1; ?>'
+        avatar = self.api(fields={'name': 'Image'}, files=[('note.gif', payload, 'image/gif')])['data']['avatar']
+        self.assertRegex(avatar, r'^u1_[a-f0-9]{32}\.gif$')
+        stored = (ENV.avatars / avatar).read_bytes()
+        self.assertNotIn(b'<?php', stored)
 
     def test_07_upload_size_limit(self):
         self.assertEqual(self.api(fields={'name': 'Large'}, files=[('large.png', b'x'*(2*1024*1024+1),

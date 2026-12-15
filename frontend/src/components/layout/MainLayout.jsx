@@ -101,7 +101,7 @@ export default function MainLayout({ publicView = false, children }) {
                 <span aria-hidden="true">▾</span>
               </summary>
               <div className="crm-account-menu">
-                <p className="hint">{user.role === 'admin' ? 'Quản trị viên' : 'Tài khoản User'}</p>
+                <p className="hint">{user.login_at || (user.role === 'admin' ? 'Quản trị viên' : 'Tài khoản User')}</p>
                 {user.role === 'user' && <Link to="/profile">Hồ sơ</Link>}
                 <button type="button" onClick={handleLogout} disabled={loggingOut}>
                   {loggingOut ? 'Đang đăng xuất…' : 'Đăng xuất'}

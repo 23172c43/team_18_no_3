@@ -14,6 +14,12 @@ replaced (the local userApi was a TODO without exports).
   Test servers enable that existing extension **per child process** with
   `-d extension=gd`; the machine's php.ini is not changed. They also use a private
   writable `upload_tmp_dir`. No package/dependency is installed.
+- On the Linux XAMPP host used for verification (`/opt/lampp`), GD, Fileinfo,
+  Mbstring and PDO MySQL are already enabled under Apache (PHP 8.2.12). Apache runs
+  as user `daemon`, so `final-api/web/avatar` must be writable by that user or the
+  upload path fails with a generic 500 (`Profile: update or cleanup failed.`).
+  `setfacl -m u:daemon:rwx final-api/web/avatar` (or an equivalent group/permission
+  change) is required; the CLI requires `/opt/lampp/bin/php`, which is not on PATH.
 - Production must enable GD and provide writable upload/session temporary
   directories plus `final-api/web/avatar`. Configure upload/post limits to allow
   2 MiB files plus multipart overhead, and a PHP memory limit of at least 128 MiB.
@@ -34,11 +40,19 @@ replaced (the local userApi was a TODO without exports).
 
 The original filename is never used for storage. The server validates actual
 size, extension, Fileinfo MIME, image header and GD decoding. Extension must match
-the actual image format (jpg/jpeg are equivalent). It rejects SVG/PHP/fake images,
-truncated images and PHP opening tags in source/output. GD re-encodes pixels to
-strip supplied metadata/trailing payload. GIF uploads retain only their first
-frame. Storage uses exclusive creation and `u{uid}_{128-bit-random-hex}.{jpg|png|gif}`
-under the existing avatar directory; no original upload is moved into web storage.
+the actual image format (jpg/jpeg are equivalent). It rejects SVG/PHP/fake images and
+truncated images. GD re-encodes pixels to strip supplied metadata/trailing payload.
+GIF uploads retain only their first frame. Storage uses exclusive creation and
+`u{uid}_{128-bit-random-hex}.{jpg|png|gif}` under the existing avatar directory; no
+original upload is moved into web storage.
+
+Byte scanning for `<?` was deliberately removed: JPEG/PNG/GIF compressed data is
+high-entropy, so any real photo has a high chance of containing the byte pair
+`0x3C 0x3F` (about 14% at 10 KB, 53% at 50 KB, 78% at 100 KB) and was rejected as
+"unsafe". Re-encoding already discards every comment/tEXt/EXIF/trailing segment, so
+the scan added no protection and only produced false rejections. A regression case
+now asserts that a valid image containing `<?php` bytes is accepted and stored
+without that payload.
 
 An InnoDB row lock rechecks active status and reads the current avatar before the
 DB update. New files are deleted on rollback. Old files are deleted only after
@@ -155,9 +169,15 @@ Count leaf cases, excluding Node's parent wrapper tests:
 | Chromium + real PHP/MariaDB/proxy | 3 | 0 |
 | Total cases | 34 | 0 |
 
+> Pending re-run after removing the `<?` byte scan: `test_06` was renamed and the
+> new `test_06b_accept_valid_image_containing_php_tag_bytes` was added, so the
+> private PHP/MariaDB HTTP/security group now has 18 cases. These 17/34 figures
+> are from the previous run and were not re-executed in this change.
+
 Build and PHP lint also pass. The backend suite covers active/locked/admin/anonymous
 access, ID/email spoofing, Unicode/whitespace/50-character names, JPG/JPEG/PNG/GIF,
-fake/MIME-mismatched/truncated/polyglot files, >2 MiB uploads, decoded dimensions,
+fake/MIME-mismatched/truncated files, an image carrying `<?php` bytes in its payload,
+>2 MiB uploads, decoded dimensions,
 random names/traversal, managed old-file deletion, preservation of defaults/other
 users/shared files, DB rollback/file cleanup, session synchronization, password
 rules, hash verification, session rotation and generic errors without secrets.

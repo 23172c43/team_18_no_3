@@ -59,6 +59,9 @@ if ($user) {
     }
 
     session_regenerate_id(true);
+    // Stamp this login only; session data survives regenerate_id, so set it
+    // explicitly instead of inheriting a previous account's timestamp.
+    $user['login_at'] = date('Y-m-d H:i');
     setSessionUser($user);
 
     db()->prepare('UPDATE users SET last_login = NOW() WHERE id = :id')
@@ -80,6 +83,7 @@ if (!$admin || !password_verify($password, (string) $admin['password'])) {
 }
 
 session_regenerate_id(true);
+$admin['login_at'] = date('Y-m-d H:i');
 setSessionAdmin($admin);
 
 jsonSuccess(currentAdmin(), 'Đăng nhập thành công.');

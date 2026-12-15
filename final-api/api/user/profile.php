@@ -41,7 +41,7 @@ if ($upload !== null && (!is_array($upload) || !isset($upload['error']) || is_ar
         if (strlen($bytes) > 2 * 1024 * 1024) {
             $errors['avatar'] = 'Avatar không vượt quá 2MB.';
         } elseif (!isset($allowed[$extension]) || $mime !== $allowed[$extension]
-            || !$info || $info['mime'] !== $mime || str_contains($bytes, '<?')) {
+            || !$info || $info['mime'] !== $mime) {
             $errors['avatar'] = $badImage;
         } elseif ($info[0] * $info[1] > 16000000) {
             // Bound decoded memory, not merely compressed upload size.
@@ -101,8 +101,7 @@ try {
         }
         imagedestroy($image);
         $image = null;
-        // Also reject PHP opening tags in encoded output, including GIF palettes.
-        if (!$saved || str_contains(file_get_contents($newPath), '<?')) throw new RuntimeException('Unsafe encoded image');
+        if (!$saved) throw new RuntimeException('Cannot encode avatar');
         $statement = $pdo->prepare('UPDATE users SET name = :name, avatar = :avatar WHERE id = :id AND status = 1');
         $statement->execute(['name' => $name, 'avatar' => $avatar, 'id' => $user['id']]);
     } else {

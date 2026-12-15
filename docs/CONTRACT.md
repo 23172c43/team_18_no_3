@@ -26,8 +26,8 @@ Số lượng `../` phụ thuộc độ sâu: `api/auth/login.php` → `../../`;
 | `jsonValidation($errors)` | Trả **422** + `errors` theo từng field |
 | `input($key, $default)` / `requestInput()` | Gộp `$_POST` + JSON body (cache) |
 | `requireMethod('POST')` | Chặn method sai (405) |
-| `requireUser(): array` | 401 nếu chưa đăng nhập / bị khóa; trả `['id','email','name','avatar','role']` |
-| `requireAdmin(): array` | 401/403; trả `['id','login_id','role']` |
+| `requireUser(): array` | 401 nếu chưa đăng nhập / bị khóa; trả `['id','email','name','avatar','role','login_at']` |
+| `requireAdmin(): array` | 401/403; trả `['id','login_id','role','login_at']` |
 | `currentUser()` / `currentAdmin()` | Như trên nhưng trả `null` thay vì lỗi |
 | `setSessionUser($row)` / `setSessionAdmin($row)` | Ghi session (tự hủy quyền còn lại) |
 | `clearSession()` | Đăng xuất hoàn toàn |
@@ -67,8 +67,12 @@ Số lượng `../` phụ thuộc độ sâu: `api/auth/login.php` → `../../`;
 
 | Session key | Nội dung |
 |---|---|
-| `$_SESSION['user']` | `id, email, name, avatar, role='user'` |
-| `$_SESSION['admin']` | `id, login_id, role='admin'` |
+| `$_SESSION['user']` | `id, email, name, avatar, role='user', login_at` |
+| `$_SESSION['admin']` | `id, login_id, role='admin', login_at` |
+
+`login_at` là thời điểm đăng nhập của **phiên hiện tại** (`Y-m-d H:i`), do `login.php`
+đặt một lần. `setSessionUser()`/`setSessionAdmin()` giữ nguyên giá trị cũ khi được
+gọi lại từ cập nhật hồ sơ / đổi mật khẩu, nên giờ đăng nhập không bị trượt.
 
 - Hai session **loại trừ nhau**: `setSessionUser()` sẽ `unset($_SESSION['admin'])` và ngược lại.
 - Đăng nhập thành công: `session_regenerate_id(true)`.
@@ -90,7 +94,8 @@ Response `200`:
     "email": "user001@example.com",
     "name": "user001",
     "avatar": "65f0c1a2b3c4d.jpg",
-    "role": "user"          // hoặc "admin": { id, login_id, role: "admin" }
+    "role": "user",         // hoặc "admin": { id, login_id, role: "admin" }
+    "login_at": "2026-12-15 16:12"   // Y-m-d H:i, thời điểm đăng nhập của phiên này
   }
 }
 ```
@@ -98,6 +103,10 @@ Response `200`:
 Response `401` khi chưa đăng nhập: `{"success":false,"message":"Vui lòng đăng nhập."}`.
 
 `avatar` là **tên tệp**, URL hiển thị = `/web/avatar/{avatar}`; rỗng → icon mặc định.
+
+`login_at` là lý do header hiển thị được "Thời gian đăng nhập" (đặc tả No3, mục
+Header: dòng đầu menu con). Response vẫn **không** chứa password hash, token hay
+`status`.
 
 ---
 

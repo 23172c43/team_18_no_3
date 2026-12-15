@@ -11,8 +11,8 @@ import { transformSync } from 'esbuild';
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE
   ? pathToFileURL(process.env.PLAYWRIGHT_MODULE).href : 'playwright-core');
 const baseURL = process.env.CRM_TEST_URL ?? 'http://127.0.0.1:5173';
-const user = { id: 1, name: 'Tài khoản kiểm thử', email: 'test@example.test', role: 'user', avatar: '' };
-const admin = { id: 1, login_id: 'admin-test', role: 'admin' };
+const user = { id: 1, name: 'Tài khoản kiểm thử', email: 'test@example.test', role: 'user', avatar: '', login_at: '2026-12-13 09:41' };
+const admin = { id: 1, login_id: 'admin-test', role: 'admin', login_at: '2026-12-13 09:41' };
 
 test('Member 3 React foundation in Chromium', async (t) => {
   const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_EXECUTABLE });
@@ -121,9 +121,9 @@ test('Member 3 React foundation in Chromium', async (t) => {
         assert.equal(status, 401);
         await page.waitForURL('**/login');
         await page.getByRole('heading', { name: 'Đăng nhập', exact: true }).waitFor();
-        // Follow-up for the auth owner: ProtectedRoute currently stores pathname
-        // only in state.from. It does not preserve search for post-login return.
-        t.diagnostic(`ProtectedRoute return state: ${await page.evaluate(() => history.state?.usr?.from)}`);
+        // state.from must keep pathname AND search so post-login return restores
+        // the original query string (e.g. ?customer_id=123).
+        assert.equal(await page.evaluate(() => history.state?.usr?.from), '/orders/new?customer_id=123');
       } finally { release(); await page.context().close(); }
     });
 
@@ -165,6 +165,8 @@ test('Member 3 React foundation in Chromium', async (t) => {
       assert.equal(await page.locator('.crm-nav a[aria-current="page"]').count(), 1);
       await page.locator('.crm-account summary').click();
       assert.equal(await page.locator('.crm-account-menu a[href="/profile"]').count(), 0);
+      // Spec (No3 Header): first line of the account menu is the login time.
+      assert.equal(await page.locator('.crm-account-menu .hint').first().textContent(), '2026-12-13 09:41');
       await page.getByRole('button', { name: 'Đăng xuất', exact: true }).waitFor();
       await page.context().close();
     });
@@ -194,6 +196,8 @@ test('Member 3 React foundation in Chromium', async (t) => {
       await page.locator('.crm-account summary').focus();
       await page.keyboard.press('Enter');
       await page.locator('.crm-account-menu a[href="/profile"]').waitFor();
+      // Login time is the first line of the user account menu too (spec No3).
+      assert.equal(await page.locator('.crm-account-menu .hint').first().textContent(), '2026-12-13 09:41');
       await page.keyboard.press('Escape');
       assert.equal(await page.locator('.crm-account-menu').isVisible(), false);
       assert.equal(await page.locator('.crm-account summary').evaluate((node) => node === document.activeElement), true);
