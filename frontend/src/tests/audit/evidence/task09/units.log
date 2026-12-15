@@ -1,0 +1,31 @@
+▶ Orders client uses existing axios configuration and unwrapped envelopes
+  ✔ list preserves filters, CSV statuses and abort signal; excludes tenant input (1.9218ms)
+  ✔ detail and customer picker use the existing endpoint modes (0.4819ms)
+  ✔ validate and commit force the phase and serialize only editable fields (0.5345ms)
+  ✔ delete sends only id (0.2225ms)
+  ✔ 422 errors retain field errors through the shared interceptor (0.7149ms)
+✔ Orders client uses existing axios configuration and unwrapped envelopes (4.6855ms)
+▶ Profile API uses shared Axios contract
+  ✔ GET keeps credentials/signal and unwraps one envelope (1.5245ms)
+  ✔ object becomes FormData with optional avatar and no caller identity/email (1.1096ms)
+  ✔ an existing FormData remains intact (0.216ms)
+  ✔ password request includes only three editable fields (0.3093ms)
+  ✔ 422/401/403/500 preserve status/field errors; only 401 signals expired session (1.2196ms)
+✔ Profile API uses shared Axios contract (5.2047ms)
+✔ VND accepts DECIMAL strings, zero and large exact amounts; rejects missing and nonfinite data (0.9043ms)
+✔ VND preserves odd signed integer strings beyond Number.MAX_SAFE_INTEGER (0.0879ms)
+✔ SQL dates keep their calendar date and SQL DATETIME is Vietnam time (0.5024ms)
+✔ zoned instants cross midnight into the correct Vietnam date (0.1085ms)
+✔ reject invalid dates rather than letting JS roll them into another month (0.1401ms)
+✔ care is due for the entire Vietnam day, including an appointment later today (0.1801ms)
+✔ calendar day arithmetic works at month/year/leap boundaries and the UTC day split (0.1007ms)
+✔ formatting and overdue calculation are independent of the browser/system timezone (119.1902ms)
+✔ constants preserve DB codes, labels, sample colors and immutable options (0.5075ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 180.4256

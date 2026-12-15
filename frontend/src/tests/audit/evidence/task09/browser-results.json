@@ -1,0 +1,2630 @@
+[
+  {
+    "name": "registration three steps activation and real login",
+    "status": "PASS",
+    "detail": "",
+    "errors": [],
+    "requests": [
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/user/register.php",
+        "method": "POST",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Dữ liệu hợp lệ.",
+          "data": null
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/user/register.php",
+        "method": "POST",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Dữ liệu hợp lệ.",
+          "data": null
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/user/register.php",
+        "method": "POST",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Đăng ký thành công. Vui lòng kiểm tra email để kích hoạt.",
+          "data": {
+            "email": "browser09@example.test"
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/user/activate.php",
+        "method": "POST",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Kích hoạt tài khoản thành công. Bạn có thể đăng nhập.",
+          "data": {
+            "email": "browser09@example.test",
+            "name": "Task09 Browser"
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/login.php",
+        "method": "POST",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Đăng nhập thành công.",
+          "data": {
+            "id": 5,
+            "email": "browser09@example.test",
+            "name": "Task09 Browser",
+            "avatar": "6b21434c6613b5.94026260.png",
+            "role": "user"
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "id": 5,
+            "email": "browser09@example.test",
+            "name": "Task09 Browser",
+            "avatar": "6b21434c6613b5.94026260.png",
+            "role": "user"
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/dashboard/reminders.php",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "summary": {
+              "need_contact_count": 0,
+              "overdue_count": 0,
+              "unpaid_order_count": 0,
+              "unpaid_amount": "0"
+            },
+            "customers": [],
+            "orders": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "registration confirmation masks password",
+    "status": "FAIL",
+    "detail": "AssertionError [ERR_ASSERTION]: plaintext password exposed at confirmation\n\ntrue !== false\n\n    at file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:68:12\n    at async TestContext.<anonymous> (file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:21:10)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n    at async run (file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:13:3)\n    at async file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:66:3",
+    "errors": [],
+    "requests": [
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/user/register.php",
+        "method": "POST",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Dữ liệu hợp lệ.",
+          "data": null
+        }
+      }
+    ]
+  },
+  {
+    "name": "registration keyboard errors and loading",
+    "status": "PASS",
+    "detail": "",
+    "errors": [],
+    "requests": [
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/user/register.php",
+        "method": "POST",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Dữ liệu hợp lệ.",
+          "data": null
+        }
+      }
+    ]
+  },
+  {
+    "name": "activation browser expired and used tokens",
+    "status": "PASS",
+    "detail": "",
+    "errors": [],
+    "requests": [
+      {
+        "url": "http://127.0.0.1:62029/api/user/activate.php",
+        "method": "POST",
+        "status": 410,
+        "body": {
+          "success": false,
+          "message": "Liên kết kích hoạt đã hết hạn. Vui lòng đăng ký lại."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/user/activate.php",
+        "method": "POST",
+        "status": 400,
+        "body": {
+          "success": false,
+          "message": "Liên kết kích hoạt không hợp lệ hoặc đã được sử dụng."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      }
+    ]
+  },
+  {
+    "name": "registration network failure retry retains form",
+    "status": "PASS",
+    "detail": "",
+    "errors": [],
+    "requests": [
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/user/register.php",
+        "method": "POST",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Dữ liệu hợp lệ.",
+          "data": null
+        }
+      }
+    ]
+  },
+  {
+    "name": "report browser no data",
+    "status": "PASS",
+    "detail": "",
+    "errors": [],
+    "requests": [
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "id": 1,
+            "email": "seller.one@example.test",
+            "name": "Demo Seller One",
+            "avatar": "",
+            "role": "user"
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "id": 1,
+            "email": "seller.one@example.test",
+            "name": "Demo Seller One",
+            "avatar": "",
+            "role": "user"
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/report/index.php?from=2026-01&to=2026-12",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "from": "2026-01",
+            "to": "2026-12",
+            "months": [
+              "2026-01",
+              "2026-02",
+              "2026-03",
+              "2026-04",
+              "2026-05",
+              "2026-06",
+              "2026-07",
+              "2026-08",
+              "2026-09",
+              "2026-10",
+              "2026-11",
+              "2026-12"
+            ],
+            "has_data": true,
+            "kpi": {
+              "total_customers": 5,
+              "total_customers_before": 0,
+              "total_customers_change_pct": null,
+              "new_customers": 5,
+              "new_customers_change_pct": null,
+              "conversion_rate": 60,
+              "converted_count": 3,
+              "revenue": 13100000,
+              "revenue_change_pct": null,
+              "orders": 5,
+              "orders_change_pct": null,
+              "aov": 2620000,
+              "receivable": 3500000,
+              "receivable_orders": 2
+            },
+            "new_customers": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1,
+              1,
+              0,
+              1,
+              1
+            ],
+            "converted": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            "total_customers": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              2,
+              3,
+              3,
+              4,
+              5
+            ],
+            "revenue": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5000000,
+              3000000,
+              0,
+              3600000,
+              1500000,
+              0
+            ],
+            "paid": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5000000,
+              1000000,
+              0,
+              3600000,
+              0,
+              0
+            ],
+            "orders": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              1,
+              1,
+              1
+            ],
+            "top_customers": [
+              {
+                "id": 1,
+                "code": "KH00001",
+                "name": "Demo Studio Alpha",
+                "orders": 3,
+                "revenue": 9500000,
+                "share_pct": 72.5
+              },
+              {
+                "id": 3,
+                "code": "KH00003",
+                "name": "Demo Shop Beta",
+                "orders": 2,
+                "revenue": 3600000,
+                "share_pct": 27.5
+              }
+            ]
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/report/index.php?from=2020-01&to=2020-01",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "from": "2020-01",
+            "to": "2020-01",
+            "months": [
+              "2020-01"
+            ],
+            "has_data": false,
+            "kpi": {
+              "total_customers": 0,
+              "total_customers_before": 0,
+              "total_customers_change_pct": null,
+              "new_customers": 0,
+              "new_customers_change_pct": null,
+              "conversion_rate": null,
+              "converted_count": 0,
+              "revenue": 0,
+              "revenue_change_pct": null,
+              "orders": 0,
+              "orders_change_pct": null,
+              "aov": null,
+              "receivable": 3500000,
+              "receivable_orders": 2
+            },
+            "new_customers": [
+              0
+            ],
+            "converted": [
+              0
+            ],
+            "total_customers": [
+              0
+            ],
+            "revenue": [
+              0
+            ],
+            "paid": [
+              0
+            ],
+            "orders": [
+              0
+            ],
+            "top_customers": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "forgot keyboard validation success non enumeration",
+    "status": "PASS",
+    "detail": "",
+    "errors": [],
+    "requests": [
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/forgot_password.php",
+        "method": "POST",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Đã ghi nhận yêu cầu. Nếu email đã đăng ký, mật khẩu mới sẽ được gửi tới email sau khi quản trị viên xác nhận.",
+          "data": null
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/forgot_password.php",
+        "method": "POST",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Đã ghi nhận yêu cầu. Nếu email đã đăng ký, mật khẩu mới sẽ được gửi tới email sau khi quản trị viên xác nhận.",
+          "data": null
+        }
+      }
+    ]
+  },
+  {
+    "name": "CSV browser preview confirm customers orders picker",
+    "status": "PASS",
+    "detail": "",
+    "errors": [],
+    "requests": [
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "id": 1,
+            "email": "seller.one@example.test",
+            "name": "Demo Seller One",
+            "avatar": "",
+            "role": "user"
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "id": 1,
+            "email": "seller.one@example.test",
+            "name": "Demo Seller One",
+            "avatar": "",
+            "role": "user"
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/customers/import_preview.php",
+        "method": "POST",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Kiểm tra dữ liệu hoàn tất.",
+          "data": {
+            "filename": "task09.csv",
+            "on_duplicate": "skip",
+            "summary": {
+              "total": 1,
+              "valid": 1,
+              "duplicate": 0,
+              "error": 0,
+              "importable": 1,
+              "will_insert": 1,
+              "will_update": 0,
+              "will_skip": 0
+            },
+            "rows": [
+              {
+                "line": 2,
+                "code": "BROWSER09",
+                "name": "Nguyễn CSV",
+                "customer_type": 1,
+                "type_display": "lead",
+                "email": "browser-csv09@example.test",
+                "phone": null,
+                "facebook_url": null,
+                "note": null,
+                "status": "valid",
+                "action": "insert",
+                "duplicate_of": null,
+                "errors": []
+              }
+            ]
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/customers/import_confirm.php",
+        "method": "POST",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Nhập dữ liệu khách hàng thành công.",
+          "data": {
+            "inserted": 1,
+            "updated": 0,
+            "skipped": 0,
+            "errors": 0
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "id": 1,
+            "email": "seller.one@example.test",
+            "name": "Demo Seller One",
+            "avatar": "",
+            "role": "user"
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "id": 1,
+            "email": "seller.one@example.test",
+            "name": "Demo Seller One",
+            "avatar": "",
+            "role": "user"
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/orders/index.php?customer=&page=1&page_size=10&mode=customers",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "items": [
+              {
+                "id": 2,
+                "code": "KH00002",
+                "name": "Demo Lead Email",
+                "customer_type": 1
+              },
+              {
+                "id": 4,
+                "code": "KH00004",
+                "name": "Demo Lead Social",
+                "customer_type": 1
+              },
+              {
+                "id": 7,
+                "code": "KH00005",
+                "name": "Demo Manual Customer",
+                "customer_type": 2
+              },
+              {
+                "id": 3,
+                "code": "KH00003",
+                "name": "Demo Shop Beta",
+                "customer_type": 2
+              },
+              {
+                "id": 1,
+                "code": "KH00001",
+                "name": "Demo Studio Alpha",
+                "customer_type": 2
+              },
+              {
+                "id": 8,
+                "code": "BROWSER09",
+                "name": "Nguyễn CSV",
+                "customer_type": 1
+              }
+            ],
+            "pagination": {
+              "page": 1,
+              "page_size": 10,
+              "total": 6,
+              "total_pages": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "imported customer visible in Customers destination",
+    "status": "FAIL",
+    "detail": "AssertionError [ERR_ASSERTION]: {\"success\":false,\"message\":\"Dữ liệu không hợp lệ.\",\"errors\":{\"need_contact\":\"Bộ lọc không hợp lệ.\"}}\n\n422 !== 200\n\n    at file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:148:35\n    at async TestContext.<anonymous> (file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:21:10)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n    at async run (file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:13:3)\n    at async file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:144:3",
+    "errors": [],
+    "requests": [
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "id": 1,
+            "email": "seller.one@example.test",
+            "name": "Demo Seller One",
+            "avatar": "",
+            "role": "user"
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "id": 1,
+            "email": "seller.one@example.test",
+            "name": "Demo Seller One",
+            "avatar": "",
+            "role": "user"
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/customers/index.php?q=&date_from=&date_to=&need_contact=false&page=1&page_size=10&customer_type=",
+        "method": "GET",
+        "status": 422,
+        "body": {
+          "success": false,
+          "message": "Dữ liệu không hợp lệ.",
+          "errors": {
+            "need_contact": "Bộ lọc không hợp lệ."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "report real month filter seven KPI four charts top links",
+    "status": "PASS",
+    "detail": "",
+    "errors": [],
+    "requests": [
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "id": 1,
+            "email": "seller.one@example.test",
+            "name": "Demo Seller One",
+            "avatar": "",
+            "role": "user"
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "id": 1,
+            "email": "seller.one@example.test",
+            "name": "Demo Seller One",
+            "avatar": "",
+            "role": "user"
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/report/index.php?from=2026-01&to=2026-12",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "from": "2026-01",
+            "to": "2026-12",
+            "months": [
+              "2026-01",
+              "2026-02",
+              "2026-03",
+              "2026-04",
+              "2026-05",
+              "2026-06",
+              "2026-07",
+              "2026-08",
+              "2026-09",
+              "2026-10",
+              "2026-11",
+              "2026-12"
+            ],
+            "has_data": true,
+            "kpi": {
+              "total_customers": 6,
+              "total_customers_before": 0,
+              "total_customers_change_pct": null,
+              "new_customers": 6,
+              "new_customers_change_pct": null,
+              "conversion_rate": 50,
+              "converted_count": 3,
+              "revenue": 13100000,
+              "revenue_change_pct": null,
+              "orders": 5,
+              "orders_change_pct": null,
+              "aov": 2620000,
+              "receivable": 3500000,
+              "receivable_orders": 2
+            },
+            "new_customers": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1,
+              1,
+              0,
+              1,
+              2
+            ],
+            "converted": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            "total_customers": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              2,
+              3,
+              3,
+              4,
+              6
+            ],
+            "revenue": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5000000,
+              3000000,
+              0,
+              3600000,
+              1500000,
+              0
+            ],
+            "paid": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5000000,
+              1000000,
+              0,
+              3600000,
+              0,
+              0
+            ],
+            "orders": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              1,
+              1,
+              1
+            ],
+            "top_customers": [
+              {
+                "id": 1,
+                "code": "KH00001",
+                "name": "Demo Studio Alpha",
+                "orders": 3,
+                "revenue": 9500000,
+                "share_pct": 72.5
+              },
+              {
+                "id": 3,
+                "code": "KH00003",
+                "name": "Demo Shop Beta",
+                "orders": 2,
+                "revenue": 3600000,
+                "share_pct": 27.5
+              }
+            ]
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/report/index.php?from=2026-12&to=2026-12",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "from": "2026-12",
+            "to": "2026-12",
+            "months": [
+              "2026-12"
+            ],
+            "has_data": true,
+            "kpi": {
+              "total_customers": 6,
+              "total_customers_before": 4,
+              "total_customers_change_pct": 50,
+              "new_customers": 2,
+              "new_customers_change_pct": 100,
+              "conversion_rate": 50,
+              "converted_count": 1,
+              "revenue": 0,
+              "revenue_change_pct": -100,
+              "orders": 1,
+              "orders_change_pct": 0,
+              "aov": 0,
+              "receivable": 3500000,
+              "receivable_orders": 2
+            },
+            "new_customers": [
+              2
+            ],
+            "converted": [
+              1
+            ],
+            "total_customers": [
+              6
+            ],
+            "revenue": [
+              0
+            ],
+            "paid": [
+              0
+            ],
+            "orders": [
+              1
+            ],
+            "top_customers": [
+              {
+                "id": 3,
+                "code": "KH00003",
+                "name": "Demo Shop Beta",
+                "orders": 1,
+                "revenue": 0,
+                "share_pct": 0
+              }
+            ]
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/report/index.php?from=2026-12&to=2026-12",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "from": "2026-12",
+            "to": "2026-12",
+            "months": [
+              "2026-12"
+            ],
+            "has_data": true,
+            "kpi": {
+              "total_customers": 6,
+              "total_customers_before": 4,
+              "total_customers_change_pct": 50,
+              "new_customers": 2,
+              "new_customers_change_pct": 100,
+              "conversion_rate": 50,
+              "converted_count": 1,
+              "revenue": 0,
+              "revenue_change_pct": -100,
+              "orders": 1,
+              "orders_change_pct": 0,
+              "aov": 0,
+              "receivable": 3500000,
+              "receivable_orders": 2
+            },
+            "new_customers": [
+              2
+            ],
+            "converted": [
+              1
+            ],
+            "total_customers": [
+              6
+            ],
+            "revenue": [
+              0
+            ],
+            "paid": [
+              0
+            ],
+            "orders": [
+              1
+            ],
+            "top_customers": [
+              {
+                "id": 3,
+                "code": "KH00003",
+                "name": "Demo Shop Beta",
+                "orders": 1,
+                "revenue": 0,
+                "share_pct": 0
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "real protected return retains customer query",
+    "status": "FAIL",
+    "detail": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ ''\n- '?customer_id=1'\n\n    at file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:175:12\n    at async TestContext.<anonymous> (file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:21:10)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n    at async run (file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:13:3)\n    at async file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:171:3",
+    "errors": [],
+    "requests": [
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/login.php",
+        "method": "POST",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Đăng nhập thành công.",
+          "data": {
+            "id": 1,
+            "email": "seller.one@example.test",
+            "name": "Demo Seller One",
+            "avatar": "",
+            "role": "user"
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "id": 1,
+            "email": "seller.one@example.test",
+            "name": "Demo Seller One",
+            "avatar": "",
+            "role": "user"
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/orders/index.php?customer=&page=1&page_size=10&mode=customers",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "items": [
+              {
+                "id": 2,
+                "code": "KH00002",
+                "name": "Demo Lead Email",
+                "customer_type": 1
+              },
+              {
+                "id": 4,
+                "code": "KH00004",
+                "name": "Demo Lead Social",
+                "customer_type": 1
+              },
+              {
+                "id": 7,
+                "code": "KH00005",
+                "name": "Demo Manual Customer",
+                "customer_type": 2
+              },
+              {
+                "id": 3,
+                "code": "KH00003",
+                "name": "Demo Shop Beta",
+                "customer_type": 2
+              },
+              {
+                "id": 1,
+                "code": "KH00001",
+                "name": "Demo Studio Alpha",
+                "customer_type": 2
+              },
+              {
+                "id": 8,
+                "code": "BROWSER09",
+                "name": "Nguyễn CSV",
+                "customer_type": 1
+              }
+            ],
+            "pagination": {
+              "page": 1,
+              "page_size": 10,
+              "total": 6,
+              "total_pages": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "dashboard contact link real API",
+    "status": "FAIL",
+    "detail": "AssertionError [ERR_ASSERTION]: {\"success\":false,\"message\":\"Dữ liệu không hợp lệ.\",\"errors\":{\"need_contact\":\"Bộ lọc không hợp lệ.\"}}\n\n422 !== 200\n\n    at file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:181:35\n    at async TestContext.<anonymous> (file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:21:10)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n    at async run (file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:13:3)\n    at async file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:177:3",
+    "errors": [],
+    "requests": [
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "id": 1,
+            "email": "seller.one@example.test",
+            "name": "Demo Seller One",
+            "avatar": "",
+            "role": "user"
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "id": 1,
+            "email": "seller.one@example.test",
+            "name": "Demo Seller One",
+            "avatar": "",
+            "role": "user"
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/dashboard/reminders.php",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "summary": {
+              "need_contact_count": 2,
+              "overdue_count": 2,
+              "unpaid_order_count": 2,
+              "unpaid_amount": "3500000"
+            },
+            "customers": [
+              {
+                "id": 1,
+                "code": "KH00001",
+                "name": "Demo Studio Alpha",
+                "next_contact_at": "2026-12-12 20:40:26",
+                "last_activity_type": 2,
+                "overdue_days": 3
+              },
+              {
+                "id": 2,
+                "code": "KH00002",
+                "name": "Demo Lead Email",
+                "next_contact_at": "2026-12-14 20:40:26",
+                "last_activity_type": 3,
+                "overdue_days": 1
+              }
+            ],
+            "orders": [
+              {
+                "id": 2,
+                "order_code": "DH000002",
+                "customer_id": 1,
+                "customer_name": "Demo Studio Alpha",
+                "order_date": "2026-08-01",
+                "total_amount": "3000000",
+                "paid_amount": "1000000",
+                "remaining": "2000000"
+              },
+              {
+                "id": 5,
+                "order_code": "DH000005",
+                "customer_id": 1,
+                "customer_name": "Demo Studio Alpha",
+                "order_date": "2026-11-01",
+                "total_amount": "1500000",
+                "paid_amount": "0",
+                "remaining": "1500000"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/customers/index.php?q=&date_from=&date_to=&need_contact=true&page=1&page_size=10&customer_type=",
+        "method": "GET",
+        "status": 422,
+        "body": {
+          "success": false,
+          "message": "Dữ liệu không hợp lệ.",
+          "errors": {
+            "need_contact": "Bộ lọc không hợp lệ."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "viewport 1440 /register",
+    "status": "PASS",
+    "detail": "",
+    "errors": [],
+    "requests": [
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      }
+    ]
+  },
+  {
+    "name": "viewport 1440 /forgot-password",
+    "status": "PASS",
+    "detail": "",
+    "errors": [],
+    "requests": [
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      }
+    ]
+  },
+  {
+    "name": "viewport 1440 /activate?token=invalid",
+    "status": "PASS",
+    "detail": "",
+    "errors": [],
+    "requests": [
+      {
+        "url": "http://127.0.0.1:62029/api/user/activate.php",
+        "method": "POST",
+        "status": 400,
+        "body": {
+          "success": false,
+          "message": "Liên kết kích hoạt không hợp lệ hoặc đã được sử dụng."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      }
+    ]
+  },
+  {
+    "name": "viewport 1440 /customers/import",
+    "status": "PASS",
+    "detail": "",
+    "errors": [],
+    "requests": [
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "id": 1,
+            "email": "seller.one@example.test",
+            "name": "Demo Seller One",
+            "avatar": "",
+            "role": "user"
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "id": 1,
+            "email": "seller.one@example.test",
+            "name": "Demo Seller One",
+            "avatar": "",
+            "role": "user"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "viewport 1440 /report",
+    "status": "PASS",
+    "detail": "",
+    "errors": [],
+    "requests": [
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "id": 1,
+            "email": "seller.one@example.test",
+            "name": "Demo Seller One",
+            "avatar": "",
+            "role": "user"
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "id": 1,
+            "email": "seller.one@example.test",
+            "name": "Demo Seller One",
+            "avatar": "",
+            "role": "user"
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/report/index.php?from=2026-01&to=2026-12",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "from": "2026-01",
+            "to": "2026-12",
+            "months": [
+              "2026-01",
+              "2026-02",
+              "2026-03",
+              "2026-04",
+              "2026-05",
+              "2026-06",
+              "2026-07",
+              "2026-08",
+              "2026-09",
+              "2026-10",
+              "2026-11",
+              "2026-12"
+            ],
+            "has_data": true,
+            "kpi": {
+              "total_customers": 6,
+              "total_customers_before": 0,
+              "total_customers_change_pct": null,
+              "new_customers": 6,
+              "new_customers_change_pct": null,
+              "conversion_rate": 50,
+              "converted_count": 3,
+              "revenue": 13100000,
+              "revenue_change_pct": null,
+              "orders": 5,
+              "orders_change_pct": null,
+              "aov": 2620000,
+              "receivable": 3500000,
+              "receivable_orders": 2
+            },
+            "new_customers": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1,
+              1,
+              0,
+              1,
+              2
+            ],
+            "converted": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            "total_customers": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              2,
+              3,
+              3,
+              4,
+              6
+            ],
+            "revenue": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5000000,
+              3000000,
+              0,
+              3600000,
+              1500000,
+              0
+            ],
+            "paid": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5000000,
+              1000000,
+              0,
+              3600000,
+              0,
+              0
+            ],
+            "orders": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              1,
+              1,
+              1
+            ],
+            "top_customers": [
+              {
+                "id": 1,
+                "code": "KH00001",
+                "name": "Demo Studio Alpha",
+                "orders": 3,
+                "revenue": 9500000,
+                "share_pct": 72.5
+              },
+              {
+                "id": 3,
+                "code": "KH00003",
+                "name": "Demo Shop Beta",
+                "orders": 2,
+                "revenue": 3600000,
+                "share_pct": 27.5
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "viewport 768 /register",
+    "status": "PASS",
+    "detail": "",
+    "errors": [],
+    "requests": [
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      }
+    ]
+  },
+  {
+    "name": "viewport 768 /forgot-password",
+    "status": "PASS",
+    "detail": "",
+    "errors": [],
+    "requests": [
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      }
+    ]
+  },
+  {
+    "name": "viewport 768 /activate?token=invalid",
+    "status": "PASS",
+    "detail": "",
+    "errors": [],
+    "requests": [
+      {
+        "url": "http://127.0.0.1:62029/api/user/activate.php",
+        "method": "POST",
+        "status": 400,
+        "body": {
+          "success": false,
+          "message": "Liên kết kích hoạt không hợp lệ hoặc đã được sử dụng."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      }
+    ]
+  },
+  {
+    "name": "viewport 768 /customers/import",
+    "status": "PASS",
+    "detail": "",
+    "errors": [],
+    "requests": [
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "id": 1,
+            "email": "seller.one@example.test",
+            "name": "Demo Seller One",
+            "avatar": "",
+            "role": "user"
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "id": 1,
+            "email": "seller.one@example.test",
+            "name": "Demo Seller One",
+            "avatar": "",
+            "role": "user"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "viewport 768 /report",
+    "status": "PASS",
+    "detail": "",
+    "errors": [],
+    "requests": [
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "id": 1,
+            "email": "seller.one@example.test",
+            "name": "Demo Seller One",
+            "avatar": "",
+            "role": "user"
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "id": 1,
+            "email": "seller.one@example.test",
+            "name": "Demo Seller One",
+            "avatar": "",
+            "role": "user"
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/report/index.php?from=2026-01&to=2026-12",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "from": "2026-01",
+            "to": "2026-12",
+            "months": [
+              "2026-01",
+              "2026-02",
+              "2026-03",
+              "2026-04",
+              "2026-05",
+              "2026-06",
+              "2026-07",
+              "2026-08",
+              "2026-09",
+              "2026-10",
+              "2026-11",
+              "2026-12"
+            ],
+            "has_data": true,
+            "kpi": {
+              "total_customers": 6,
+              "total_customers_before": 0,
+              "total_customers_change_pct": null,
+              "new_customers": 6,
+              "new_customers_change_pct": null,
+              "conversion_rate": 50,
+              "converted_count": 3,
+              "revenue": 13100000,
+              "revenue_change_pct": null,
+              "orders": 5,
+              "orders_change_pct": null,
+              "aov": 2620000,
+              "receivable": 3500000,
+              "receivable_orders": 2
+            },
+            "new_customers": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1,
+              1,
+              0,
+              1,
+              2
+            ],
+            "converted": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            "total_customers": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              2,
+              3,
+              3,
+              4,
+              6
+            ],
+            "revenue": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5000000,
+              3000000,
+              0,
+              3600000,
+              1500000,
+              0
+            ],
+            "paid": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5000000,
+              1000000,
+              0,
+              3600000,
+              0,
+              0
+            ],
+            "orders": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              1,
+              1,
+              1
+            ],
+            "top_customers": [
+              {
+                "id": 1,
+                "code": "KH00001",
+                "name": "Demo Studio Alpha",
+                "orders": 3,
+                "revenue": 9500000,
+                "share_pct": 72.5
+              },
+              {
+                "id": 3,
+                "code": "KH00003",
+                "name": "Demo Shop Beta",
+                "orders": 2,
+                "revenue": 3600000,
+                "share_pct": 27.5
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "viewport 375 /register",
+    "status": "PASS",
+    "detail": "",
+    "errors": [],
+    "requests": [
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      }
+    ]
+  },
+  {
+    "name": "viewport 375 /forgot-password",
+    "status": "PASS",
+    "detail": "",
+    "errors": [],
+    "requests": [
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      }
+    ]
+  },
+  {
+    "name": "viewport 375 /activate?token=invalid",
+    "status": "PASS",
+    "detail": "",
+    "errors": [],
+    "requests": [
+      {
+        "url": "http://127.0.0.1:62029/api/user/activate.php",
+        "method": "POST",
+        "status": 400,
+        "body": {
+          "success": false,
+          "message": "Liên kết kích hoạt không hợp lệ hoặc đã được sử dụng."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      }
+    ]
+  },
+  {
+    "name": "viewport 375 /customers/import",
+    "status": "PASS",
+    "detail": "",
+    "errors": [],
+    "requests": [
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "id": 1,
+            "email": "seller.one@example.test",
+            "name": "Demo Seller One",
+            "avatar": "",
+            "role": "user"
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "id": 1,
+            "email": "seller.one@example.test",
+            "name": "Demo Seller One",
+            "avatar": "",
+            "role": "user"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "viewport 375 /report",
+    "status": "FAIL",
+    "detail": "AssertionError [ERR_ASSERTION]: {\"viewport\":375,\"document\":432,\"offenders\":[{\"tag\":\"DIV\",\"class\":\"blk\",\"right\":432},{\"tag\":\"H3\",\"class\":\"\",\"right\":415},{\"tag\":\"P\",\"class\":\"hint\",\"right\":415},{\"tag\":\"DIV\",\"class\":\"\",\"right\":415},{\"tag\":\"CANVAS\",\"class\":\"\",\"right\":415},{\"tag\":\"DIV\",\"class\":\"blk\",\"right\":432},{\"tag\":\"H3\",\"class\":\"\",\"right\":415},{\"tag\":\"P\",\"class\":\"hint\",\"right\":415}]}\n    at file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:191:14\n    at async TestContext.<anonymous> (file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:21:10)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n    at async run (file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:13:3)\n    at async file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:184:5",
+    "errors": [],
+    "requests": [
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "id": 1,
+            "email": "seller.one@example.test",
+            "name": "Demo Seller One",
+            "avatar": "",
+            "role": "user"
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "id": 1,
+            "email": "seller.one@example.test",
+            "name": "Demo Seller One",
+            "avatar": "",
+            "role": "user"
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/report/index.php?from=2026-01&to=2026-12",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "from": "2026-01",
+            "to": "2026-12",
+            "months": [
+              "2026-01",
+              "2026-02",
+              "2026-03",
+              "2026-04",
+              "2026-05",
+              "2026-06",
+              "2026-07",
+              "2026-08",
+              "2026-09",
+              "2026-10",
+              "2026-11",
+              "2026-12"
+            ],
+            "has_data": true,
+            "kpi": {
+              "total_customers": 6,
+              "total_customers_before": 0,
+              "total_customers_change_pct": null,
+              "new_customers": 6,
+              "new_customers_change_pct": null,
+              "conversion_rate": 50,
+              "converted_count": 3,
+              "revenue": 13100000,
+              "revenue_change_pct": null,
+              "orders": 5,
+              "orders_change_pct": null,
+              "aov": 2620000,
+              "receivable": 3500000,
+              "receivable_orders": 2
+            },
+            "new_customers": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1,
+              1,
+              0,
+              1,
+              2
+            ],
+            "converted": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            "total_customers": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              2,
+              3,
+              3,
+              4,
+              6
+            ],
+            "revenue": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5000000,
+              3000000,
+              0,
+              3600000,
+              1500000,
+              0
+            ],
+            "paid": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5000000,
+              1000000,
+              0,
+              3600000,
+              0,
+              0
+            ],
+            "orders": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              1,
+              1,
+              1
+            ],
+            "top_customers": [
+              {
+                "id": 1,
+                "code": "KH00001",
+                "name": "Demo Studio Alpha",
+                "orders": 3,
+                "revenue": 9500000,
+                "share_pct": 72.5
+              },
+              {
+                "id": 3,
+                "code": "KH00003",
+                "name": "Demo Shop Beta",
+                "orders": 2,
+                "revenue": 3600000,
+                "share_pct": 27.5
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "viewport 320 /register",
+    "status": "PASS",
+    "detail": "",
+    "errors": [],
+    "requests": [
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      }
+    ]
+  },
+  {
+    "name": "viewport 320 /forgot-password",
+    "status": "PASS",
+    "detail": "",
+    "errors": [],
+    "requests": [
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      }
+    ]
+  },
+  {
+    "name": "viewport 320 /activate?token=invalid",
+    "status": "PASS",
+    "detail": "",
+    "errors": [],
+    "requests": [
+      {
+        "url": "http://127.0.0.1:62029/api/user/activate.php",
+        "method": "POST",
+        "status": 400,
+        "body": {
+          "success": false,
+          "message": "Liên kết kích hoạt không hợp lệ hoặc đã được sử dụng."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 401,
+        "body": {
+          "success": false,
+          "message": "Vui lòng đăng nhập."
+        }
+      }
+    ]
+  },
+  {
+    "name": "viewport 320 /customers/import",
+    "status": "PASS",
+    "detail": "",
+    "errors": [],
+    "requests": [
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "id": 1,
+            "email": "seller.one@example.test",
+            "name": "Demo Seller One",
+            "avatar": "",
+            "role": "user"
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "id": 1,
+            "email": "seller.one@example.test",
+            "name": "Demo Seller One",
+            "avatar": "",
+            "role": "user"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "viewport 320 /report",
+    "status": "FAIL",
+    "detail": "AssertionError [ERR_ASSERTION]: {\"viewport\":320,\"document\":432,\"offenders\":[{\"tag\":\"DIV\",\"class\":\"blk\",\"right\":432},{\"tag\":\"H3\",\"class\":\"\",\"right\":415},{\"tag\":\"P\",\"class\":\"hint\",\"right\":415},{\"tag\":\"DIV\",\"class\":\"\",\"right\":415},{\"tag\":\"CANVAS\",\"class\":\"\",\"right\":415},{\"tag\":\"DIV\",\"class\":\"blk\",\"right\":432},{\"tag\":\"H3\",\"class\":\"\",\"right\":415},{\"tag\":\"P\",\"class\":\"hint\",\"right\":415}]}\n    at file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:191:14\n    at async TestContext.<anonymous> (file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:21:10)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n    at async run (file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:13:3)\n    at async file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:184:5",
+    "errors": [],
+    "requests": [
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "id": 1,
+            "email": "seller.one@example.test",
+            "name": "Demo Seller One",
+            "avatar": "",
+            "role": "user"
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/auth/me.php",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "id": 1,
+            "email": "seller.one@example.test",
+            "name": "Demo Seller One",
+            "avatar": "",
+            "role": "user"
+          }
+        }
+      },
+      {
+        "url": "http://127.0.0.1:62029/api/report/index.php?from=2026-01&to=2026-12",
+        "method": "GET",
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "",
+          "data": {
+            "from": "2026-01",
+            "to": "2026-12",
+            "months": [
+              "2026-01",
+              "2026-02",
+              "2026-03",
+              "2026-04",
+              "2026-05",
+              "2026-06",
+              "2026-07",
+              "2026-08",
+              "2026-09",
+              "2026-10",
+              "2026-11",
+              "2026-12"
+            ],
+            "has_data": true,
+            "kpi": {
+              "total_customers": 6,
+              "total_customers_before": 0,
+              "total_customers_change_pct": null,
+              "new_customers": 6,
+              "new_customers_change_pct": null,
+              "conversion_rate": 50,
+              "converted_count": 3,
+              "revenue": 13100000,
+              "revenue_change_pct": null,
+              "orders": 5,
+              "orders_change_pct": null,
+              "aov": 2620000,
+              "receivable": 3500000,
+              "receivable_orders": 2
+            },
+            "new_customers": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1,
+              1,
+              0,
+              1,
+              2
+            ],
+            "converted": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            "total_customers": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              2,
+              3,
+              3,
+              4,
+              6
+            ],
+            "revenue": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5000000,
+              3000000,
+              0,
+              3600000,
+              1500000,
+              0
+            ],
+            "paid": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5000000,
+              1000000,
+              0,
+              3600000,
+              0,
+              0
+            ],
+            "orders": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              1,
+              1,
+              1
+            ],
+            "top_customers": [
+              {
+                "id": 1,
+                "code": "KH00001",
+                "name": "Demo Studio Alpha",
+                "orders": 3,
+                "revenue": 9500000,
+                "share_pct": 72.5
+              },
+              {
+                "id": 3,
+                "code": "KH00003",
+                "name": "Demo Shop Beta",
+                "orders": 2,
+                "revenue": 3600000,
+                "share_pct": 27.5
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+]

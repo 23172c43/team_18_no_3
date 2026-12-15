@@ -1,0 +1,14 @@
+[
+  {
+    "suite": "HTTP_SQL",
+    "pass_count": 15,
+    "fail_count": 1,
+    "error_count": 0
+  },
+  {
+    "suite": "Chromium",
+    "exit_code": 1,
+    "pass_count": 26,
+    "fail_count": 6
+  }
+]

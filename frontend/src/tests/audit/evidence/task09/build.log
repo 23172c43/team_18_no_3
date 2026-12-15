@@ -1,0 +1,18 @@
+
+> crm-no3-frontend@1.0.0 build
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 124 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.44 kB │ gzip:   0.32 kB
+dist/assets/index-CCKRufxn.css   11.15 kB │ gzip:   2.82 kB
+dist/assets/index-DYH9Hs4G.js   509.25 kB │ gzip: 166.68 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 796ms

@@ -1,0 +1,31 @@
+test_forgot_password_non_enumeration_flag_and_throttle (__main__.Acceptance.test_forgot_password_non_enumeration_flag_and_throttle) ... ok
+test_forgot_window_expiry_and_separate_session (__main__.Acceptance.test_forgot_window_expiry_and_separate_session) ... ok
+test_import_format_encoding_limits (__main__.Acceptance.test_import_format_encoding_limits) ... ok
+test_import_preview_commit_orders_customer_report (__main__.Acceptance.test_import_preview_commit_orders_customer_report) ... ok
+test_import_preview_is_session_scoped_and_clearable (__main__.Acceptance.test_import_preview_is_session_scoped_and_clearable) ... ok
+test_import_template_bom_duplicates_update_skip (__main__.Acceptance.test_import_template_bom_duplicates_update_skip) ... ok
+test_import_transaction_second_row_failure_and_retry (__main__.Acceptance.test_import_transaction_second_row_failure_and_retry) ... ok
+test_registration_activation_profile_avatar_session (__main__.Acceptance.test_registration_activation_profile_avatar_session) ... ok
+test_registration_avatar_invalid_and_validate_no_files (__main__.Acceptance.test_registration_avatar_invalid_and_validate_no_files) ... ok
+test_registration_duplicate_and_expired_activation (__main__.Acceptance.test_registration_duplicate_and_expired_activation) ... ok
+test_registration_password_matrix_no_writes (__main__.Acceptance.test_registration_password_matrix_no_writes) ... ok
+test_registration_rejects_executable_trailer (__main__.Acceptance.test_registration_rejects_executable_trailer) ... FAIL
+test_report_permissions_ranges_and_tenant_totals (__main__.Acceptance.test_report_permissions_ranges_and_tenant_totals) ... ok
+test_report_preserves_odd_aggregate_beyond_js_safe_integer (__main__.Acceptance.test_report_preserves_odd_aggregate_beyond_js_safe_integer) ... ok
+test_report_seven_kpi_sql_empty_previous_zero (__main__.Acceptance.test_report_seven_kpi_sql_empty_previous_zero) ... ok
+test_report_top_five_matches_sql (__main__.Acceptance.test_report_top_five_matches_sql) ... ok
+
+======================================================================
+FAIL: test_registration_rejects_executable_trailer (__main__.Acceptance.test_registration_rejects_executable_trailer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\NAM BON\web\team_18_no_3\frontend\src\tests\audit\run_task09.py", line 72, in test_registration_rejects_executable_trailer
+    self.api('user/register.php', self.registration(), status=422,
+  File "D:\NAM BON\web\team_18_no_3\frontend\src\tests\audit\run_core.py", line 59, in api
+    self.assertEqual(response.status, status, body)
+AssertionError: 200 != 422 : {'success': True, 'message': 'Đăng ký thành công. Vui lòng kiểm tra email để kích hoạt.', 'data': {'email': 'task08@example.test'}}
+
+----------------------------------------------------------------------
+Ran 16 tests in 9.464s
+
+FAILED (failures=1)

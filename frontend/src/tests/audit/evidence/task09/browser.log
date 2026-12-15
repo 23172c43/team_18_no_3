@@ -1,0 +1,158 @@
+✔ registration three steps activation and real login (1147.1339ms)
+✖ registration confirmation masks password (366.8111ms)
+✔ registration keyboard errors and loading (1195.2726ms)
+✔ activation browser expired and used tokens (511.9935ms)
+✔ registration network failure retry retains form (438.1576ms)
+✔ report browser no data (553.8675ms)
+✔ forgot keyboard validation success non enumeration (478.7879ms)
+✔ CSV browser preview confirm customers orders picker (751.9325ms)
+✖ imported customer visible in Customers destination (401.4687ms)
+✔ report real month filter seven KPI four charts top links (683.3315ms)
+✖ real protected return retains customer query (453.1402ms)
+✖ dashboard contact link real API (617.3258ms)
+✔ viewport 1440 /register (352.6794ms)
+✔ viewport 1440 /forgot-password (312.8317ms)
+✔ viewport 1440 /activate?token=invalid (309.3979ms)
+✔ viewport 1440 /customers/import (416.4335ms)
+✔ viewport 1440 /report (502.9978ms)
+✔ viewport 768 /register (340.8193ms)
+✔ viewport 768 /forgot-password (309.9026ms)
+✔ viewport 768 /activate?token=invalid (288.2976ms)
+✔ viewport 768 /customers/import (411.6574ms)
+✔ viewport 768 /report (543.0834ms)
+✔ viewport 375 /register (335.1731ms)
+✔ viewport 375 /forgot-password (313.4524ms)
+✔ viewport 375 /activate?token=invalid (310.6293ms)
+✔ viewport 375 /customers/import (452.6405ms)
+✖ viewport 375 /report (539.2931ms)
+✔ viewport 320 /register (336.2286ms)
+✔ viewport 320 /forgot-password (293.7734ms)
+✔ viewport 320 /activate?token=invalid (330.1748ms)
+✔ viewport 320 /customers/import (411.0238ms)
+✖ viewport 320 /report (498.8154ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 26
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16165.0928
+
+✖ failing tests:
+
+test at src\tests\audit\task09.browser.mjs:13:9
+✖ registration confirmation masks password (366.8111ms)
+  AssertionError [ERR_ASSERTION]: plaintext password exposed at confirmation
+  
+  true !== false
+  
+      at file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:68:12
+      at async TestContext.<anonymous> (file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:21:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      at async run (file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:13:3)
+      at async file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:66:3 {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src\tests\audit\task09.browser.mjs:13:9
+✖ imported customer visible in Customers destination (401.4687ms)
+  AssertionError [ERR_ASSERTION]: {"success":false,"message":"Dữ liệu không hợp lệ.","errors":{"need_contact":"Bộ lọc không hợp lệ."}}
+  
+  422 !== 200
+  
+      at file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:148:35
+      at async TestContext.<anonymous> (file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:21:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      at async run (file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:13:3)
+      at async file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:144:3 {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 422,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src\tests\audit\task09.browser.mjs:13:9
+✖ real protected return retains customer query (453.1402ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + ''
+  - '?customer_id=1'
+  
+      at file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:175:12
+      at async TestContext.<anonymous> (file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:21:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      at async run (file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:13:3)
+      at async file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:171:3 {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: '?customer_id=1',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src\tests\audit\task09.browser.mjs:13:9
+✖ dashboard contact link real API (617.3258ms)
+  AssertionError [ERR_ASSERTION]: {"success":false,"message":"Dữ liệu không hợp lệ.","errors":{"need_contact":"Bộ lọc không hợp lệ."}}
+  
+  422 !== 200
+  
+      at file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:181:35
+      at async TestContext.<anonymous> (file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:21:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      at async run (file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:13:3)
+      at async file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:177:3 {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 422,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src\tests\audit\task09.browser.mjs:13:9
+✖ viewport 375 /report (539.2931ms)
+  AssertionError [ERR_ASSERTION]: {"viewport":375,"document":432,"offenders":[{"tag":"DIV","class":"blk","right":432},{"tag":"H3","class":"","right":415},{"tag":"P","class":"hint","right":415},{"tag":"DIV","class":"","right":415},{"tag":"CANVAS","class":"","right":415},{"tag":"DIV","class":"blk","right":432},{"tag":"H3","class":"","right":415},{"tag":"P","class":"hint","right":415}]}
+      at file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:191:14
+      at async TestContext.<anonymous> (file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:21:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      at async run (file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:13:3)
+      at async file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:184:5 {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at src\tests\audit\task09.browser.mjs:13:9
+✖ viewport 320 /report (498.8154ms)
+  AssertionError [ERR_ASSERTION]: {"viewport":320,"document":432,"offenders":[{"tag":"DIV","class":"blk","right":432},{"tag":"H3","class":"","right":415},{"tag":"P","class":"hint","right":415},{"tag":"DIV","class":"","right":415},{"tag":"CANVAS","class":"","right":415},{"tag":"DIV","class":"blk","right":432},{"tag":"H3","class":"","right":415},{"tag":"P","class":"hint","right":415}]}
+      at file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:191:14
+      at async TestContext.<anonymous> (file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:21:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      at async run (file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:13:3)
+      at async file:///D:/NAM%20BON/web/team_18_no_3/frontend/src/tests/audit/task09.browser.mjs:184:5 {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

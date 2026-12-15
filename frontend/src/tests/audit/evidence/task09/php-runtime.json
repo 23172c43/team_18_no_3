@@ -1,0 +1,8 @@
+{
+  "logs_checked": [
+    "http-0.log",
+    "http-1.log",
+    "http-tests.log"
+  ],
+  "runtime_errors": []
+}
