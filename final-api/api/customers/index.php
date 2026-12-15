@@ -11,13 +11,13 @@ if (array_key_exists('id', $_GET)) {
     if ($requestedId === null) jsonValidation(['id' => 'ID khách hàng không hợp lệ.']);
 }
 
-function customerQueryInt(mixed $value, int $max): ?int { if (!is_string($value) || !preg_match('/^[0-9]+$/D', $value)) return null; $digits = ltrim($value, '0') ?: '0'; if (strlen($digits) > strlen((string) $max) || (strlen($digits) === strlen((string) $max) && strcmp($digits, (string) $max) > 0)) return null; return (int) $digits; }
+function customerQueryInt(mixed $value, int $max): ?int { if (!is_string($value) || !preg_match('/^[0-9]+$/D', $value)) return null; $digits = ltrim($value, '0') ?: '0'; if ($digits === '0' || strlen($digits) > strlen((string) $max) || (strlen($digits) === strlen((string) $max) && strcmp($digits, (string) $max) > 0)) return null; return (int) $digits; }
 function customerQueryDate(mixed $value): bool { if ($value === '') return true; if (!is_string($value) || !preg_match('/^\d{4}-\d{2}-\d{2}$/D', $value)) return false; $d = DateTimeImmutable::createFromFormat('!Y-m-d', $value, new DateTimeZone('Asia/Ho_Chi_Minh')); return $d !== false && $d->format('Y-m-d') === $value; }
 
 $errors = [];
 $page = customerQueryInt($_GET['page'] ?? '1', 2147483647); $pageSize = customerQueryInt($_GET['page_size'] ?? '10', 20);
 if ($page === null) $errors['page'] = 'Trang không hợp lệ.'; if (!in_array($pageSize, [10, 20], true)) $errors['page_size'] = 'Chỉ hỗ trợ 10 hoặc 20 dòng.';
-$q = $_GET['q'] ?? ($_GET['search'] ?? ''); $from = $_GET['date_from'] ?? ''; $to = $_GET['date_to'] ?? ''; $needContact = $_GET['need_contact'] ?? '';
+$q = $_GET['q'] ?? ($_GET['search'] ?? ''); $from = $_GET['date_from'] ?? ''; $to = $_GET['date_to'] ?? ''; $needContact = $_GET['need_contact'] ?? ''; if ($needContact === 'true') $needContact = '1'; if ($needContact === 'false') $needContact = '0';
 $types = $_GET['customer_type'] ?? ($_GET['type'] ?? []); if (is_string($types)) $types = $types === '' ? [] : explode(',', $types);
 if (!is_array($types) || count($types) > 2 || array_diff($types, ['1', '2']) !== []) $errors['customer_type'] = 'Phân loại khách hàng không hợp lệ.';
 if (!is_string($q) || !mb_check_encoding($q, 'UTF-8') || mb_strlen($q) > 100) $errors['q'] = 'Từ khóa không hợp lệ.';
