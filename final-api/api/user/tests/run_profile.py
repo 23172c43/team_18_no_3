@@ -222,6 +222,7 @@ class ProfileHTTP(unittest.TestCase):
     def test_06b_accept_valid_image_containing_php_tag_bytes(self):
         # Appended bytes are stripped by GD re-encoding, so a valid image that
         # happens to contain 0x3C 0x3F (including real JPEG entropy data) is accepted.
+        gif = (ENV.images / 'valid.gif').read_bytes()
         payload = gif + b'<?php echo 1; ?>'
         avatar = self.api(fields={'name': 'Image'}, files=[('note.gif', payload, 'image/gif')])['data']['avatar']
         self.assertRegex(avatar, r'^u1_[a-f0-9]{32}\.gif$')

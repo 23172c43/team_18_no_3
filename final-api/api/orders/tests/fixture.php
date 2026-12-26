@@ -23,6 +23,7 @@ $stmt = db()->prepare($role === 'admin' ? 'SELECT * FROM admins WHERE id = ?' : 
 $stmt->execute([(int) $id]);
 $row = $stmt->fetch();
 if (!$row) throw new RuntimeException('Missing fixture account');
+$row['login_at'] = date('Y-m-d H:i');
 if ($role === 'admin') setSessionAdmin($row); else setSessionUser($row);
 $cookie = 'PHPSESSID=' . session_id();
 session_write_close();
