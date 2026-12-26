@@ -155,7 +155,8 @@ def main():
                        ('php-runtime.json',diagnostics),('maintainability.json',style)]:
         (destination/name).write_text(json.dumps(value,ensure_ascii=False,indent=2),encoding='utf-8')
     diff=subprocess.check_output(['git','-C',str(ROOT),'diff','--binary','origin/main','--',
-       'frontend/src/tests','final-api/api/orders/tests','final-api/api/user/tests','final-api/sql/tests'])
+       'frontend/src/tests','final-api/api/orders/tests','final-api/api/user/tests','final-api/sql/tests',
+       ':(exclude)frontend/src/tests/audit/evidence/**', ':(exclude)**/*.md'])
     (destination/'harness.diff').write_bytes(diff)
     manifest={str(p.relative_to(destination)).replace('\\','/'):hashlib.sha256(p.read_bytes()).hexdigest()
               for p in destination.rglob('*') if p.is_file()}
