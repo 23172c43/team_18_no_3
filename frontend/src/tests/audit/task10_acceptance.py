@@ -129,7 +129,8 @@ class Acceptance(t09.Acceptance):
         subprocess.run([core.ENV.php,'-d','session.save_path='+str(core.ENV.sessions),'-r',
           'session_id($argv[1]); session_start(); $_SESSION["user"]["login_at"]="2026-01-01 01:23"; session_write_close();',sid],check=True)
         self.assertEqual(self.api('auth/me.php')['data']['login_at'],'2026-01-01 01:23')
-        self.api('user/profile.php',dict(name='TASK10 timestamp'))
+        self.api('user/profile.php',dict(name='TASK10 timestamp'),
+                 upload=('avatar','valid.png',(core.ENV.images/'valid.png').read_bytes(),'image/png'))
         self.assertEqual(self.api('auth/me.php')['data']['login_at'],'2026-01-01 01:23')
         self.api('user/change_password.php',dict(current_password='DemoCrm2026',new_password='Task10Changed2026',confirm_password='Task10Changed2026'))
         self.assertEqual(self.api('auth/me.php')['data']['login_at'],'2026-01-01 01:23')
@@ -147,6 +148,33 @@ class Acceptance(t09.Acceptance):
         self.api('admin/user_action.php',dict(id=1,action='reset'))
         self.assertEqual(core.ENV.mysql('SELECT password FROM users WHERE id=1'),before,
                          'Reset without pending request must not replace password')
+
+    def test_admin_reset_mail_failure_rolls_back(self):
+        self.admin()
+        env=core.ENV
+        env.mysql('UPDATE users SET reset_requested=1 WHERE id=1')
+        before=env.mysql('SELECT password,reset_requested FROM users WHERE id=1')
+        log=env.web/'batch/log/mail.log'
+        saved=env.root/'mail-before-failure.private'
+        if log.exists(): log.rename(saved)
+        log.mkdir()
+        try:
+            self.api('admin/user_action.php',dict(id=1,action='reset'),status=500)
+            self.assertEqual(env.mysql('SELECT password,reset_requested FROM users WHERE id=1'),before)
+        finally:
+            log.rmdir()
+            if saved.exists(): saved.rename(log)
+
+    def test_customer_save_failure_rolls_back(self):
+        self.login()
+        env=core.ENV
+        before=env.mysql('SELECT COUNT(*) FROM customers')
+        env.mysql("CREATE TRIGGER task10_customer_failure BEFORE INSERT ON customers FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='TASK10 injected failure'")
+        try:
+            self.api('customers/save.php',self.customer(),status=500)
+            self.assertEqual(env.mysql('SELECT COUNT(*) FROM customers'),before)
+        finally:
+            env.mysql('DROP TRIGGER task10_customer_failure')
 
     def test_registration_stored_bytes_retain_inert_marker(self):
         original=(core.ENV.images/'valid.gif').read_bytes()+b'TASK10_INERT_TRAILER'
@@ -228,7 +256,12 @@ if __name__=='__main__':
         with (env.root/'browser.log').open('wb') as log:
             browser=subprocess.run(['node','--test',str(HERE/'task10.browser.mjs')],cwd=core.ROOT/'frontend',env=child,stdout=log,stderr=subprocess.STDOUT)
         print((env.root/'browser.log').read_text(encoding='utf-8'),flush=True)
+        env.reset()
+        with (env.web/'.env').open('a') as f: f.write('MAIL_DRIVER=log\n')
+        with (env.root/'admin-browser.log').open('wb') as log:
+            admin_browser=subprocess.run(['node','--test',str(HERE/'task10.admin.browser.mjs')],cwd=core.ROOT/'frontend',env=child,stdout=log,stderr=subprocess.STDOUT)
+        print((env.root/'admin-browser.log').read_text(encoding='utf-8'),flush=True)
         print('TASK10 acceptance artifacts:',env.root,flush=True)
-        raise SystemExit(int(not result.wasSuccessful() or browser.returncode!=0))
+        raise SystemExit(int(not result.wasSuccessful() or browser.returncode!=0 or admin_browser.returncode!=0))
     finally:
         env.close()
