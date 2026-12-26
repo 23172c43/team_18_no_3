@@ -1,5 +1,6 @@
 """All TASK09/Core cases plus targeted post-merge checks, production unmodified."""
 import hashlib
+import html
 import importlib.util
 import json
 import os
@@ -88,10 +89,13 @@ class Acceptance(t09.Acceptance):
         response = self.api('admin/users.php?page_size=11',status=422)
         self.assertRegex(response['errors']['page_size'],r'[À-ỹ]')
 
-    def test_admin_lock_unlock_permissions_delete(self):
+    def test_admin_role_permissions(self):
         self.api('admin/users.php',status=401)
         self.login()
         self.api('admin/users.php',status=403)
+
+    def test_admin_lock_unlock_and_delete(self):
+        self.login()
         user_client=self.client
         self.client=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(core.http.cookiejar.CookieJar()))
         self.admin()
@@ -116,7 +120,24 @@ class Acceptance(t09.Acceptance):
         self.assertIsNotNone(temporary)
         self.assertEqual(len(temporary[1]),10)
         self.assertRegex(temporary[1],r'\d')
-        self.assertTrue(core.ENV.verify(temporary[1]))
+        self.assertTrue(core.ENV.verify(html.unescape(temporary[1])))
+
+    def test_real_login_at_preserved_and_role_switch(self):
+        self.login()
+        jar=next(h.cookiejar for h in self.client.handlers if hasattr(h,'cookiejar'))
+        sid=next(c.value for c in jar if c.name=='PHPSESSID')
+        subprocess.run([core.ENV.php,'-d','session.save_path='+str(core.ENV.sessions),'-r',
+          'session_id($argv[1]); session_start(); $_SESSION["user"]["login_at"]="2026-01-01 01:23"; session_write_close();',sid],check=True)
+        self.assertEqual(self.api('auth/me.php')['data']['login_at'],'2026-01-01 01:23')
+        self.api('user/profile.php',dict(name='TASK10 timestamp'))
+        self.assertEqual(self.api('auth/me.php')['data']['login_at'],'2026-01-01 01:23')
+        self.api('user/change_password.php',dict(current_password='DemoCrm2026',new_password='Task10Changed2026',confirm_password='Task10Changed2026'))
+        self.assertEqual(self.api('auth/me.php')['data']['login_at'],'2026-01-01 01:23')
+        self.admin()
+        data=self.api('auth/me.php')['data']
+        self.assertEqual(data['role'],'admin')
+        self.assertNotEqual(data['login_at'],'2026-01-01 01:23')
+        self.api('user/profile.php',status=403)
 
     def test_admin_reset_replay_requires_pending_flag(self):
         self.admin()

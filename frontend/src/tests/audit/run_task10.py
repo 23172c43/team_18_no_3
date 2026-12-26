@@ -31,6 +31,7 @@ def main():
     out = Path(tempfile.mkdtemp(prefix='crm_task10_'))
     print('TASK10 artifacts:', out, flush=True)
     child = os.environ | {'PYTHONDONTWRITEBYTECODE': '1', 'PYTHONIOENCODING': 'utf-8',
+                              'NODE_OPTIONS': '--test-reporter=tap',
                               'CRM_AUDIT_CACHE': str(out / 'vite-cache')}
     summary = []
 
@@ -110,7 +111,7 @@ def main():
     child.pop('CRM_TEST_URL')
     for module in ['orders','dashboard','profile']:
         run(module+'-browser-adapter', [sys.executable,f'src/tests/{module}/run_real.py'], FRONT)
-    run('postmerge-original', [sys.executable, str(HERE/'run_postmerge.py')])
+    run('postmerge-real', [sys.executable, str(HERE/'run_postmerge.py')])
     # Acceptance inherits all run_core cases, so run_core is not counted twice.
     run('core-acceptance', [sys.executable, str(HERE/'task10_acceptance.py')])
     run('git-diff-check', ['git','diff','--check'])
