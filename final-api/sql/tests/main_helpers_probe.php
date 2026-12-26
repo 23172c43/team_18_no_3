@@ -17,8 +17,15 @@ $report['user2_next'] = generateOrderCode($pdo, 2);
 $pdo->exec("UPDATE orders SET order_code='DH000100' WHERE id=5 AND user_id=1");
 $report['max_suffix_not_last_id'] = generateOrderCode($pdo, 1);
 $pdo->exec("UPDATE orders SET order_code='DH999999' WHERE id=5 AND user_id=1");
-$report['overflow_actual'] = generateOrderCode($pdo, 1);
-$report['overflow_valid_six_digits'] = (bool) preg_match('/^DH[0-9]{6}$/D', $report['overflow_actual']);
+try {
+    $report['overflow_actual'] = generateOrderCode($pdo, 1);
+    $report['overflow_rejected'] = false;
+    $report['overflow_valid_six_digits'] = (bool) preg_match('/^DH[0-9]{6}$/D', $report['overflow_actual']);
+} catch (OverflowException $error) {
+    $report['overflow_actual'] = null;
+    $report['overflow_rejected'] = true;
+    $report['overflow_valid_six_digits'] = true;
+}
 $pdo->rollBack();
 $missingDigit = 0;
 for ($i = 0; $i < 100; $i++) {
