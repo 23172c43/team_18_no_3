@@ -1,0 +1,28 @@
+[Sat Dec 26 21:23:34 2026] PHP 8.2.12 Development Server (http://127.0.0.1:51895) started
+[Sat Dec 26 21:23:34 2026] 127.0.0.1:51905 Accepted
+[Sat Dec 26 21:23:34 2026] 127.0.0.1:51905 [401]: GET /api/orders/index.php
+[Sat Dec 26 21:23:34 2026] 127.0.0.1:51905 Closing
+[Sat Dec 26 21:23:36 2026] 127.0.0.1:57736 Accepted
+[Sat Dec 26 21:23:36 2026] 127.0.0.1:57736 [200]: GET /api/dashboard/reminders.php
+[Sat Dec 26 21:23:36 2026] 127.0.0.1:57736 Closing
+[Sat Dec 26 21:23:36 2026] 127.0.0.1:57738 Accepted
+[Sat Dec 26 21:23:36 2026] 127.0.0.1:57738 [200]: GET /api/dashboard/reminders.php?user_id=2
+[Sat Dec 26 21:23:36 2026] 127.0.0.1:57738 Closing
+[Sat Dec 26 21:23:36 2026] 127.0.0.1:57740 Accepted
+[Sat Dec 26 21:23:36 2026] 127.0.0.1:57740 [200]: GET /api/customers/index.php?q=&date_from=&date_to=&page=1&page_size=10&need_contact=1&customer_type=
+[Sat Dec 26 21:23:36 2026] 127.0.0.1:57740 Closing
+[Sat Dec 26 21:23:36 2026] 127.0.0.1:57742 Accepted
+[Sat Dec 26 21:23:36 2026] 127.0.0.1:57742 [200]: GET /api/dashboard/reminders.php
+[Sat Dec 26 21:23:36 2026] 127.0.0.1:57742 Closing
+[Sat Dec 26 21:23:36 2026] 127.0.0.1:57744 Accepted
+[Sat Dec 26 21:23:36 2026] 127.0.0.1:57744 [200]: GET /api/orders/index.php?customer=&product_name=&date_from=&date_to=&page=1&page_size=10&payment_status=1,2
+[Sat Dec 26 21:23:36 2026] 127.0.0.1:57744 Closing
+[Sat Dec 26 21:23:37 2026] 127.0.0.1:49904 Accepted
+[Sat Dec 26 21:23:37 2026] 127.0.0.1:49904 [200]: GET /api/dashboard/reminders.php
+[Sat Dec 26 21:23:37 2026] 127.0.0.1:49904 Closing
+[Sat Dec 26 21:23:37 2026] 127.0.0.1:49908 Accepted
+[Sat Dec 26 21:23:37 2026] 127.0.0.1:49908 [200]: GET /api/dashboard/reminders.php?user_id=1
+[Sat Dec 26 21:23:37 2026] 127.0.0.1:49908 Closing
+[Sat Dec 26 21:23:37 2026] 127.0.0.1:64587 Accepted
+[Sat Dec 26 21:23:37 2026] 127.0.0.1:64587 [401]: GET /api/dashboard/reminders.php
+[Sat Dec 26 21:23:37 2026] 127.0.0.1:64587 Closing

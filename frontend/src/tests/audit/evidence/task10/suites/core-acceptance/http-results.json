@@ -1,0 +1,148 @@
+[
+  {
+    "id": "__main__.Acceptance.test_activity_invalid_dates_and_vietnamese_validation",
+    "status": "FAIL",
+    "detail": "Traceback (most recent call last):\n  File \"D:\\NAM BON\\web\\team_18_no_3\\.task10-worktree\\frontend\\src\\tests\\audit\\task10_acceptance.py\", line 67, in test_activity_invalid_dates_and_vietnamese_validation\n    self.assertEqual(result['errors']['activity_type'],'Hình thức chăm sóc không hợp lệ.')\nAssertionError: 'Invalid activity type.' != 'Hình thức chăm sóc không hợp lệ.'\n- Invalid activity type.\n+ Hình thức chăm sóc không hợp lệ.\n\n"
+  },
+  {
+    "id": "__main__.Acceptance.test_activity_valid_seconds_and_minutes",
+    "status": "FAIL",
+    "detail": "Traceback (most recent call last):\n  File \"D:\\NAM BON\\web\\team_18_no_3\\.task10-worktree\\frontend\\src\\tests\\audit\\task10_acceptance.py\", line 61, in test_activity_valid_seconds_and_minutes\n    self.api('customers/activity.php',self.activity(activity_at=value))\n  File \"D:\\NAM BON\\web\\team_18_no_3\\.task10-worktree\\frontend\\src\\tests\\audit\\run_core.py\", line 63, in api\n    self.assertEqual(response.status, status, body)\nAssertionError: 422 != 200 : {'success': False, 'message': 'Dữ liệu không hợp lệ.', 'errors': {'activity_at': 'Invalid activity time.'}}\n"
+  },
+  {
+    "id": "__main__.Acceptance.test_admin_list_filters_and_pagination",
+    "status": "PASS"
+  },
+  {
+    "id": "__main__.Acceptance.test_admin_lock_unlock_and_delete",
+    "status": "PASS"
+  },
+  {
+    "id": "__main__.Acceptance.test_admin_reset_mail_failure_rolls_back",
+    "status": "PASS"
+  },
+  {
+    "id": "__main__.Acceptance.test_admin_reset_mail_log",
+    "status": "PASS"
+  },
+  {
+    "id": "__main__.Acceptance.test_admin_reset_replay_requires_pending_flag",
+    "status": "FAIL",
+    "detail": "Traceback (most recent call last):\n  File \"D:\\NAM BON\\web\\team_18_no_3\\.task10-worktree\\frontend\\src\\tests\\audit\\task10_acceptance.py\", line 149, in test_admin_reset_replay_requires_pending_flag\n    self.assertEqual(core.ENV.mysql('SELECT password FROM users WHERE id=1'),before,\nAssertionError: '[REDACTED_HASH]' != '[REDACTED_HASH]'\n- [REDACTED_HASH]\n+ [REDACTED_HASH]\n : Reset without pending request must not replace password\n"
+  },
+  {
+    "id": "__main__.Acceptance.test_admin_role_permissions",
+    "status": "FAIL",
+    "detail": "Traceback (most recent call last):\n  File \"D:\\NAM BON\\web\\team_18_no_3\\.task10-worktree\\frontend\\src\\tests\\audit\\task10_acceptance.py\", line 95, in test_admin_role_permissions\n    self.api('admin/users.php',status=403)\n  File \"D:\\NAM BON\\web\\team_18_no_3\\.task10-worktree\\frontend\\src\\tests\\audit\\run_core.py\", line 63, in api\n    self.assertEqual(response.status, status, body)\nAssertionError: 401 != 403 : {'success': False, 'message': 'Vui lòng đăng nhập.'}\n"
+  },
+  {
+    "id": "__main__.Acceptance.test_admin_search_native_prepares",
+    "status": "FAIL",
+    "detail": "Traceback (most recent call last):\n  File \"D:\\NAM BON\\web\\team_18_no_3\\.task10-worktree\\frontend\\src\\tests\\audit\\task10_acceptance.py\", line 84, in test_admin_search_native_prepares\n    data = self.api('admin/users.php?q=seller.one')['data']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\NAM BON\\web\\team_18_no_3\\.task10-worktree\\frontend\\src\\tests\\audit\\run_core.py\", line 63, in api\n    self.assertEqual(response.status, status, body)\nAssertionError: 500 != 200 : {'success': False, 'message': 'Unable to load users.'}\n"
+  },
+  {
+    "id": "__main__.Acceptance.test_admin_vietnamese_validation",
+    "status": "FAIL",
+    "detail": "Traceback (most recent call last):\n  File \"D:\\NAM BON\\web\\team_18_no_3\\.task10-worktree\\frontend\\src\\tests\\audit\\task10_acceptance.py\", line 90, in test_admin_vietnamese_validation\n    self.assertRegex(response['errors']['page_size'],r'[À-ỹ]')\nAssertionError: Regex didn't match: '[À-ỹ]' not found in 'Page size must be 10 or 20.'\n"
+  },
+  {
+    "id": "__main__.Acceptance.test_batch_cli_and_http_guard",
+    "status": "PASS"
+  },
+  {
+    "id": "__main__.Acceptance.test_customer_boolean_filters",
+    "status": "PASS"
+  },
+  {
+    "id": "__main__.Acceptance.test_customer_crud_transaction_and_owner",
+    "status": "PASS"
+  },
+  {
+    "id": "__main__.Acceptance.test_customer_save_failure_rolls_back",
+    "status": "PASS"
+  },
+  {
+    "id": "__main__.Acceptance.test_customer_vietnamese_validation",
+    "status": "FAIL",
+    "detail": "Traceback (most recent call last):\n  File \"D:\\NAM BON\\web\\team_18_no_3\\.task10-worktree\\frontend\\src\\tests\\audit\\task10_acceptance.py\", line 52, in test_customer_vietnamese_validation\n    self.assertEqual(data['errors']['name'],'Hãy nhập tên khách hàng.')\nAssertionError: 'Name is required.' != 'Hãy nhập tên khách hàng.'\n- Name is required.\n+ Hãy nhập tên khách hàng.\n\n"
+  },
+  {
+    "id": "__main__.Acceptance.test_forgot_password_non_enumeration_flag_and_throttle",
+    "status": "PASS"
+  },
+  {
+    "id": "__main__.Acceptance.test_forgot_window_expiry_and_separate_session",
+    "status": "PASS"
+  },
+  {
+    "id": "__main__.Acceptance.test_import_format_encoding_limits",
+    "status": "PASS"
+  },
+  {
+    "id": "__main__.Acceptance.test_import_preview_commit_orders_customer_report",
+    "status": "PASS"
+  },
+  {
+    "id": "__main__.Acceptance.test_import_preview_is_session_scoped_and_clearable",
+    "status": "PASS"
+  },
+  {
+    "id": "__main__.Acceptance.test_import_template_bom_duplicates_update_skip",
+    "status": "PASS"
+  },
+  {
+    "id": "__main__.Acceptance.test_import_transaction_second_row_failure_and_retry",
+    "status": "PASS"
+  },
+  {
+    "id": "__main__.Acceptance.test_real_login_at_preserved_and_role_switch",
+    "status": "PASS"
+  },
+  {
+    "id": "__main__.Acceptance.test_registration_activation_profile_avatar_session",
+    "status": "PASS"
+  },
+  {
+    "id": "__main__.Acceptance.test_registration_avatar_invalid_and_validate_no_files",
+    "status": "PASS"
+  },
+  {
+    "id": "__main__.Acceptance.test_registration_duplicate_and_expired_activation",
+    "status": "PASS"
+  },
+  {
+    "id": "__main__.Acceptance.test_registration_password_matrix_no_writes",
+    "status": "PASS"
+  },
+  {
+    "id": "__main__.Acceptance.test_registration_rejects_executable_trailer",
+    "status": "FAIL",
+    "detail": "Traceback (most recent call last):\n  File \"D:\\NAM BON\\web\\team_18_no_3\\.task10-worktree\\frontend\\src\\tests\\audit\\run_task09.py\", line 72, in test_registration_rejects_executable_trailer\n    self.api('user/register.php', self.registration(), status=422,\n  File \"D:\\NAM BON\\web\\team_18_no_3\\.task10-worktree\\frontend\\src\\tests\\audit\\run_core.py\", line 63, in api\n    self.assertEqual(response.status, status, body)\nAssertionError: 200 != 422 : {'success': True, 'message': 'Đăng ký thành công. Vui lòng kiểm tra email để kích hoạt.', 'data': {'email': 'task08@example.test'}}\n"
+  },
+  {
+    "id": "__main__.Acceptance.test_registration_stored_bytes_retain_inert_marker",
+    "status": "FAIL",
+    "detail": "Traceback (most recent call last):\n  File \"D:\\NAM BON\\web\\team_18_no_3\\.task10-worktree\\frontend\\src\\tests\\audit\\task10_acceptance.py\", line 188, in test_registration_stored_bytes_retain_inert_marker\n    self.assertNotIn(b'TASK10_INERT_TRAILER',stored,'Registration must sanitize image trailers under security acceptance')\nAssertionError: b'TASK10_INERT_TRAILER' unexpectedly found in b'GIF87a\\x10\\x00\\x10\\x00\\x80\\x00\\x00,\\x8a\\xdc\\x00\\x00\\x00,\\x00\\x00\\x00\\x00\\x10\\x00\\x10\\x00\\x00\\x02\\x0e\\x84\\x8f\\xa9\\xcb\\xed\\x0f\\xa3\\x9c\\xb4\\xda\\x8b\\xb3>\\x05\\x00;TASK10_INERT_TRAILER' : Registration must sanitize image trailers under security acceptance\n"
+  },
+  {
+    "id": "__main__.Acceptance.test_report_permissions_ranges_and_tenant_totals",
+    "status": "PASS"
+  },
+  {
+    "id": "__main__.Acceptance.test_report_preserves_odd_aggregate_beyond_js_safe_integer",
+    "status": "PASS"
+  },
+  {
+    "id": "__main__.Acceptance.test_report_seven_kpi_sql_empty_previous_zero",
+    "status": "PASS"
+  },
+  {
+    "id": "__main__.Acceptance.test_report_top_five_matches_sql",
+    "status": "PASS"
+  },
+  {
+    "id": "__main__.Acceptance.test_shared_helper_vietnamese_message",
+    "status": "FAIL",
+    "detail": "Traceback (most recent call last):\n  File \"D:\\NAM BON\\web\\team_18_no_3\\.task10-worktree\\frontend\\src\\tests\\audit\\task10_acceptance.py\", line 193, in test_shared_helper_vietnamese_message\n    self.assertEqual(result,'Mật khẩu ngẫu nhiên phải dài ít nhất 8 ký tự.')\nAssertionError: 'Password must be at least 8 characters.' != 'Mật khẩu ngẫu nhiên phải dài ít nhất 8 ký tự.'\n- Password must be at least 8 characters.\n+ Mật khẩu ngẫu nhiên phải dài ít nhất 8 ký tự.\n\n"
+  }
+]

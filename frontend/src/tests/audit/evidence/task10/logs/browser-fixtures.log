@@ -1,0 +1,272 @@
+TAP version 13
+# Subtest: Dashboard with mocked Axios adapter in Chromium
+    # Subtest: unwrapped envelope, exact large VND, server calendar labels and escaped names
+    ok 1 - unwrapped envelope, exact large VND, server calendar labels and escaped names
+      ---
+      duration_ms: 96.5071
+      type: 'test'
+      ...
+    # Subtest: customer/order links and exact filter query parameters
+    ok 2 - customer/order links and exact filter query parameters
+      ---
+      duration_ms: 23.8102
+      type: 'test'
+      ...
+    # Subtest: 1440/768/375/320px fit page; tables scroll inside their regions
+    ok 3 - 1440/768/375/320px fit page; tables scroll inside their regions
+      ---
+      duration_ms: 269.0865
+      type: 'test'
+      ...
+    # Subtest: loading and newer refresh wins even if older adapter resolves last
+    ok 4 - loading and newer refresh wins even if older adapter resolves last
+      ---
+      duration_ms: 88.9897
+      type: 'test'
+      ...
+    # Subtest: generic error, retry, and empty zero totals
+    ok 5 - generic error, retry, and empty zero totals
+      ---
+      duration_ms: 55.1543
+      type: 'test'
+      ...
+    # Subtest: defensive ten-row limit and safe unmount while request is pending
+    ok 6 - defensive ten-row limit and safe unmount while request is pending
+      ---
+      duration_ms: 127.5694
+      type: 'test'
+      ...
+    # Subtest: business 401 uses the shared Axios/AuthContext session redirect
+    ok 7 - business 401 uses the shared Axios/AuthContext session redirect
+      ---
+      duration_ms: 57.2472
+      type: 'test'
+      ...
+    1..7
+ok 1 - Dashboard with mocked Axios adapter in Chromium
+  ---
+  duration_ms: 1732.0164
+  type: 'test'
+  ...
+# Subtest: Member 3 React foundation in Chromium
+    # Subtest: login fixture returns identity directly and me restores User/Admin header
+    ok 1 - login fixture returns identity directly and me restores User/Admin header
+      ---
+      duration_ms: 1382.1442
+      type: 'test'
+      ...
+    # Subtest: public routes render while session restoration is still pending
+    ok 2 - public routes render while session restoration is still pending
+      ---
+      duration_ms: 698.4971
+      type: 'test'
+      ...
+    # Subtest: all route declarations render and new/import paths beat customer IDs
+    ok 3 - all route declarations render and new/import paths beat customer IDs
+      ---
+      duration_ms: 2003.5824
+      type: 'test'
+      ...
+    # Subtest: protected routes wait for session restoration; business 401 expires the UI session
+    ok 4 - protected routes wait for session restoration; business 401 expires the UI session
+      ---
+      duration_ms: 334.4965
+      type: 'test'
+      ...
+    # Subtest: a real default-export page replaces the pending notice automatically
+    ok 5 - a real default-export page replaces the pending notice automatically
+      ---
+      duration_ms: 268.2252
+      type: 'test'
+      ...
+    # Subtest: existing ProtectedRoute redirects anonymous and wrong-role users
+    ok 6 - existing ProtectedRoute redirects anonymous and wrong-role users
+      ---
+      duration_ms: 2110.0341
+      type: 'test'
+      ...
+    # Subtest: admin navigation excludes user modules and profile
+    ok 7 - admin navigation excludes user modules and profile
+      ---
+      duration_ms: 449.0931
+      type: 'test'
+      ...
+    # Subtest: mobile menu, user dropdown, avatar fallback, focus and overflow
+    ok 8 - mobile menu, user dropdown, avatar fallback, focus and overflow
+      ---
+      duration_ms: 621.0516
+      type: 'test'
+      ...
+    # Subtest: styles integrate actual member2 components from origin/main without merging
+    ok 9 - styles integrate actual member2 components from origin/main without merging
+      ---
+      duration_ms: 626.1502
+      type: 'test'
+      ...
+    # Subtest: member2 StepBar source can be compiled for integration
+    ok 10 - member2 StepBar source can be compiled for integration
+      ---
+      duration_ms: 25.17
+      type: 'test'
+      ...
+    # Subtest: logout calls the existing contract and failure is not reported as server success
+    ok 11 - logout calls the existing contract and failure is not reported as server success
+      ---
+      duration_ms: 877.1982
+      type: 'test'
+      ...
+    1..11
+ok 2 - Member 3 React foundation in Chromium
+  ---
+  duration_ms: 9848.8447
+  type: 'test'
+  ...
+# Subtest: Orders frontend with mocked HTTP
+    # Subtest: list filters, exact totals, pagination and escaped text
+    ok 1 - list filters, exact totals, pagination and escaped text
+      ---
+      duration_ms: 982.6227
+      type: 'test'
+      ...
+    # Subtest: delete Cancel/ESC never writes; confirm refreshes empty last page
+    ok 2 - delete Cancel/ESC never writes; confirm refreshes empty last page
+      ---
+      duration_ms: 630.6652
+      type: 'test'
+      ...
+    # Subtest: stale filter responses cannot overwrite newer search
+    ok 3 - stale filter responses cannot overwrite newer search
+      ---
+      duration_ms: 1011.6324
+      type: 'test'
+      ...
+    # Subtest: create three steps, normalized confirmation, BigInt amounts and one in-flight commit
+    ok 4 - create three steps, normalized confirmation, BigInt amounts and one in-flight commit
+      ---
+      duration_ms: 817.4257
+      type: 'test'
+      ...
+    # Subtest: frontend bounds and backend 422 preserve entered data; commit error permits editing
+    ok 5 - frontend bounds and backend 422 preserve entered data; commit error permits editing
+      ---
+      duration_ms: 759.4761
+      type: 'test'
+      ...
+    # Subtest: edit loads existing data, keeps code and handles missing ID and server errors
+    ok 6 - edit loads existing data, keeps code and handles missing ID and server errors
+      ---
+      duration_ms: 625.6909
+      type: 'test'
+      ...
+    # Subtest: customer preselect beyond first page, owned-only invalid ID, search and paging
+    ok 7 - customer preselect beyond first page, owned-only invalid ID, search and paging
+      ---
+      duration_ms: 673.14
+      type: 'test'
+      ...
+    # Subtest: validate 422, list failures, empty results and business 401
+    ok 8 - validate 422, list failures, empty results and business 401
+      ---
+      duration_ms: 1832.767
+      type: 'test'
+      ...
+    # Subtest: changing edit IDs ignores a stale detail response; integer previews stay exact
+    ok 9 - changing edit IDs ignores a stale detail response; integer previews stay exact
+      ---
+      duration_ms: 838.3134
+      type: 'test'
+      ...
+    # Subtest: real shared ConfirmDialog and Pagination default exports replace fallbacks
+    ok 10 - real shared ConfirmDialog and Pagination default exports replace fallbacks
+      ---
+      duration_ms: 581.0961
+      type: 'test'
+      ...
+    # Subtest: shared StepBar integration readiness
+    ok 11 - shared StepBar integration readiness
+      ---
+      duration_ms: 444.3191
+      type: 'test'
+      ...
+    # Subtest: desktop/tablet/mobile remain within viewport with scrolling table
+    ok 12 - desktop/tablet/mobile remain within viewport with scrolling table
+      ---
+      duration_ms: 624.4503
+      type: 'test'
+      ...
+    1..12
+ok 3 - Orders frontend with mocked HTTP
+  ---
+  duration_ms: 10262.49
+  type: 'test'
+  ...
+# Subtest: Profile UI in Chromium with API fixtures
+    # Subtest: loading, initial error and retry
+    ok 1 - loading, initial error and retry
+      ---
+      duration_ms: 500.6106
+      type: 'test'
+      ...
+    # Subtest: readonly email, default avatar, masked fields and single header
+    ok 2 - readonly email, default avatar, masked fields and single header
+      ---
+      duration_ms: 33.8991
+      type: 'test'
+      ...
+    # Subtest: client validates blank/long name, invalid type and size
+    ok 3 - client validates blank/long name, invalid type and size
+      ---
+      duration_ms: 342.5176
+      type: 'test'
+      ...
+    # Subtest: preview, multipart save, double-submit guard, independent password form and header refresh
+    ok 4 - preview, multipart save, double-submit guard, independent password form and header refresh
+      ---
+      duration_ms: 115.9108
+      type: 'test'
+      ...
+    # Subtest: server 422 field error, 403 and 500 retain editable profile
+    ok 5 - server 422 field error, 403 and 500 retain editable profile
+      ---
+      duration_ms: 128.0922
+      type: 'test'
+      ...
+    # Subtest: password 422 maps fields, preserves values and never writes browser storage
+    ok 6 - password 422 maps fields, preserves values and never writes browser storage
+      ---
+      duration_ms: 93.4263
+      type: 'test'
+      ...
+    # Subtest: password success clears only its own fields
+    ok 7 - password success clears only its own fields
+      ---
+      duration_ms: 66.2485
+      type: 'test'
+      ...
+    # Subtest: 1440/768/375/320px fit without horizontal page overflow and keyboard labels work
+    ok 8 - 1440/768/375/320px fit without horizontal page overflow and keyboard labels work
+      ---
+      duration_ms: 276.0921
+      type: 'test'
+      ...
+    # Subtest: business 401 reuses the shared session-expiration redirect
+    ok 9 - business 401 reuses the shared session-expiration redirect
+      ---
+      duration_ms: 52.113
+      type: 'test'
+      ...
+    1..9
+ok 4 - Profile UI in Chromium with API fixtures
+  ---
+  duration_ms: 2226.2235
+  type: 'test'
+  ...
+1..4
+# tests 43
+# suites 0
+# pass 43
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10538.8651

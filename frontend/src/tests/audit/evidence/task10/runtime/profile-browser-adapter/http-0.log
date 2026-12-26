@@ -1,0 +1,43 @@
+[Sat Dec 26 21:23:40 2026] PHP 8.2.12 Development Server (http://127.0.0.1:64609) started
+[Sat Dec 26 21:23:40 2026] 127.0.0.1:64638 Accepted
+[Sat Dec 26 21:23:40 2026] 127.0.0.1:64638 [401]: GET /api/orders/index.php
+[Sat Dec 26 21:23:40 2026] 127.0.0.1:64638 Closing
+[Sat Dec 26 21:23:42 2026] 127.0.0.1:52526 Accepted
+[Sat Dec 26 21:23:42 2026] 127.0.0.1:52526 [200]: GET /api/user/profile.php
+[Sat Dec 26 21:23:42 2026] 127.0.0.1:52526 Closing
+[Sat Dec 26 21:23:42 2026] 127.0.0.1:52527 Accepted
+[Sat Dec 26 21:23:42 2026] 127.0.0.1:52527 [200]: GET /api/user/profile.php
+[Sat Dec 26 21:23:42 2026] 127.0.0.1:52527 Closing
+[Sat Dec 26 21:23:42 2026] 127.0.0.1:52530 Accepted
+[Sat Dec 26 21:23:42 2026] 127.0.0.1:52530 [200]: GET /api/user/profile.php
+[Sat Dec 26 21:23:42 2026] 127.0.0.1:52530 Closing
+[Sat Dec 26 21:23:42 2026] 127.0.0.1:52532 Accepted
+[Sat Dec 26 21:23:42 2026] 127.0.0.1:52532 [200]: POST /api/user/profile.php
+[Sat Dec 26 21:23:42 2026] 127.0.0.1:52532 Closing
+[Sat Dec 26 21:23:42 2026] 127.0.0.1:52534 Accepted
+[Sat Dec 26 21:23:42 2026] 127.0.0.1:52534 [200]: GET /web/avatar/u1_d0a4cfa055d82fd4a9cfbe747832179a.png
+[Sat Dec 26 21:23:42 2026] 127.0.0.1:52534 Closing
+[Sat Dec 26 21:23:42 2026] 127.0.0.1:52535 Accepted
+[Sat Dec 26 21:23:42 2026] 127.0.0.1:52535 [200]: GET /api/user/profile.php
+[Sat Dec 26 21:23:42 2026] 127.0.0.1:52535 Closing
+[Sat Dec 26 21:23:42 2026] 127.0.0.1:52537 Accepted
+[Sat Dec 26 21:23:42 2026] 127.0.0.1:52537 [200]: GET /api/user/profile.php?user_id=2
+[Sat Dec 26 21:23:42 2026] 127.0.0.1:52537 Closing
+[Sat Dec 26 21:23:43 2026] 127.0.0.1:52539 Accepted
+[Sat Dec 26 21:23:43 2026] 127.0.0.1:52539 [422]: POST /api/user/change_password.php
+[Sat Dec 26 21:23:43 2026] 127.0.0.1:52539 Closing
+[Sat Dec 26 21:23:43 2026] 127.0.0.1:52541 Accepted
+[Sat Dec 26 21:23:43 2026] 127.0.0.1:52541 [200]: POST /api/user/change_password.php
+[Sat Dec 26 21:23:43 2026] 127.0.0.1:52541 Closing
+[Sat Dec 26 21:23:43 2026] 127.0.0.1:62662 Accepted
+[Sat Dec 26 21:23:43 2026] 127.0.0.1:62662 [200]: GET /api/user/profile.php
+[Sat Dec 26 21:23:43 2026] 127.0.0.1:62662 Closing
+[Sat Dec 26 21:23:43 2026] 127.0.0.1:62663 Accepted
+[Sat Dec 26 21:23:43 2026] 127.0.0.1:62663 [200]: GET /api/user/profile.php
+[Sat Dec 26 21:23:43 2026] 127.0.0.1:62663 Closing
+[Sat Dec 26 21:23:43 2026] 127.0.0.1:62666 Accepted
+[Sat Dec 26 21:23:43 2026] 127.0.0.1:62667 Accepted
+[Sat Dec 26 21:23:43 2026] 127.0.0.1:62666 [200]: GET /web/avatar/u1_d0a4cfa055d82fd4a9cfbe747832179a.png
+[Sat Dec 26 21:23:43 2026] 127.0.0.1:62667 [200]: GET /api/user/profile.php
+[Sat Dec 26 21:23:43 2026] 127.0.0.1:62667 Closing
+[Sat Dec 26 21:23:43 2026] 127.0.0.1:62666 Closing

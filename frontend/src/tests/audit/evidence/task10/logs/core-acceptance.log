@@ -1,0 +1,441 @@
+ARTIFACTS: C:\Users\Admin\AppData\Local\Temp\crm_orders_test_328njc0a
+MariaDB: 10.4.32-MariaDB PHP: 8.2.12
+Report exact large integer strings: PASS; small money values use JSON numbers.
+test_activity_invalid_dates_and_vietnamese_validation (__main__.Acceptance.test_activity_invalid_dates_and_vietnamese_validation) ... FAIL
+test_activity_valid_seconds_and_minutes (__main__.Acceptance.test_activity_valid_seconds_and_minutes) ... FAIL
+test_admin_list_filters_and_pagination (__main__.Acceptance.test_admin_list_filters_and_pagination) ... ok
+test_admin_lock_unlock_and_delete (__main__.Acceptance.test_admin_lock_unlock_and_delete) ... ok
+test_admin_reset_mail_failure_rolls_back (__main__.Acceptance.test_admin_reset_mail_failure_rolls_back) ... ok
+test_admin_reset_mail_log (__main__.Acceptance.test_admin_reset_mail_log) ... ok
+test_admin_reset_replay_requires_pending_flag (__main__.Acceptance.test_admin_reset_replay_requires_pending_flag) ... FAIL
+test_admin_role_permissions (__main__.Acceptance.test_admin_role_permissions) ... FAIL
+test_admin_search_native_prepares (__main__.Acceptance.test_admin_search_native_prepares) ... FAIL
+test_admin_vietnamese_validation (__main__.Acceptance.test_admin_vietnamese_validation) ... FAIL
+test_batch_cli_and_http_guard (__main__.Acceptance.test_batch_cli_and_http_guard) ... ok
+test_customer_boolean_filters (__main__.Acceptance.test_customer_boolean_filters) ... ok
+test_customer_crud_transaction_and_owner (__main__.Acceptance.test_customer_crud_transaction_and_owner) ... ok
+test_customer_save_failure_rolls_back (__main__.Acceptance.test_customer_save_failure_rolls_back) ... ok
+test_customer_vietnamese_validation (__main__.Acceptance.test_customer_vietnamese_validation) ... FAIL
+test_forgot_password_non_enumeration_flag_and_throttle (__main__.Acceptance.test_forgot_password_non_enumeration_flag_and_throttle) ... ok
+test_forgot_window_expiry_and_separate_session (__main__.Acceptance.test_forgot_window_expiry_and_separate_session) ... ok
+test_import_format_encoding_limits (__main__.Acceptance.test_import_format_encoding_limits) ... ok
+test_import_preview_commit_orders_customer_report (__main__.Acceptance.test_import_preview_commit_orders_customer_report) ... ok
+test_import_preview_is_session_scoped_and_clearable (__main__.Acceptance.test_import_preview_is_session_scoped_and_clearable) ... ok
+test_import_template_bom_duplicates_update_skip (__main__.Acceptance.test_import_template_bom_duplicates_update_skip) ... ok
+test_import_transaction_second_row_failure_and_retry (__main__.Acceptance.test_import_transaction_second_row_failure_and_retry) ... ok
+test_real_login_at_preserved_and_role_switch (__main__.Acceptance.test_real_login_at_preserved_and_role_switch) ... ok
+test_registration_activation_profile_avatar_session (__main__.Acceptance.test_registration_activation_profile_avatar_session) ... ok
+test_registration_avatar_invalid_and_validate_no_files (__main__.Acceptance.test_registration_avatar_invalid_and_validate_no_files) ... ok
+test_registration_duplicate_and_expired_activation (__main__.Acceptance.test_registration_duplicate_and_expired_activation) ... ok
+test_registration_password_matrix_no_writes (__main__.Acceptance.test_registration_password_matrix_no_writes) ... ok
+test_registration_rejects_executable_trailer (__main__.Acceptance.test_registration_rejects_executable_trailer) ... FAIL
+test_registration_stored_bytes_retain_inert_marker (__main__.Acceptance.test_registration_stored_bytes_retain_inert_marker) ... FAIL
+test_report_permissions_ranges_and_tenant_totals (__main__.Acceptance.test_report_permissions_ranges_and_tenant_totals) ... ok
+test_report_preserves_odd_aggregate_beyond_js_safe_integer (__main__.Acceptance.test_report_preserves_odd_aggregate_beyond_js_safe_integer) ... ok
+test_report_seven_kpi_sql_empty_previous_zero (__main__.Acceptance.test_report_seven_kpi_sql_empty_previous_zero) ... ok
+test_report_top_five_matches_sql (__main__.Acceptance.test_report_top_five_matches_sql) ... ok
+test_shared_helper_vietnamese_message (__main__.Acceptance.test_shared_helper_vietnamese_message) ... FAIL
+
+======================================================================
+FAIL: test_activity_invalid_dates_and_vietnamese_validation (__main__.Acceptance.test_activity_invalid_dates_and_vietnamese_validation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\NAM BON\web\team_18_no_3\.task10-worktree\frontend\src\tests\audit\task10_acceptance.py", line 67, in test_activity_invalid_dates_and_vietnamese_validation
+    self.assertEqual(result['errors']['activity_type'],'Hình thức chăm sóc không hợp lệ.')
+AssertionError: 'Invalid activity type.' != 'Hình thức chăm sóc không hợp lệ.'
+- Invalid activity type.
++ Hình thức chăm sóc không hợp lệ.
+
+
+======================================================================
+FAIL: test_activity_valid_seconds_and_minutes (__main__.Acceptance.test_activity_valid_seconds_and_minutes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\NAM BON\web\team_18_no_3\.task10-worktree\frontend\src\tests\audit\task10_acceptance.py", line 61, in test_activity_valid_seconds_and_minutes
+    self.api('customers/activity.php',self.activity(activity_at=value))
+  File "D:\NAM BON\web\team_18_no_3\.task10-worktree\frontend\src\tests\audit\run_core.py", line 63, in api
+    self.assertEqual(response.status, status, body)
+AssertionError: 422 != 200 : {'success': False, 'message': 'Dữ liệu không hợp lệ.', 'errors': {'activity_at': 'Invalid activity time.'}}
+
+======================================================================
+FAIL: test_admin_reset_replay_requires_pending_flag (__main__.Acceptance.test_admin_reset_replay_requires_pending_flag)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\NAM BON\web\team_18_no_3\.task10-worktree\frontend\src\tests\audit\task10_acceptance.py", line 149, in test_admin_reset_replay_requires_pending_flag
+    self.assertEqual(core.ENV.mysql('SELECT password FROM users WHERE id=1'),before,
+AssertionError: '[REDACTED_HASH]' != '[REDACTED_HASH]'
+- [REDACTED_HASH]
++ [REDACTED_HASH]
+ : Reset without pending request must not replace password
+
+======================================================================
+FAIL: test_admin_role_permissions (__main__.Acceptance.test_admin_role_permissions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\NAM BON\web\team_18_no_3\.task10-worktree\frontend\src\tests\audit\task10_acceptance.py", line 95, in test_admin_role_permissions
+    self.api('admin/users.php',status=403)
+  File "D:\NAM BON\web\team_18_no_3\.task10-worktree\frontend\src\tests\audit\run_core.py", line 63, in api
+    self.assertEqual(response.status, status, body)
+AssertionError: 401 != 403 : {'success': False, 'message': 'Vui lòng đăng nhập.'}
+
+======================================================================
+FAIL: test_admin_search_native_prepares (__main__.Acceptance.test_admin_search_native_prepares)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\NAM BON\web\team_18_no_3\.task10-worktree\frontend\src\tests\audit\task10_acceptance.py", line 84, in test_admin_search_native_prepares
+    data = self.api('admin/users.php?q=seller.one')['data']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\NAM BON\web\team_18_no_3\.task10-worktree\frontend\src\tests\audit\run_core.py", line 63, in api
+    self.assertEqual(response.status, status, body)
+AssertionError: 500 != 200 : {'success': False, 'message': 'Unable to load users.'}
+
+======================================================================
+FAIL: test_admin_vietnamese_validation (__main__.Acceptance.test_admin_vietnamese_validation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\NAM BON\web\team_18_no_3\.task10-worktree\frontend\src\tests\audit\task10_acceptance.py", line 90, in test_admin_vietnamese_validation
+    self.assertRegex(response['errors']['page_size'],r'[À-ỹ]')
+AssertionError: Regex didn't match: '[À-ỹ]' not found in 'Page size must be 10 or 20.'
+
+======================================================================
+FAIL: test_customer_vietnamese_validation (__main__.Acceptance.test_customer_vietnamese_validation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\NAM BON\web\team_18_no_3\.task10-worktree\frontend\src\tests\audit\task10_acceptance.py", line 52, in test_customer_vietnamese_validation
+    self.assertEqual(data['errors']['name'],'Hãy nhập tên khách hàng.')
+AssertionError: 'Name is required.' != 'Hãy nhập tên khách hàng.'
+- Name is required.
++ Hãy nhập tên khách hàng.
+
+
+======================================================================
+FAIL: test_registration_rejects_executable_trailer (__main__.Acceptance.test_registration_rejects_executable_trailer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\NAM BON\web\team_18_no_3\.task10-worktree\frontend\src\tests\audit\run_task09.py", line 72, in test_registration_rejects_executable_trailer
+    self.api('user/register.php', self.registration(), status=422,
+  File "D:\NAM BON\web\team_18_no_3\.task10-worktree\frontend\src\tests\audit\run_core.py", line 63, in api
+    self.assertEqual(response.status, status, body)
+AssertionError: 200 != 422 : {'success': True, 'message': 'Đăng ký thành công. Vui lòng kiểm tra email để kích hoạt.', 'data': {'email': 'task08@example.test'}}
+
+======================================================================
+FAIL: test_registration_stored_bytes_retain_inert_marker (__main__.Acceptance.test_registration_stored_bytes_retain_inert_marker)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\NAM BON\web\team_18_no_3\.task10-worktree\frontend\src\tests\audit\task10_acceptance.py", line 188, in test_registration_stored_bytes_retain_inert_marker
+    self.assertNotIn(b'TASK10_INERT_TRAILER',stored,'Registration must sanitize image trailers under security acceptance')
+AssertionError: b'TASK10_INERT_TRAILER' unexpectedly found in b'GIF87a\x10\x00\x10\x00\x80\x00\x00,\x8a\xdc\x00\x00\x00,\x00\x00\x00\x00\x10\x00\x10\x00\x00\x02\x0e\x84\x8f\xa9\xcb\xed\x0f\xa3\x9c\xb4\xda\x8b\xb3>\x05\x00;TASK10_INERT_TRAILER' : Registration must sanitize image trailers under security acceptance
+
+======================================================================
+FAIL: test_shared_helper_vietnamese_message (__main__.Acceptance.test_shared_helper_vietnamese_message)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\NAM BON\web\team_18_no_3\.task10-worktree\frontend\src\tests\audit\task10_acceptance.py", line 193, in test_shared_helper_vietnamese_message
+    self.assertEqual(result,'Mật khẩu ngẫu nhiên phải dài ít nhất 8 ký tự.')
+AssertionError: 'Password must be at least 8 characters.' != 'Mật khẩu ngẫu nhiên phải dài ít nhất 8 ký tự.'
+- Password must be at least 8 characters.
++ Mật khẩu ngẫu nhiên phải dài ít nhất 8 ký tự.
+
+
+----------------------------------------------------------------------
+Ran 34 tests in 17.971s
+
+FAILED (failures=10)
+
+TAP version 13
+# Subtest: registration three steps activation and real login
+ok 1 - registration three steps activation and real login
+  ---
+  duration_ms: 1189.2596
+  type: 'test'
+  ...
+# Subtest: registration confirmation masks password
+not ok 2 - registration confirmation masks password
+  ---
+  duration_ms: 380.0196
+  type: 'test'
+  location: 'D:\\NAM BON\\web\\team_18_no_3\\.task10-worktree\\frontend\\src\\tests\\audit\\task10.browser.mjs:13:9'
+  failureType: 'testCodeFailure'
+  error: |-
+    plaintext password exposed at confirmation
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    file:///D:/NAM%20BON/web/team_18_no_3/.task10-worktree/frontend/src/tests/audit/task10.browser.mjs:74:12
+    async TestContext.<anonymous> (file:///D:/NAM%20BON/web/team_18_no_3/.task10-worktree/frontend/src/tests/audit/task10.browser.mjs:21:10)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+    async run (file:///D:/NAM%20BON/web/team_18_no_3/.task10-worktree/frontend/src/tests/audit/task10.browser.mjs:13:3)
+    async file:///D:/NAM%20BON/web/team_18_no_3/.task10-worktree/frontend/src/tests/audit/task10.browser.mjs:72:3
+  ...
+# Subtest: registration keyboard errors and loading
+ok 3 - registration keyboard errors and loading
+  ---
+  duration_ms: 1223.7815
+  type: 'test'
+  ...
+# Subtest: activation browser expired and used tokens
+ok 4 - activation browser expired and used tokens
+  ---
+  duration_ms: 533.9448
+  type: 'test'
+  ...
+# Subtest: registration network failure retry retains form
+ok 5 - registration network failure retry retains form
+  ---
+  duration_ms: 393.602
+  type: 'test'
+  ...
+# Subtest: report browser no data
+ok 6 - report browser no data
+  ---
+  duration_ms: 572.1645
+  type: 'test'
+  ...
+# Subtest: forgot keyboard validation success non enumeration
+ok 7 - forgot keyboard validation success non enumeration
+  ---
+  duration_ms: 551.8279
+  type: 'test'
+  ...
+# Subtest: CSV browser preview confirm customers orders picker
+ok 8 - CSV browser preview confirm customers orders picker
+  ---
+  duration_ms: 910.2453
+  type: 'test'
+  ...
+# Subtest: imported customer visible in Customers destination
+ok 9 - imported customer visible in Customers destination
+  ---
+  duration_ms: 541.4986
+  type: 'test'
+  ...
+# Subtest: report real month filter seven KPI four charts top links
+ok 10 - report real month filter seven KPI four charts top links
+  ---
+  duration_ms: 874.7918
+  type: 'test'
+  ...
+# Subtest: real protected return retains customer query
+ok 11 - real protected return retains customer query
+  ---
+  duration_ms: 533.7626
+  type: 'test'
+  ...
+# Subtest: dashboard contact link real API
+ok 12 - dashboard contact link real API
+  ---
+  duration_ms: 591.3745
+  type: 'test'
+  ...
+# Subtest: viewport 1440 /register
+ok 13 - viewport 1440 /register
+  ---
+  duration_ms: 448.178
+  type: 'test'
+  ...
+# Subtest: viewport 1440 /forgot-password
+ok 14 - viewport 1440 /forgot-password
+  ---
+  duration_ms: 422.0696
+  type: 'test'
+  ...
+# Subtest: viewport 1440 /activate?token=[REDACTED]
+ok 15 - viewport 1440 /activate?token=[REDACTED]
+  ---
+  duration_ms: 500.94
+  type: 'test'
+  ...
+# Subtest: viewport 1440 /customers/import
+ok 16 - viewport 1440 /customers/import
+  ---
+  duration_ms: 525.148
+  type: 'test'
+  ...
+# Subtest: viewport 1440 /report
+ok 17 - viewport 1440 /report
+  ---
+  duration_ms: 641.9067
+  type: 'test'
+  ...
+# Subtest: viewport 768 /register
+ok 18 - viewport 768 /register
+  ---
+  duration_ms: 476.0691
+  type: 'test'
+  ...
+# Subtest: viewport 768 /forgot-password
+ok 19 - viewport 768 /forgot-password
+  ---
+  duration_ms: 423.6671
+  type: 'test'
+  ...
+# Subtest: viewport 768 /activate?token=[REDACTED]
+ok 20 - viewport 768 /activate?token=[REDACTED]
+  ---
+  duration_ms: 399.0212
+  type: 'test'
+  ...
+# Subtest: viewport 768 /customers/import
+ok 21 - viewport 768 /customers/import
+  ---
+  duration_ms: 570.0997
+  type: 'test'
+  ...
+# Subtest: viewport 768 /report
+ok 22 - viewport 768 /report
+  ---
+  duration_ms: 719.6965
+  type: 'test'
+  ...
+# Subtest: viewport 375 /register
+ok 23 - viewport 375 /register
+  ---
+  duration_ms: 414.4237
+  type: 'test'
+  ...
+# Subtest: viewport 375 /forgot-password
+ok 24 - viewport 375 /forgot-password
+  ---
+  duration_ms: 420.6546
+  type: 'test'
+  ...
+# Subtest: viewport 375 /activate?token=[REDACTED]
+ok 25 - viewport 375 /activate?token=[REDACTED]
+  ---
+  duration_ms: 419.4657
+  type: 'test'
+  ...
+# Subtest: viewport 375 /customers/import
+ok 26 - viewport 375 /customers/import
+  ---
+  duration_ms: 486.708
+  type: 'test'
+  ...
+# Subtest: viewport 375 /report
+not ok 27 - viewport 375 /report
+  ---
+  duration_ms: 627.1643
+  type: 'test'
+  location: 'D:\\NAM BON\\web\\team_18_no_3\\.task10-worktree\\frontend\\src\\tests\\audit\\task10.browser.mjs:13:9'
+  failureType: 'testCodeFailure'
+  error: '{"viewport":375,"document":432,"offenders":[{"tag":"DIV","class":"blk","right":432},{"tag":"H3","class":"","right":415},{"tag":"P","class":"hint","right":415},{"tag":"DIV","class":"","right":415},{"tag":"CANVAS","class":"","right":415},{"tag":"DIV","class":"blk","right":432},{"tag":"H3","class":"","right":415},{"tag":"P","class":"hint","right":415}]}'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    file:///D:/NAM%20BON/web/team_18_no_3/.task10-worktree/frontend/src/tests/audit/task10.browser.mjs:197:14
+    async TestContext.<anonymous> (file:///D:/NAM%20BON/web/team_18_no_3/.task10-worktree/frontend/src/tests/audit/task10.browser.mjs:21:10)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+    async run (file:///D:/NAM%20BON/web/team_18_no_3/.task10-worktree/frontend/src/tests/audit/task10.browser.mjs:13:3)
+    async file:///D:/NAM%20BON/web/team_18_no_3/.task10-worktree/frontend/src/tests/audit/task10.browser.mjs:190:5
+  ...
+# Subtest: viewport 320 /register
+ok 28 - viewport 320 /register
+  ---
+  duration_ms: 413.6831
+  type: 'test'
+  ...
+# Subtest: viewport 320 /forgot-password
+ok 29 - viewport 320 /forgot-password
+  ---
+  duration_ms: 388.4644
+  type: 'test'
+  ...
+# Subtest: viewport 320 /activate?token=[REDACTED]
+ok 30 - viewport 320 /activate?token=[REDACTED]
+  ---
+  duration_ms: 385.3251
+  type: 'test'
+  ...
+# Subtest: viewport 320 /customers/import
+ok 31 - viewport 320 /customers/import
+  ---
+  duration_ms: 501.1182
+  type: 'test'
+  ...
+# Subtest: viewport 320 /report
+not ok 32 - viewport 320 /report
+  ---
+  duration_ms: 621.0777
+  type: 'test'
+  location: 'D:\\NAM BON\\web\\team_18_no_3\\.task10-worktree\\frontend\\src\\tests\\audit\\task10.browser.mjs:13:9'
+  failureType: 'testCodeFailure'
+  error: '{"viewport":320,"document":432,"offenders":[{"tag":"DIV","class":"blk","right":432},{"tag":"H3","class":"","right":415},{"tag":"P","class":"hint","right":415},{"tag":"DIV","class":"","right":415},{"tag":"CANVAS","class":"","right":415},{"tag":"DIV","class":"blk","right":432},{"tag":"H3","class":"","right":415},{"tag":"P","class":"hint","right":415}]}'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    file:///D:/NAM%20BON/web/team_18_no_3/.task10-worktree/frontend/src/tests/audit/task10.browser.mjs:197:14
+    async TestContext.<anonymous> (file:///D:/NAM%20BON/web/team_18_no_3/.task10-worktree/frontend/src/tests/audit/task10.browser.mjs:21:10)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+    async run (file:///D:/NAM%20BON/web/team_18_no_3/.task10-worktree/frontend/src/tests/audit/task10.browser.mjs:13:3)
+    async file:///D:/NAM%20BON/web/team_18_no_3/.task10-worktree/frontend/src/tests/audit/task10.browser.mjs:190:5
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 29
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18793.2438
+
+TAP version 13
+# Subtest: admin list filter and lock unlock real API
+ok 1 - admin list filter and lock unlock real API
+  ---
+  duration_ms: 871.4579
+  type: 'test'
+  ...
+# Subtest: admin search real results
+not ok 2 - admin search real results
+  ---
+  duration_ms: 701.5141
+  type: 'test'
+  location: 'D:\\NAM BON\\web\\team_18_no_3\\.task10-worktree\\frontend\\src\\tests\\audit\\task10.admin.browser.mjs:12:9'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    500 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 500
+  operator: 'strictEqual'
+  stack: |-
+    file:///D:/NAM%20BON/web/team_18_no_3/.task10-worktree/frontend/src/tests/audit/task10.admin.browser.mjs:57:12
+    runNextTicks (node:internal/process/task_queues:65:5)
+    process.processImmediate (node:internal/timers:541:9)
+    async TestContext.<anonymous> (file:///D:/NAM%20BON/web/team_18_no_3/.task10-worktree/frontend/src/tests/audit/task10.admin.browser.mjs:27:7)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+    async run (file:///D:/NAM%20BON/web/team_18_no_3/.task10-worktree/frontend/src/tests/audit/task10.admin.browser.mjs:12:3)
+    async file:///D:/NAM%20BON/web/team_18_no_3/.task10-worktree/frontend/src/tests/audit/task10.admin.browser.mjs:53:3
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2234.5584
+
+TASK10 acceptance artifacts: C:\Users\Admin\AppData\Local\Temp\crm_orders_test_328njc0a

@@ -1,0 +1,7 @@
+[Sat Dec 26 21:22:36 2026] PHP 8.2.12 Development Server (http://127.0.0.1:49730) started
+[Sat Dec 26 21:22:37 2026] 127.0.0.1:49740 Accepted
+[Sat Dec 26 21:22:37 2026] 127.0.0.1:49740 [401]: GET /api/orders/index.php
+[Sat Dec 26 21:22:37 2026] 127.0.0.1:49740 Closing
+[Sat Dec 26 21:22:46 2026] 127.0.0.1:50223 Accepted
+[Sat Dec 26 21:22:46 2026] 127.0.0.1:50223 [200]: POST /api/orders/save.php
+[Sat Dec 26 21:22:46 2026] 127.0.0.1:50223 Closing

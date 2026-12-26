@@ -1,0 +1,140 @@
+test_activity_invalid_dates_and_vietnamese_validation (__main__.Acceptance.test_activity_invalid_dates_and_vietnamese_validation) ... FAIL
+test_activity_valid_seconds_and_minutes (__main__.Acceptance.test_activity_valid_seconds_and_minutes) ... FAIL
+test_admin_list_filters_and_pagination (__main__.Acceptance.test_admin_list_filters_and_pagination) ... ok
+test_admin_lock_unlock_and_delete (__main__.Acceptance.test_admin_lock_unlock_and_delete) ... ok
+test_admin_reset_mail_failure_rolls_back (__main__.Acceptance.test_admin_reset_mail_failure_rolls_back) ... ok
+test_admin_reset_mail_log (__main__.Acceptance.test_admin_reset_mail_log) ... ok
+test_admin_reset_replay_requires_pending_flag (__main__.Acceptance.test_admin_reset_replay_requires_pending_flag) ... FAIL
+test_admin_role_permissions (__main__.Acceptance.test_admin_role_permissions) ... FAIL
+test_admin_search_native_prepares (__main__.Acceptance.test_admin_search_native_prepares) ... FAIL
+test_admin_vietnamese_validation (__main__.Acceptance.test_admin_vietnamese_validation) ... FAIL
+test_batch_cli_and_http_guard (__main__.Acceptance.test_batch_cli_and_http_guard) ... ok
+test_customer_boolean_filters (__main__.Acceptance.test_customer_boolean_filters) ... ok
+test_customer_crud_transaction_and_owner (__main__.Acceptance.test_customer_crud_transaction_and_owner) ... ok
+test_customer_save_failure_rolls_back (__main__.Acceptance.test_customer_save_failure_rolls_back) ... ok
+test_customer_vietnamese_validation (__main__.Acceptance.test_customer_vietnamese_validation) ... FAIL
+test_forgot_password_non_enumeration_flag_and_throttle (__main__.Acceptance.test_forgot_password_non_enumeration_flag_and_throttle) ... ok
+test_forgot_window_expiry_and_separate_session (__main__.Acceptance.test_forgot_window_expiry_and_separate_session) ... ok
+test_import_format_encoding_limits (__main__.Acceptance.test_import_format_encoding_limits) ... ok
+test_import_preview_commit_orders_customer_report (__main__.Acceptance.test_import_preview_commit_orders_customer_report) ... ok
+test_import_preview_is_session_scoped_and_clearable (__main__.Acceptance.test_import_preview_is_session_scoped_and_clearable) ... ok
+test_import_template_bom_duplicates_update_skip (__main__.Acceptance.test_import_template_bom_duplicates_update_skip) ... ok
+test_import_transaction_second_row_failure_and_retry (__main__.Acceptance.test_import_transaction_second_row_failure_and_retry) ... ok
+test_real_login_at_preserved_and_role_switch (__main__.Acceptance.test_real_login_at_preserved_and_role_switch) ... ok
+test_registration_activation_profile_avatar_session (__main__.Acceptance.test_registration_activation_profile_avatar_session) ... ok
+test_registration_avatar_invalid_and_validate_no_files (__main__.Acceptance.test_registration_avatar_invalid_and_validate_no_files) ... ok
+test_registration_duplicate_and_expired_activation (__main__.Acceptance.test_registration_duplicate_and_expired_activation) ... ok
+test_registration_password_matrix_no_writes (__main__.Acceptance.test_registration_password_matrix_no_writes) ... ok
+test_registration_rejects_executable_trailer (__main__.Acceptance.test_registration_rejects_executable_trailer) ... FAIL
+test_registration_stored_bytes_retain_inert_marker (__main__.Acceptance.test_registration_stored_bytes_retain_inert_marker) ... FAIL
+test_report_permissions_ranges_and_tenant_totals (__main__.Acceptance.test_report_permissions_ranges_and_tenant_totals) ... ok
+test_report_preserves_odd_aggregate_beyond_js_safe_integer (__main__.Acceptance.test_report_preserves_odd_aggregate_beyond_js_safe_integer) ... ok
+test_report_seven_kpi_sql_empty_previous_zero (__main__.Acceptance.test_report_seven_kpi_sql_empty_previous_zero) ... ok
+test_report_top_five_matches_sql (__main__.Acceptance.test_report_top_five_matches_sql) ... ok
+test_shared_helper_vietnamese_message (__main__.Acceptance.test_shared_helper_vietnamese_message) ... FAIL
+
+======================================================================
+FAIL: test_activity_invalid_dates_and_vietnamese_validation (__main__.Acceptance.test_activity_invalid_dates_and_vietnamese_validation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\NAM BON\web\team_18_no_3\.task10-worktree\frontend\src\tests\audit\task10_acceptance.py", line 67, in test_activity_invalid_dates_and_vietnamese_validation
+    self.assertEqual(result['errors']['activity_type'],'Hình thức chăm sóc không hợp lệ.')
+AssertionError: 'Invalid activity type.' != 'Hình thức chăm sóc không hợp lệ.'
+- Invalid activity type.
++ Hình thức chăm sóc không hợp lệ.
+
+
+======================================================================
+FAIL: test_activity_valid_seconds_and_minutes (__main__.Acceptance.test_activity_valid_seconds_and_minutes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\NAM BON\web\team_18_no_3\.task10-worktree\frontend\src\tests\audit\task10_acceptance.py", line 61, in test_activity_valid_seconds_and_minutes
+    self.api('customers/activity.php',self.activity(activity_at=value))
+  File "D:\NAM BON\web\team_18_no_3\.task10-worktree\frontend\src\tests\audit\run_core.py", line 63, in api
+    self.assertEqual(response.status, status, body)
+AssertionError: 422 != 200 : {'success': False, 'message': 'Dữ liệu không hợp lệ.', 'errors': {'activity_at': 'Invalid activity time.'}}
+
+======================================================================
+FAIL: test_admin_reset_replay_requires_pending_flag (__main__.Acceptance.test_admin_reset_replay_requires_pending_flag)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\NAM BON\web\team_18_no_3\.task10-worktree\frontend\src\tests\audit\task10_acceptance.py", line 149, in test_admin_reset_replay_requires_pending_flag
+    self.assertEqual(core.ENV.mysql('SELECT password FROM users WHERE id=1'),before,
+AssertionError: '[REDACTED_HASH]' != '[REDACTED_HASH]'
+- [REDACTED_HASH]
++ [REDACTED_HASH]
+ : Reset without pending request must not replace password
+
+======================================================================
+FAIL: test_admin_role_permissions (__main__.Acceptance.test_admin_role_permissions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\NAM BON\web\team_18_no_3\.task10-worktree\frontend\src\tests\audit\task10_acceptance.py", line 95, in test_admin_role_permissions
+    self.api('admin/users.php',status=403)
+  File "D:\NAM BON\web\team_18_no_3\.task10-worktree\frontend\src\tests\audit\run_core.py", line 63, in api
+    self.assertEqual(response.status, status, body)
+AssertionError: 401 != 403 : {'success': False, 'message': 'Vui lòng đăng nhập.'}
+
+======================================================================
+FAIL: test_admin_search_native_prepares (__main__.Acceptance.test_admin_search_native_prepares)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\NAM BON\web\team_18_no_3\.task10-worktree\frontend\src\tests\audit\task10_acceptance.py", line 84, in test_admin_search_native_prepares
+    data = self.api('admin/users.php?q=seller.one')['data']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\NAM BON\web\team_18_no_3\.task10-worktree\frontend\src\tests\audit\run_core.py", line 63, in api
+    self.assertEqual(response.status, status, body)
+AssertionError: 500 != 200 : {'success': False, 'message': 'Unable to load users.'}
+
+======================================================================
+FAIL: test_admin_vietnamese_validation (__main__.Acceptance.test_admin_vietnamese_validation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\NAM BON\web\team_18_no_3\.task10-worktree\frontend\src\tests\audit\task10_acceptance.py", line 90, in test_admin_vietnamese_validation
+    self.assertRegex(response['errors']['page_size'],r'[À-ỹ]')
+AssertionError: Regex didn't match: '[À-ỹ]' not found in 'Page size must be 10 or 20.'
+
+======================================================================
+FAIL: test_customer_vietnamese_validation (__main__.Acceptance.test_customer_vietnamese_validation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\NAM BON\web\team_18_no_3\.task10-worktree\frontend\src\tests\audit\task10_acceptance.py", line 52, in test_customer_vietnamese_validation
+    self.assertEqual(data['errors']['name'],'Hãy nhập tên khách hàng.')
+AssertionError: 'Name is required.' != 'Hãy nhập tên khách hàng.'
+- Name is required.
++ Hãy nhập tên khách hàng.
+
+
+======================================================================
+FAIL: test_registration_rejects_executable_trailer (__main__.Acceptance.test_registration_rejects_executable_trailer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\NAM BON\web\team_18_no_3\.task10-worktree\frontend\src\tests\audit\run_task09.py", line 72, in test_registration_rejects_executable_trailer
+    self.api('user/register.php', self.registration(), status=422,
+  File "D:\NAM BON\web\team_18_no_3\.task10-worktree\frontend\src\tests\audit\run_core.py", line 63, in api
+    self.assertEqual(response.status, status, body)
+AssertionError: 200 != 422 : {'success': True, 'message': 'Đăng ký thành công. Vui lòng kiểm tra email để kích hoạt.', 'data': {'email': 'task08@example.test'}}
+
+======================================================================
+FAIL: test_registration_stored_bytes_retain_inert_marker (__main__.Acceptance.test_registration_stored_bytes_retain_inert_marker)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\NAM BON\web\team_18_no_3\.task10-worktree\frontend\src\tests\audit\task10_acceptance.py", line 188, in test_registration_stored_bytes_retain_inert_marker
+    self.assertNotIn(b'TASK10_INERT_TRAILER',stored,'Registration must sanitize image trailers under security acceptance')
+AssertionError: b'TASK10_INERT_TRAILER' unexpectedly found in b'GIF87a\x10\x00\x10\x00\x80\x00\x00,\x8a\xdc\x00\x00\x00,\x00\x00\x00\x00\x10\x00\x10\x00\x00\x02\x0e\x84\x8f\xa9\xcb\xed\x0f\xa3\x9c\xb4\xda\x8b\xb3>\x05\x00;TASK10_INERT_TRAILER' : Registration must sanitize image trailers under security acceptance
+
+======================================================================
+FAIL: test_shared_helper_vietnamese_message (__main__.Acceptance.test_shared_helper_vietnamese_message)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\NAM BON\web\team_18_no_3\.task10-worktree\frontend\src\tests\audit\task10_acceptance.py", line 193, in test_shared_helper_vietnamese_message
+    self.assertEqual(result,'Mật khẩu ngẫu nhiên phải dài ít nhất 8 ký tự.')
+AssertionError: 'Password must be at least 8 characters.' != 'Mật khẩu ngẫu nhiên phải dài ít nhất 8 ký tự.'
+- Password must be at least 8 characters.
++ Mật khẩu ngẫu nhiên phải dài ít nhất 8 ký tự.
+
+
+----------------------------------------------------------------------
+Ran 34 tests in 17.971s
+
+FAILED (failures=10)

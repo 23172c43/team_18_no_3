@@ -1,0 +1,17 @@
+ARTIFACTS: C:\Users\Admin\AppData\Local\Temp\crm_orders_test_c63tay19
+MariaDB: 10.4.32-MariaDB PHP: 8.2.12
+test_01_access_and_method (__main__.DashboardHTTP.test_01_access_and_method) ... ok
+test_02_seed_and_owner_isolation (__main__.DashboardHTTP.test_02_seed_and_owner_isolation) ... ok
+test_03_vietnam_whole_day_and_null (__main__.DashboardHTTP.test_03_vietnam_whole_day_and_null) ... ok
+test_04_month_and_year_calendar_days (__main__.DashboardHTTP.test_04_month_and_year_calendar_days) ... ok
+test_05_latest_activity_time_then_id_no_duplicates (__main__.DashboardHTTP.test_05_latest_activity_time_then_id_no_duplicates) ... ok
+test_06_contact_limit_full_summary_and_stable_ties (__main__.DashboardHTTP.test_06_contact_limit_full_summary_and_stable_ties) ... ok
+test_07_large_decimal_debt_limit_summary_stable_ties (__main__.DashboardHTTP.test_07_large_decimal_debt_limit_summary_stable_ties) ... ok
+test_08_empty_excludes_paid_cancelled_and_null (__main__.DashboardHTTP.test_08_empty_excludes_paid_cancelled_and_null) ... ok
+test_09_error_is_generic_and_snapshot_is_configured (__main__.DashboardHTTP.test_09_error_is_generic_and_snapshot_is_configured) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 3.122s
+
+OK
+Dashboard test artifacts: C:\Users\Admin\AppData\Local\Temp\crm_orders_test_c63tay19

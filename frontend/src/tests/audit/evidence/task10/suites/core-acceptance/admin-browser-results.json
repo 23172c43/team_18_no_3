@@ -1,0 +1,14 @@
+[
+  {
+    "name": "admin list filter and lock unlock real API",
+    "status": "PASS",
+    "detail": "",
+    "errors": []
+  },
+  {
+    "name": "admin search real results",
+    "status": "FAIL",
+    "detail": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n500 !== 200\n\n    at file:///D:/NAM%20BON/web/team_18_no_3/.task10-worktree/frontend/src/tests/audit/task10.admin.browser.mjs:57:12\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at process.processImmediate (node:internal/timers:541:9)\n    at async TestContext.<anonymous> (file:///D:/NAM%20BON/web/team_18_no_3/.task10-worktree/frontend/src/tests/audit/task10.admin.browser.mjs:27:7)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n    at async run (file:///D:/NAM%20BON/web/team_18_no_3/.task10-worktree/frontend/src/tests/audit/task10.admin.browser.mjs:12:3)\n    at async file:///D:/NAM%20BON/web/team_18_no_3/.task10-worktree/frontend/src/tests/audit/task10.admin.browser.mjs:53:3",
+    "errors": []
+  }
+]

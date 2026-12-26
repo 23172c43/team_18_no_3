@@ -1,0 +1,21 @@
+{
+  "runtime\\core-acceptance\\http-0.log": [],
+  "runtime\\core-acceptance\\http-1.log": [],
+  "runtime\\core-acceptance\\http-tests.log": [],
+  "runtime\\dashboard-browser-adapter\\http-0.log": [],
+  "runtime\\dashboard-browser-adapter\\http-1.log": [],
+  "runtime\\dashboard-http\\http-0.log": [],
+  "runtime\\dashboard-http\\http-1.log": [],
+  "runtime\\orders-browser-adapter\\http-0.log": [],
+  "runtime\\orders-browser-adapter\\http-1.log": [],
+  "runtime\\orders-http\\http-0.log": [],
+  "runtime\\orders-http\\http-1.log": [],
+  "runtime\\postmerge-real\\http-0.log": [],
+  "runtime\\postmerge-real\\http-1.log": [],
+  "runtime\\profile-browser-adapter\\http-0.log": [],
+  "runtime\\profile-browser-adapter\\http-1.log": [],
+  "runtime\\profile-http\\http-0.log": [],
+  "runtime\\profile-http\\http-1.log": [],
+  "runtime\\sql\\http-0.log": [],
+  "runtime\\sql\\http-1.log": []
+}

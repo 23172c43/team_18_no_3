@@ -1,0 +1,221 @@
+[
+  {
+    "suite": "environment",
+    "exit_code": 0,
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT_TESTED": 0,
+    "seconds": 0.2
+  },
+  {
+    "suite": "php-lint",
+    "exit_code": 0,
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT_TESTED": 0,
+    "seconds": 1.25
+  },
+  {
+    "suite": "runner-syntax",
+    "exit_code": 0,
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT_TESTED": 0,
+    "seconds": 0.56
+  },
+  {
+    "suite": "build",
+    "exit_code": 0,
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT_TESTED": 0,
+    "seconds": 1.14
+  },
+  {
+    "suite": "units",
+    "exit_code": 0,
+    "PASS": 20,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT_TESTED": 0,
+    "seconds": 0.23
+  },
+  {
+    "suite": "orders-http",
+    "exit_code": 0,
+    "PASS": 16,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT_TESTED": 0,
+    "seconds": 12.55
+  },
+  {
+    "suite": "dashboard-http",
+    "exit_code": 0,
+    "PASS": 9,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT_TESTED": 0,
+    "seconds": 6.62
+  },
+  {
+    "suite": "profile-http",
+    "exit_code": 0,
+    "PASS": 19,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT_TESTED": 0,
+    "seconds": 14.34
+  },
+  {
+    "suite": "sql",
+    "exit_code": 0,
+    "PASS": 7,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT_TESTED": 0,
+    "seconds": 6.12
+  },
+  {
+    "suite": "browser-fixtures",
+    "exit_code": 0,
+    "PASS": 39,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT_TESTED": 0,
+    "seconds": 10.58
+  },
+  {
+    "suite": "orders-browser-adapter",
+    "exit_code": 0,
+    "PASS": 5,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT_TESTED": 0,
+    "seconds": 6.77
+  },
+  {
+    "suite": "dashboard-browser-adapter",
+    "exit_code": 0,
+    "PASS": 3,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT_TESTED": 0,
+    "seconds": 6.08
+  },
+  {
+    "suite": "profile-browser-adapter",
+    "exit_code": 0,
+    "PASS": 3,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT_TESTED": 0,
+    "seconds": 6.78
+  },
+  {
+    "suite": "postmerge-real",
+    "exit_code": 0,
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT_TESTED": 0,
+    "seconds": 8.89
+  },
+  {
+    "suite": "git-diff-check",
+    "exit_code": 0,
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT_TESTED": 0,
+    "seconds": 0.03
+  },
+  {
+    "suite": "core-http-sql",
+    "PASS": 24,
+    "FAIL": 10,
+    "BLOCKED": 0,
+    "NOT_TESTED": 0
+  },
+  {
+    "suite": "core-browser-real",
+    "PASS": 29,
+    "FAIL": 3,
+    "BLOCKED": 0,
+    "NOT_TESTED": 0
+  },
+  {
+    "suite": "admin-browser-real",
+    "PASS": 1,
+    "FAIL": 1,
+    "BLOCKED": 0,
+    "NOT_TESTED": 0
+  },
+  {
+    "suite": "smtp-delivery",
+    "PASS": 0,
+    "FAIL": 0,
+    "BLOCKED": 1,
+    "NOT_TESTED": 0,
+    "unit": "coverage group",
+    "reason": "No authorized isolated SMTP environment; only MAIL_DRIVER=log exercised."
+  },
+  {
+    "suite": "apache-upload-deployment",
+    "PASS": 0,
+    "FAIL": 0,
+    "BLOCKED": 1,
+    "NOT_TESTED": 0,
+    "unit": "coverage group",
+    "reason": "Actual Apache GD configuration and upload handler security unavailable."
+  },
+  {
+    "suite": "concurrent-core-writers",
+    "PASS": 0,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT_TESTED": 1,
+    "unit": "coverage group",
+    "reason": "Concurrent registration/activation/import races."
+  },
+  {
+    "suite": "activity-delete-concurrency",
+    "PASS": 0,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT_TESTED": 1,
+    "unit": "coverage group",
+    "reason": "Concurrent activity deletion/reschedule interleavings."
+  },
+  {
+    "suite": "admin-reset-concurrency-avatar-safety",
+    "PASS": 0,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT_TESTED": 1,
+    "unit": "coverage group",
+    "reason": "Concurrent admin reset requests and admin shared-avatar deletion."
+  },
+  {
+    "suite": "report-chart-precision-snapshot",
+    "PASS": 0,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT_TESTED": 1,
+    "unit": "coverage group",
+    "reason": "Exact plotted tooltips above JS safe integer and concurrent report snapshots."
+  },
+  {
+    "suite": "batch-races-avatar-safety",
+    "PASS": 0,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT_TESTED": 1,
+    "unit": "coverage group",
+    "reason": "Batch concurrent activation and shared/path-manipulated avatars."
+  }
+]

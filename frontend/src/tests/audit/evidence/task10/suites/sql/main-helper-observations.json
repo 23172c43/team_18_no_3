@@ -1,0 +1,14 @@
+{
+  "requires_transaction": true,
+  "user1_next": "DH000007",
+  "user2_next": "DH000003",
+  "max_suffix_not_last_id": "DH000101",
+  "overflow_actual": null,
+  "overflow_rejected": true,
+  "overflow_valid_six_digits": true,
+  "customer_overflow_rejected": true,
+  "random_password_samples": 100,
+  "samples_without_digit": 0,
+  "seed_user_hashes_verify": true,
+  "seed_admin_hash_verifies": true
+}

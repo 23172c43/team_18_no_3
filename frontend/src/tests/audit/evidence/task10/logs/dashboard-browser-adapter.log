@@ -1,0 +1,38 @@
+ARTIFACTS: C:\Users\Admin\AppData\Local\Temp\crm_orders_test_e67pwvzw
+MariaDB: 10.4.32-MariaDB PHP: 8.2.12
+TAP version 13
+# Subtest: Dashboard with real PHP/MariaDB and CLI session fixtures
+    # Subtest: user1 renders actual reminders/debt; destination filters retain query
+    ok 1 - user1 renders actual reminders/debt; destination filters retain query
+      ---
+      duration_ms: 636.6802
+      type: 'test'
+      ...
+    # Subtest: user2 receives its own real customer and debt despite user_id query
+    ok 2 - user2 receives its own real customer and debt despite user_id query
+      ---
+      duration_ms: 386.0867
+      type: 'test'
+      ...
+    # Subtest: missing real session returns HTTP 401 and shared auth redirects to login
+    ok 3 - missing real session returns HTTP 401 and shared auth redirects to login
+      ---
+      duration_ms: 281.7098
+      type: 'test'
+      ...
+    1..3
+ok 1 - Dashboard with real PHP/MariaDB and CLI session fixtures
+  ---
+  duration_ms: 1667.2236
+  type: 'test'
+  ...
+1..1
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1917.6094
+Dashboard real-browser artifacts: C:\Users\Admin\AppData\Local\Temp\crm_orders_test_e67pwvzw

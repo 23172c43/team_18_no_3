@@ -1,0 +1,155 @@
+PASS: disposable test database guard
+
+PASS: foreign key checks enabled
+
+PASS: exactly five tables
+
+PASS: one admin
+
+PASS: admin bcrypt fits specified VARCHAR(64)
+
+PASS: four users
+
+PASS: seven customers
+
+PASS: five activities
+
+PASS: eight orders
+
+PASS: all user statuses
+
+PASS: active user requesting reset
+
+PASS: pending activation with unexpired token
+
+PASS: tenant one has all payment statuses
+
+PASS: six months of orders
+
+PASS: seed order dates are not in the future
+
+PASS: seed activity times are not in the future
+
+PASS: seed conversion dates agree with type and creation time
+
+PASS: tenant one revenue excludes cancelled order
+
+PASS: tenant one collected amount
+
+PASS: tenant one outstanding debt
+
+PASS: tenant two independent revenue
+
+PASS: two overdue customers in tenant one
+
+PASS: no orphan or cross-owner activities
+
+PASS: no orphan or cross-owner orders
+
+PASS: cached next contact equals latest activity including NULL
+
+PASS: all non-cancelled orders belong to converted customers
+
+PASS: cancelled-only customer remains Lead
+
+PASS: multiple NULL emails permitted within owner
+
+PASS: multiple NULL phones permitted within owner
+
+PASS: identifiers reused across owners
+
+PASS: reject errno 1062: UPDATE customers SET code = 'KH00001' WHERE id = 2
+
+PASS: reject errno 1062: UPDATE customers SET email = 'alpha@example.test' WHERE id = 2
+
+PASS: reject errno 1062: UPDATE customers SET phone = '0000000001' WHERE id = 2
+
+PASS: reject errno 1062: UPDATE orders SET order_code = 'DH000001' WHERE id = 2
+
+PASS: reject errno 1062: UPDATE users SET email = 'seller.one@example.test' WHERE id = 2
+
+PASS: reject errno 1062: INSERT INTO admins (login_id,password) VALUES ('admin001','test')
+
+PASS: reject errno 1452: UPDATE orders SET customer_id = 5 WHERE id = 1
+
+PASS: reject errno 1452: UPDATE orders SET user_id = 2 WHERE id = 3
+
+PASS: reject errno 1452: UPDATE customer_activities SET customer_id = 5 WHERE id = 1
+
+PASS: reject errno 1452: UPDATE customer_activities SET user_id = 2 WHERE id = 1
+
+PASS: reject errno 1452: INSERT INTO orders (user_id,customer_id,order_code,order_date,product_name,quantity,unit_price,total_amount) 
+
+PASS: reject errno 1452: INSERT INTO customer_activities (user_id,customer_id,activity_type,activity_at,content) VALUES (1,5,1,NOW(),'
+
+PASS: reject errno 1048: UPDATE orders SET customer_id = NULL WHERE id = 1
+
+PASS: reject errno 1048: UPDATE customer_activities SET user_id = NULL WHERE id = 1
+
+PASS: reject errno 1452: UPDATE customers SET user_id = 999999 WHERE id = 4
+
+PASS: reject errno 1452: UPDATE orders SET customer_id = 999999 WHERE id = 1
+
+PASS: reject errno 1452: UPDATE customer_activities SET customer_id = 999999 WHERE id = 1
+
+PASS: reject errno 1451: DELETE FROM users WHERE id = 1
+
+PASS: reject errno 1451: DELETE FROM customers WHERE id = 2
+
+PASS: reject errno 1451: UPDATE customers SET user_id = 2 WHERE id = 3
+
+PASS: reject errno 4025: UPDATE customers SET email = '' WHERE id = 4
+
+PASS: reject errno 4025: UPDATE customers SET phone = '' WHERE id = 4
+
+PASS: reject errno 4025: UPDATE customers SET facebook_url = NULL WHERE id = 4
+
+PASS: reject errno 4025: UPDATE users SET status = 3 WHERE id = 1
+
+PASS: reject errno 4025: UPDATE admins SET actived_flag = 2 WHERE id = 1
+
+PASS: reject errno 4025: UPDATE users SET reset_requested = 2 WHERE id = 1
+
+PASS: reject errno 4025: UPDATE customers SET customer_type = 3 WHERE id = 4
+
+PASS: reject errno 4025: UPDATE customer_activities SET activity_type = 6 WHERE id = 1
+
+PASS: reject errno 4025: UPDATE customer_activities SET next_contact_at = activity_at WHERE id = 1
+
+PASS: reject errno 4025: UPDATE orders SET quantity = 0 WHERE id = 6
+
+PASS: reject errno 4025: UPDATE orders SET quantity = 100001 WHERE id = 6
+
+PASS: reject errno 4025: UPDATE orders SET unit_price = -1 WHERE id = 6
+
+PASS: reject errno 4025: UPDATE orders SET unit_price = 1000000001 WHERE id = 6
+
+PASS: reject errno 4025: UPDATE orders SET total_amount = 1 WHERE id = 6
+
+PASS: reject errno 4025: UPDATE orders SET quantity=100000,unit_price=1000000000,total_amount=100000000000000 WHERE id=5
+
+PASS: reject errno 4025: UPDATE orders SET paid_amount = 1 WHERE id = 5
+
+PASS: reject errno 4025: UPDATE orders SET paid_amount = 1 WHERE id = 3
+
+PASS: reject errno 4025: UPDATE orders SET paid_amount = 0 WHERE id = 2
+
+PASS: reject errno 4025: UPDATE orders SET paid_amount = total_amount WHERE id = 2
+
+PASS: reject errno 4025: UPDATE orders SET paid_amount = 1 WHERE id = 1
+
+PASS: reject errno 4025: UPDATE orders SET payment_status = 5 WHERE id = 5
+
+PASS: large exact decimal amount accepted
+
+PASS: activation clears token to empty string without UNIQUE collision
+
+PASS: customer without orders deletes with cascading activities
+
+PASS: user without customers can be deleted
+
+PASS: deleting all orders does not revert conversion
+
+PASS: test mutations rolled back
+
+PASS: rollback restored modified values as well as counts

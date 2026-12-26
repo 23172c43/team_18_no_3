@@ -1,0 +1,139 @@
+[Sat Dec 26 21:23:46 2026] PHP 8.2.12 Development Server (http://127.0.0.1:62674) started
+[Sat Dec 26 21:23:47 2026] 127.0.0.1:62684 Accepted
+[Sat Dec 26 21:23:47 2026] 127.0.0.1:62684 [401]: GET /api/orders/index.php
+[Sat Dec 26 21:23:47 2026] 127.0.0.1:62684 Closing
+[Sat Dec 26 21:23:49 2026] 127.0.0.1:58764 Accepted
+[Sat Dec 26 21:23:49 2026] 127.0.0.1:58764 [401]: GET /api/auth/me.php
+[Sat Dec 26 21:23:49 2026] 127.0.0.1:58764 Closing
+[Sat Dec 26 21:23:49 2026] 127.0.0.1:58765 Accepted
+[Sat Dec 26 21:23:49 2026] 127.0.0.1:58765 [401]: GET /api/auth/me.php
+[Sat Dec 26 21:23:49 2026] 127.0.0.1:58765 Closing
+[Sat Dec 26 21:23:49 2026] 127.0.0.1:58766 Accepted
+[Sat Dec 26 21:23:49 2026] 127.0.0.1:58766 [200]: POST /api/auth/login.php
+[Sat Dec 26 21:23:49 2026] 127.0.0.1:58766 Closing
+[Sat Dec 26 21:23:49 2026] 127.0.0.1:58768 Accepted
+[Sat Dec 26 21:23:49 2026] 127.0.0.1:58768 [200]: GET /api/auth/me.php
+[Sat Dec 26 21:23:49 2026] 127.0.0.1:58768 Closing
+[Sat Dec 26 21:23:49 2026] 127.0.0.1:58771 Accepted
+[Sat Dec 26 21:23:49 2026] 127.0.0.1:58771 [200]: GET /api/customers/index.php?need_contact=true
+[Sat Dec 26 21:23:49 2026] 127.0.0.1:58771 Closing
+[Sat Dec 26 21:23:49 2026] 127.0.0.1:58773 Accepted
+[Sat Dec 26 21:23:49 2026] 127.0.0.1:58773 [200]: GET /api/dashboard/reminders.php
+[Sat Dec 26 21:23:49 2026] 127.0.0.1:58773 Closing
+[Sat Dec 26 21:23:49 2026] 127.0.0.1:58776 Accepted
+[Sat Dec 26 21:23:49 2026] 127.0.0.1:58776 [200]: GET /api/customers/index.php?need_contact=1
+[Sat Dec 26 21:23:49 2026] 127.0.0.1:58776 Closing
+[Sat Dec 26 21:23:50 2026] 127.0.0.1:54102 Accepted
+[Sat Dec 26 21:23:50 2026] 127.0.0.1:54102 [401]: GET /api/auth/me.php
+[Sat Dec 26 21:23:50 2026] 127.0.0.1:54102 Closing
+[Sat Dec 26 21:23:50 2026] 127.0.0.1:54103 Accepted
+[Sat Dec 26 21:23:50 2026] 127.0.0.1:54103 [401]: GET /api/auth/me.php
+[Sat Dec 26 21:23:50 2026] 127.0.0.1:54103 Closing
+[Sat Dec 26 21:23:50 2026] 127.0.0.1:54104 Accepted
+[Sat Dec 26 21:23:50 2026] 127.0.0.1:54104 [200]: POST /api/auth/login.php
+[Sat Dec 26 21:23:50 2026] 127.0.0.1:54104 Closing
+[Sat Dec 26 21:23:50 2026] 127.0.0.1:54106 Accepted
+[Sat Dec 26 21:23:50 2026] 127.0.0.1:54106 [200]: GET /api/auth/me.php
+[Sat Dec 26 21:23:50 2026] 127.0.0.1:54106 Closing
+[Sat Dec 26 21:23:50 2026] 127.0.0.1:54108 Accepted
+[Sat Dec 26 21:23:50 2026] 127.0.0.1:54108 [200]: GET /api/dashboard/reminders.php
+[Sat Dec 26 21:23:50 2026] 127.0.0.1:54108 Closing
+[Sat Dec 26 21:23:50 2026] 127.0.0.1:54110 Accepted
+[Sat Dec 26 21:23:50 2026] 127.0.0.1:54110 [200]: GET /api/customers/index.php?q=&date_from=&date_to=&page=1&page_size=10&need_contact=1&customer_type=
+[Sat Dec 26 21:23:50 2026] 127.0.0.1:54110 Closing
+[Sat Dec 26 21:23:50 2026] 127.0.0.1:65216 Accepted
+[Sat Dec 26 21:23:50 2026] 127.0.0.1:65216 [401]: GET /api/auth/me.php
+[Sat Dec 26 21:23:50 2026] 127.0.0.1:65216 Closing
+[Sat Dec 26 21:23:50 2026] 127.0.0.1:65217 Accepted
+[Sat Dec 26 21:23:50 2026] 127.0.0.1:65217 [401]: GET /api/auth/me.php
+[Sat Dec 26 21:23:50 2026] 127.0.0.1:65217 Closing
+[Sat Dec 26 21:23:50 2026] 127.0.0.1:65218 Accepted
+[Sat Dec 26 21:23:51 2026] 127.0.0.1:65218 [200]: POST /api/auth/login.php
+[Sat Dec 26 21:23:51 2026] 127.0.0.1:65218 Closing
+[Sat Dec 26 21:23:51 2026] 127.0.0.1:65220 Accepted
+[Sat Dec 26 21:23:51 2026] 127.0.0.1:65220 [200]: GET /api/auth/me.php
+[Sat Dec 26 21:23:51 2026] 127.0.0.1:65220 Closing
+[Sat Dec 26 21:23:51 2026] 127.0.0.1:65222 Accepted
+[Sat Dec 26 21:23:51 2026] 127.0.0.1:65222 [200]: GET /api/orders/index.php?customer=&page=1&page_size=10&mode=customers
+[Sat Dec 26 21:23:51 2026] 127.0.0.1:65222 Closing
+[Sat Dec 26 21:23:51 2026] 127.0.0.1:57177 Accepted
+[Sat Dec 26 21:23:51 2026] 127.0.0.1:57177 [401]: GET /api/auth/me.php
+[Sat Dec 26 21:23:51 2026] 127.0.0.1:57177 Closing
+[Sat Dec 26 21:23:51 2026] 127.0.0.1:57178 Accepted
+[Sat Dec 26 21:23:51 2026] 127.0.0.1:57178 [401]: GET /api/auth/me.php
+[Sat Dec 26 21:23:51 2026] 127.0.0.1:57178 Closing
+[Sat Dec 26 21:23:51 2026] 127.0.0.1:57179 Accepted
+[Sat Dec 26 21:23:51 2026] 127.0.0.1:57179 [200]: POST /api/auth/login.php
+[Sat Dec 26 21:23:51 2026] 127.0.0.1:57179 Closing
+[Sat Dec 26 21:23:51 2026] 127.0.0.1:57181 Accepted
+[Sat Dec 26 21:23:51 2026] 127.0.0.1:57181 [200]: GET /api/auth/me.php
+[Sat Dec 26 21:23:51 2026] 127.0.0.1:57181 Closing
+[Sat Dec 26 21:23:51 2026] 127.0.0.1:49674 Accepted
+[Sat Dec 26 21:23:51 2026] 127.0.0.1:49674 [200]: GET /api/dashboard/reminders.php
+[Sat Dec 26 21:23:51 2026] 127.0.0.1:49674 Closing
+[Sat Dec 26 21:23:51 2026] 127.0.0.1:64656 Accepted
+[Sat Dec 26 21:23:51 2026] 127.0.0.1:64656 [200]: GET /api/auth/me.php
+[Sat Dec 26 21:23:51 2026] 127.0.0.1:64656 Closing
+[Sat Dec 26 21:23:51 2026] 127.0.0.1:64665 Accepted
+[Sat Dec 26 21:23:51 2026] 127.0.0.1:64665 [200]: GET /api/auth/me.php
+[Sat Dec 26 21:23:51 2026] 127.0.0.1:64665 Closing
+[Sat Dec 26 21:23:51 2026] 127.0.0.1:64679 Accepted
+[Sat Dec 26 21:23:51 2026] 127.0.0.1:64679 [200]: GET /api/user/profile.php
+[Sat Dec 26 21:23:51 2026] 127.0.0.1:64679 Closing
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:64698 Accepted
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:64698 [200]: POST /api/user/profile.php
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:64698 Closing
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:52903 Accepted
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:52903 [200]: GET /web/avatar/u1_01184cd1ba06afca38ee25ae410e025a.png
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:52903 Closing
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:52904 Accepted
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:52904 [200]: GET /api/auth/me.php
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:52904 Closing
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:61357 Accepted
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:61357 [200]: POST /api/user/change_password.php
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:61357 Closing
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:61360 Accepted
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:61360 [401]: GET /api/auth/me.php
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:61360 Closing
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:63077 Accepted
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:63077 [200]: GET /api/auth/me.php
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:63077 Closing
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:63079 Accepted
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:63079 [200]: GET /api/auth/me.php
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:63079 Closing
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:63081 Accepted
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:63082 Accepted
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:63081 [200]: GET /web/avatar/u1_01184cd1ba06afca38ee25ae410e025a.png
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:63082 [200]: GET /api/user/profile.php
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:63082 Closing
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:63081 Closing
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:63085 Accepted
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:63085 [200]: GET /api/auth/me.php
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:63085 Closing
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:54927 Accepted
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:54927 [200]: POST /api/auth/logout.php
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:54927 Closing
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:54929 Accepted
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:54929 [401]: GET /api/auth/me.php
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:54929 Closing
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:54932 Accepted
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:54932 [401]: POST /api/auth/login.php
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:54932 Closing
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:57877 Accepted
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:57877 [401]: GET /api/auth/me.php
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:57877 Closing
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:57878 Accepted
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:57878 [401]: GET /api/auth/me.php
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:57878 Closing
+[Sat Dec 26 21:23:52 2026] 127.0.0.1:57879 Accepted
+[Sat Dec 26 21:23:53 2026] 127.0.0.1:57879 [200]: POST /api/auth/login.php
+[Sat Dec 26 21:23:53 2026] 127.0.0.1:57879 Closing
+[Sat Dec 26 21:23:53 2026] 127.0.0.1:57881 Accepted
+[Sat Dec 26 21:23:53 2026] 127.0.0.1:57881 [200]: GET /api/auth/me.php
+[Sat Dec 26 21:23:53 2026] 127.0.0.1:57881 Closing
+[Sat Dec 26 21:23:53 2026] 127.0.0.1:64823 Accepted
+[Sat Dec 26 21:23:53 2026] 127.0.0.1:64823 [200]: GET /web/avatar/u1_01184cd1ba06afca38ee25ae410e025a.png
+[Sat Dec 26 21:23:53 2026] 127.0.0.1:64823 Closing
+[Sat Dec 26 21:23:53 2026] 127.0.0.1:49676 Accepted
+[Sat Dec 26 21:23:53 2026] 127.0.0.1:49676 [200]: GET /api/dashboard/reminders.php
+[Sat Dec 26 21:23:53 2026] 127.0.0.1:49676 Closing

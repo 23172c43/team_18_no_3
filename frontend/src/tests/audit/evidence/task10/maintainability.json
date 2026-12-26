@@ -1,0 +1,40 @@
+{
+  "final-api/app/common/helpers.php": {
+    "lines": 11,
+    "max_line_length": 1040,
+    "lines_over_240": [
+      3,
+      9,
+      11
+    ]
+  },
+  "final-api/api/customers/save.php": {
+    "lines": 25,
+    "max_line_length": 1881,
+    "lines_over_240": [
+      20,
+      21,
+      25
+    ]
+  },
+  "final-api/api/customers/activity.php": {
+    "lines": 14,
+    "max_line_length": 1378,
+    "lines_over_240": [
+      7,
+      9,
+      10,
+      11,
+      13
+    ]
+  },
+  "final-api/api/admin/users.php": {
+    "lines": 29,
+    "max_line_length": 759,
+    "lines_over_240": [
+      23,
+      28
+    ]
+  },
+  "admin_repeated_select_count": 2
+}

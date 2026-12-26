@@ -1,0 +1,1895 @@
+diff --git a/final-api/api/orders/tests/fixture.php b/final-api/api/orders/tests/fixture.php
+index 51e2420..dae5376 100644
+--- a/final-api/api/orders/tests/fixture.php
++++ b/final-api/api/orders/tests/fixture.php
+@@ -23,6 +23,7 @@ $stmt = db()->prepare($role === 'admin' ? 'SELECT * FROM admins WHERE id = ?' :
+ $stmt->execute([(int) $id]);
+ $row = $stmt->fetch();
+ if (!$row) throw new RuntimeException('Missing fixture account');
++$row['login_at'] = date('Y-m-d H:i');
+ if ($role === 'admin') setSessionAdmin($row); else setSessionUser($row);
+ $cookie = 'PHPSESSID=' . session_id();
+ session_write_close();
+diff --git a/final-api/api/orders/tests/run_orders.py b/final-api/api/orders/tests/run_orders.py
+index 9c30e57..8391021 100644
+--- a/final-api/api/orders/tests/run_orders.py
++++ b/final-api/api/orders/tests/run_orders.py
+@@ -51,6 +51,10 @@ class Environment:
+         self.sequence = 0
+ 
+     def spawn(self, args, label, **kwargs):
++        if args[0] == self.php and '-S' in args:
++            uploads = self.root / 'uploads'
++            uploads.mkdir(exist_ok=True)
++            args = args[:1] + ['-d', f'upload_tmp_dir={uploads}'] + args[1:]
+         log = open(self.root / f"{label}.log", "wb")
+         self.handles.append(log)
+         proc = subprocess.Popen(args, stdout=log, stderr=log,
+diff --git a/final-api/api/user/tests/fixture.php b/final-api/api/user/tests/fixture.php
+index 44db33e..b417b8d 100644
+--- a/final-api/api/user/tests/fixture.php
++++ b/final-api/api/user/tests/fixture.php
+@@ -9,6 +9,14 @@ if ($mode === 'images') {
+     imagepng($image, $argv[2] . '/valid.png');
+     imagegif($image, $argv[2] . '/valid.gif');
+     imagedestroy($image);
++    // Deterministic valid JPEG with compressed entropy bytes, no appended data.
++    mt_srand(10);
++    $noise = imagecreatetruecolor(512, 512);
++    for ($y = 0; $y < 512; $y++) {
++        for ($x = 0; $x < 512; $x++) imagesetpixel($noise, $x, $y, mt_rand(0, 0xffffff));
++    }
++    imagejpeg($noise, $argv[2] . '/noise.jpg', 90);
++    imagedestroy($noise);
+     exit;
+ }
+ require_once $argv[2];
+diff --git a/final-api/api/user/tests/run_profile.py b/final-api/api/user/tests/run_profile.py
+index d155324..4224b71 100644
+--- a/final-api/api/user/tests/run_profile.py
++++ b/final-api/api/user/tests/run_profile.py
+@@ -222,12 +222,21 @@ class ProfileHTTP(unittest.TestCase):
+     def test_06b_accept_valid_image_containing_php_tag_bytes(self):
+         # Appended bytes are stripped by GD re-encoding, so a valid image that
+         # happens to contain 0x3C 0x3F (including real JPEG entropy data) is accepted.
++        gif = (ENV.images / 'valid.gif').read_bytes()
+         payload = gif + b'<?php echo 1; ?>'
+         avatar = self.api(fields={'name': 'Image'}, files=[('note.gif', payload, 'image/gif')])['data']['avatar']
+         self.assertRegex(avatar, r'^u1_[a-f0-9]{32}\.gif$')
+         stored = (ENV.avatars / avatar).read_bytes()
+         self.assertNotIn(b'<?php', stored)
+ 
++    def test_06c_accept_real_jpeg_with_tag_bytes_in_compressed_pixels(self):
++        content = (ENV.images / 'noise.jpg').read_bytes()
++        self.assertIn(b'<?', content)
++        self.assertLess(len(content), 2 * 1024 * 1024)
++        avatar = self.api(fields={'name': 'Noise JPEG'}, files=[('noise.jpg', content, 'image/jpeg')])['data']['avatar']
++        self.assertRegex(avatar, r'^u1_[a-f0-9]{32}\.jpg$')
++        self.assertTrue((ENV.avatars / avatar).read_bytes().startswith(b'\xff\xd8'))
++
+     def test_07_upload_size_limit(self):
+         self.assertEqual(self.api(fields={'name': 'Large'}, files=[('large.png', b'x'*(2*1024*1024+1),
+                          'image/png')], status=422)['errors']['avatar'], 'Avatar không vượt quá 2MB.')
+diff --git a/final-api/sql/tests/main_helpers_probe.php b/final-api/sql/tests/main_helpers_probe.php
+index 12d82fd..2a072a7 100644
+--- a/final-api/sql/tests/main_helpers_probe.php
++++ b/final-api/sql/tests/main_helpers_probe.php
+@@ -17,8 +17,22 @@ $report['user2_next'] = generateOrderCode($pdo, 2);
+ $pdo->exec("UPDATE orders SET order_code='DH000100' WHERE id=5 AND user_id=1");
+ $report['max_suffix_not_last_id'] = generateOrderCode($pdo, 1);
+ $pdo->exec("UPDATE orders SET order_code='DH999999' WHERE id=5 AND user_id=1");
+-$report['overflow_actual'] = generateOrderCode($pdo, 1);
+-$report['overflow_valid_six_digits'] = (bool) preg_match('/^DH[0-9]{6}$/D', $report['overflow_actual']);
++try {
++    $report['overflow_actual'] = generateOrderCode($pdo, 1);
++    $report['overflow_rejected'] = false;
++    $report['overflow_valid_six_digits'] = (bool) preg_match('/^DH[0-9]{6}$/D', $report['overflow_actual']);
++} catch (OverflowException $error) {
++    $report['overflow_actual'] = null;
++    $report['overflow_rejected'] = true;
++    $report['overflow_valid_six_digits'] = true;
++}
++$pdo->exec("UPDATE customers SET code='KH99999' WHERE id=1 AND user_id=1");
++try {
++    generateCustomerCode($pdo, 1);
++    $report['customer_overflow_rejected'] = false;
++} catch (OverflowException $error) {
++    $report['customer_overflow_rejected'] = true;
++}
+ $pdo->rollBack();
+ $missingDigit = 0;
+ for ($i = 0; $i < 100; $i++) {
+diff --git a/final-api/sql/tests/run_audit.py b/final-api/sql/tests/run_audit.py
+index fd30c99..3e1fb4f 100644
+--- a/final-api/sql/tests/run_audit.py
++++ b/final-api/sql/tests/run_audit.py
+@@ -111,6 +111,9 @@ class DatabaseAudit(unittest.TestCase):
+         self.assertEqual(report['user1_next'], 'DH000007')
+         self.assertEqual(report['user2_next'], 'DH000003')
+         self.assertEqual(report['max_suffix_not_last_id'], 'DH000101')
++        self.assertTrue(report['overflow_rejected'])
++        self.assertTrue(report['customer_overflow_rejected'])
++        self.assertEqual(report['samples_without_digit'], 0)
+         self.assertTrue(report['seed_user_hashes_verify'])
+         self.assertTrue(report['seed_admin_hash_verifies'])
+         # Record findings owned by Member2; do not change their helpers to pass.
+diff --git a/frontend/src/tests/audit/collect_task10.py b/frontend/src/tests/audit/collect_task10.py
+new file mode 100644
+index 0000000..470dae3
+--- /dev/null
++++ b/frontend/src/tests/audit/collect_task10.py
+@@ -0,0 +1,170 @@
++"""Allowlisted TASK10 evidence collection; never copies DB, env, sessions or mail.
++
++Usage: python collect_task10.py TEMP/crm_task10_RUN [--destination PATH]
++An existing destination is rejected to preserve previous evidence.
++"""
++import argparse
++import collections
++import datetime as dt
++import hashlib
++import json
++from pathlib import Path
++import re
++import shutil
++import subprocess
++
++ROOT=Path(__file__).resolve().parents[4]
++HERE=Path(__file__).resolve().parent
++
++
++def sanitize(value):
++    if isinstance(value,dict):
++        secrets={'password','password_confirm','new_password','confirm_password','current_password',
++                 'activation_token','token','cookie','reset_password_token'}
++        return {k:('[REDACTED]' if k.lower() in secrets else sanitize(v)) for k,v in value.items()}
++    if isinstance(value,list): return [sanitize(v) for v in value]
++    if isinstance(value,str):
++        value=re.sub(r'([?&]token=)[^&\s\"\'<>]+',r'\1[REDACTED]',value)
++        value=re.sub(r'PHPSESSID=[a-zA-Z0-9,-]+','PHPSESSID=[REDACTED]',value)
++        value=re.sub(r'\$(?:2[ayb]\$|argon2id\$)[^\s\"\',}]+','[REDACTED_HASH]',value)
++    return value
++
++
++def tap_cases(text):
++    """Count leaf tests; Node parent wrappers are not independent test cases."""
++    stack=[]
++    cases=[]
++    for line in text.splitlines():
++        start=re.match(r'^(\s*)# Subtest: (.*)',line)
++        if start:
++            level=len(start[1])
++            if stack and level>stack[-1]['level']: stack[-1]['parent']=True
++            stack.append(dict(level=level,name=start[2],parent=False))
++        result=re.match(r'^(\s*)(not ok|ok) \d+ - (.*)',line)
++        if result:
++            level=len(result[1])
++            if stack and stack[-1]['level']==level:
++                frame=stack.pop()
++                if not frame['parent']:
++                    cases.append(dict(id=frame['name'],status='PASS' if result[2]=='ok' else 'FAIL'))
++    return cases
++
++
++def main():
++    parser=argparse.ArgumentParser()
++    parser.add_argument('artifacts',type=Path)
++    parser.add_argument('--destination',type=Path,default=HERE/'evidence/task10')
++    args=parser.parse_args()
++    source=args.artifacts.resolve()
++    destination=args.destination.resolve()
++    if destination.exists(): raise SystemExit('Destination exists; choose a new directory. Historical evidence is immutable.')
++    destination.mkdir(parents=True)
++    # Match TASK09's scoped convention: preserve captured bytes under autocrlf.
++    (destination/'.gitattributes').write_text('# Preserve captured bytes; raw logs and patches contain intentional whitespace.\n* -text -whitespace\n',encoding='utf-8')
++
++    def copy_text(path,target):
++        text=path.read_text(encoding='utf-8',errors='replace')
++        if path.suffix in ['.json','.jsonl']:
++            if path.suffix=='.json': text=json.dumps(sanitize(json.loads(text)),ensure_ascii=False,indent=2)
++            else: text='\n'.join(json.dumps(sanitize(json.loads(line)),ensure_ascii=False) for line in text.splitlines() if line)+'\n'
++        else: text=sanitize(text)
++        (destination/target).parent.mkdir(parents=True,exist_ok=True)
++        (destination/target).write_text(text,encoding='utf-8')
++
++    summary=[]
++    inventory=[]
++    raw=json.loads((source/'summary.json').read_text())
++    children={}
++    for suite in raw:
++        label=suite['suite']
++        path=source/(label+'.log')
++        copy_text(path,'logs/'+path.name)
++        text=path.read_text(encoding='utf-8',errors='replace')
++        for match in re.findall(r'(?:ARTIFACTS:|[Aa]rtifacts:)\s*([^\r\n]+)',text):
++            candidate=Path(match.strip())
++            if candidate.is_dir(): children[label]=candidate
++        if label=='core-acceptance': continue
++        records=tap_cases(text)
++        if records:
++            # These three repeated scenarios are already counted by Core acceptance.
++            duplicates={'Customers API accepts boolean and numeric need_contact after PR 8',
++              'REGRESSION: Dashboard to Customers must load filtered records without 422',
++              'REGRESSION: login return preserves customer_id and selects the owned customer'}
++            for record in records:
++                record['suite']=label
++                record['counted']=not (label=='postmerge-real' and record['id'] in duplicates)
++                inventory.append(record)
++            counts=collections.Counter(r['status'] for r in records if not(label=='postmerge-real' and r['id'] in duplicates))
++            suite|={k:counts[k] for k in ['PASS','FAIL','BLOCKED','NOT_TESTED']}
++        elif re.search(r'Ran \d+ tests?',text):
++            names=re.findall(r'^(test_\S+) \(([^)]+)\) \.\.\.',text,re.M)
++            failed=set(re.findall(r'^(?:FAIL|ERROR): (test_\S+)',text,re.M))
++            for method,identity in names:
++                inventory.append(dict(id=identity,suite=label,status='FAIL' if method in failed else 'PASS',counted=True))
++        summary.append(suite)
++    # Read only named allowlisted files from each private environment.
++    for label,private in children.items():
++        for name in ['schema-verify.log','columns-55.json','main-helper-observations.json','tested-source.json',
++                     'registration-storage.json','http-tests.log','http-results.json','core-http.jsonl','browser-results.json',
++                     'admin-browser-results.json','admin-browser.log']:
++            path=private/name
++            if path.is_file(): copy_text(path,'suites/'+label+'/'+name)
++        for path in private.glob('http-*.log'):
++            copy_text(path,'runtime/'+label+'/'+path.name)
++        for path in private.glob('*.png'):
++            # Screenshots only; no uploaded image fixture is copied.
++            target=destination/'screenshots'/label/path.name
++            target.parent.mkdir(parents=True,exist_ok=True)
++            shutil.copy2(path,target)
++    acceptance=children.get('core-acceptance')
++    if acceptance:
++        for label,name in [('core-http-sql','http-results.json'),('core-browser-real','browser-results.json'),
++                           ('admin-browser-real','admin-browser-results.json')]:
++            records=json.loads((acceptance/name).read_text(encoding='utf-8'))
++            counts=collections.Counter(r['status'] for r in records)
++            summary.append(dict(suite=label,**{k:counts[k] for k in ['PASS','FAIL','BLOCKED','NOT_TESTED']}))
++            inventory.extend(dict(id=r.get('id',r.get('name')),suite=label,status=r['status'],counted=True) for r in records)
++    for name in ['baseline.json','production-manifest.json']:
++        copy_text(source/name,name)
++    for name in ['dependency-versions.json']:
++        if (source/name).is_file(): copy_text(source/name,name)
++    for label,status,reason in [
++        ('smtp-delivery','BLOCKED','No authorized isolated SMTP environment; only MAIL_DRIVER=log exercised.'),
++        ('apache-upload-deployment','BLOCKED','Actual Apache GD configuration and upload handler security unavailable.'),
++        ('concurrent-core-writers','NOT_TESTED','Concurrent registration/activation/import races.'),
++        ('activity-delete-concurrency','NOT_TESTED','Concurrent activity deletion/reschedule interleavings.'),
++        ('admin-reset-concurrency-avatar-safety','NOT_TESTED','Concurrent admin reset requests and admin shared-avatar deletion.'),
++        ('report-chart-precision-snapshot','NOT_TESTED','Exact plotted tooltips above JS safe integer and concurrent report snapshots.'),
++        ('batch-races-avatar-safety','NOT_TESTED','Batch concurrent activation and shared/path-manipulated avatars.')]:
++        summary.append(dict(suite=label,**{k:int(k==status) for k in ['PASS','FAIL','BLOCKED','NOT_TESTED']},unit='coverage group',reason=reason))
++    metadata=dict(collected_at=dt.datetime.now(dt.timezone.utc).isoformat(),
++      run_directory=str(source),child_directories={k:str(v) for k,v in children.items()},
++      harness_head=subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip(),
++      counts='Cases are leaf tests, SQL assertions are not added; 3 duplicate postmerge scenarios excluded.',
++      exclusions=['datadir','.env','sessions','mail.log','uploaded fixtures','dependency directories'])
++    diagnostics={}
++    for path in (destination/'runtime').rglob('*.log'):
++        lines=path.read_text(encoding='utf-8').splitlines()
++        diagnostics[str(path.relative_to(destination))]=[line for line in lines if re.search(r'PHP (Warning|Notice|Fatal|Parse)|\[UNCAUGHT\]',line)]
++    style={}
++    for name in ['final-api/app/common/helpers.php','final-api/api/customers/save.php',
++                 'final-api/api/customers/activity.php','final-api/api/admin/users.php']:
++        lines=(ROOT/name).read_text(encoding='utf-8').splitlines()
++        style[name]=dict(lines=len(lines),max_line_length=max(map(len,lines)),
++                        lines_over_240=[i+1 for i,line in enumerate(lines) if len(line)>240])
++    style['admin_repeated_select_count']=(ROOT/'final-api/api/admin/users.php').read_text().count('SELECT u.id,u.email,u.name')
++    for name,value in [('summary.json',summary),('test-inventory.json',inventory),('collection.json',metadata),
++                       ('php-runtime.json',diagnostics),('maintainability.json',style)]:
++        (destination/name).write_text(json.dumps(value,ensure_ascii=False,indent=2),encoding='utf-8')
++    diff=subprocess.check_output(['git','-C',str(ROOT),'diff','--binary','origin/main','--',
++       'frontend/src/tests','final-api/api/orders/tests','final-api/api/user/tests','final-api/sql/tests',
++       ':(exclude)frontend/src/tests/audit/evidence/**', ':(exclude)**/*.md'])
++    (destination/'harness.diff').write_bytes(diff)
++    manifest={str(p.relative_to(destination)).replace('\\','/'):hashlib.sha256(p.read_bytes()).hexdigest()
++              for p in destination.rglob('*') if p.is_file()}
++    (destination/'manifest.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')
++    print(json.dumps(summary,indent=2))
++    print('Evidence:',destination)
++
++
++if __name__=='__main__': main()
+diff --git a/frontend/src/tests/audit/postmerge.real.browser.mjs b/frontend/src/tests/audit/postmerge.real.browser.mjs
+index 904b45a..b27e25a 100644
+--- a/frontend/src/tests/audit/postmerge.real.browser.mjs
++++ b/frontend/src/tests/audit/postmerge.real.browser.mjs
+@@ -28,12 +28,12 @@ async function login(page, password = 'DemoCrm2026') {
+   await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click();
+ }
+ 
+-test('Customers API rejects need_contact=true with real 422; numeric 1 works', () => withPage(async (page) => {
++test('Customers API accepts boolean and numeric need_contact after PR 8', () => withPage(async (page) => {
+   await login(page);
+   await page.waitForURL('**/home');
+-  const invalid = await page.request.get(base + '/api/customers/index.php?need_contact=true');
+-  assert.equal(invalid.status(), 422);
+-  assert.ok((await invalid.json()).errors.need_contact);
++  const compatible = await page.request.get(base + '/api/customers/index.php?need_contact=true');
++  assert.equal(compatible.status(), 200);
++  assert.ok((await compatible.json()).data.items.length > 0);
+   const valid = await page.request.get(base + '/api/customers/index.php?need_contact=1');
+   assert.equal(valid.status(), 200);
+   assert.ok((await valid.json()).data.items.length > 0);
+diff --git a/frontend/src/tests/audit/run_core.py b/frontend/src/tests/audit/run_core.py
+index ba5e542..6c7559c 100644
+--- a/frontend/src/tests/audit/run_core.py
++++ b/frontend/src/tests/audit/run_core.py
+@@ -50,6 +50,16 @@ class CoreHTTP(unittest.TestCase):
+         except urllib.error.HTTPError as error:
+             response = error
+         body = json.loads(response.read())
++        # TASK10 evidence: synthetic accounts only; omit secrets and token URLs.
++        def clean(value):
++            if isinstance(value, dict):
++                return {k: ('[REDACTED]' if any(x in k.lower() for x in ['password', 'token']) else clean(v)) for k, v in value.items()}
++            if isinstance(value, list): return [clean(v) for v in value]
++            return value
++        with (ENV.root / 'core-http.jsonl').open('a', encoding='utf-8') as log:
++            log.write(json.dumps(dict(test=self.id(), path=path, method=request.get_method(),
++                fields=clean(payload or {}), expected=status, actual=response.status,
++                response=clean(body)), ensure_ascii=False)+'\n')
+         self.assertEqual(response.status, status, body)
+         self.assertEqual(body['success'], status == 200)
+         return body
+diff --git a/frontend/src/tests/audit/run_task09.py b/frontend/src/tests/audit/run_task09.py
+new file mode 100644
+index 0000000..9443aef
+--- /dev/null
++++ b/frontend/src/tests/audit/run_task09.py
+@@ -0,0 +1,184 @@
++"""TASK09: real Core HTTP/SQL and Chromium against private MariaDB/PHP.
++
++No production patches, Auth mocks, SMTP, app .env or global XAMPP edits.
++Artifacts remain under TEMP; only the runner's child processes are stopped.
++"""
++import importlib.util
++import json
++import os
++from pathlib import Path
++import shutil
++import subprocess
++import sys
++import time
++import unittest
++import urllib.request
++
++sys.dont_write_bytecode = True
++HERE = Path(__file__).resolve().parent
++spec = importlib.util.spec_from_file_location('core', HERE / 'run_core.py')
++core = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(core)
++
++
++class Acceptance(core.CoreHTTP):
++    def test_forgot_window_expiry_and_separate_session(self):
++        for _ in range(5): self.api('auth/forgot_password.php', dict(email='unknown09@example.test'))
++        self.api('auth/forgot_password.php', dict(email='unknown09@example.test'), status=429)
++        jar = next(handler.cookiejar for handler in self.client.handlers if hasattr(handler, 'cookiejar'))
++        sid = next(c.value for c in jar if c.name == 'PHPSESSID')
++        # Advance only this private session's request timestamps, never host clock.
++        subprocess.run([core.ENV.php, '-d', 'session.save_path='+str(core.ENV.sessions), '-r',
++                        'session_id($argv[1]); session_start(); $_SESSION["forgot_attempts"]=array_fill(0,5,time()-601); session_write_close();', sid], check=True)
++        self.api('auth/forgot_password.php', dict(email='unknown09@example.test'))
++        self.client = core.urllib.request.build_opener(core.urllib.request.HTTPCookieProcessor(core.http.cookiejar.CookieJar()))
++        self.api('auth/forgot_password.php', dict(email='seller.one@example.test'))
++        self.assertEqual(core.ENV.mysql('SELECT reset_requested FROM users WHERE id=1'), '1')
++
++    def test_report_top_five_matches_sql(self):
++        self.login()
++        month = core.profile.orders.TODAY[:7]
++        for i in range(6):
++            self.csv(f'code,name,type,email,phone,facebook,note\nT09-{i},Top {i},lead,top{i}@example.test,,,\n')
++            self.api('customers/import_confirm.php', {})
++            cid = int(core.ENV.mysql(f"SELECT id FROM customers WHERE code='T09-{i}'"))
++            self.api('orders/save.php', dict(phase='commit',customer_id=cid,order_date=core.profile.orders.TODAY,product_name='Top',quantity=1,unit_price=str(90000000+i),payment_status=1,paid_amount='0'))
++        data = self.api(f'report/index.php?from={month}&to={month}')['data']
++        rows = core.ENV.mysql(f"SELECT customer_id,SUM(total_amount) FROM orders WHERE user_id=1 AND payment_status<>4 AND DATE_FORMAT(order_date,'%Y-%m')='{month}' GROUP BY customer_id ORDER BY SUM(total_amount) DESC,COUNT(*) DESC,customer_id ASC LIMIT 5")
++        self.assertEqual([(str(c['id']),str(c['revenue'])) for c in data['top_customers']], [tuple(r.split('\t')) for r in rows.splitlines()])
++
++    def test_registration_password_matrix_no_writes(self):
++        before = core.ENV.mysql('SELECT COUNT(*) FROM users')
++        for value in ['', 'short1', 'abcdefgh', '12345678', 'a'*33+'1']:
++            result = self.api('user/register.php', self.registration(password=value), status=422)
++            self.assertIn('password', result['errors'])
++        self.api('user/register.php', self.registration(password_confirm='Wrong123'), status=422)
++        self.api('user/register.php', self.registration(email='seller.one@example.test'), status=422)
++        self.assertEqual(core.ENV.mysql('SELECT COUNT(*) FROM users'), before)
++
++    def test_registration_avatar_invalid_and_validate_no_files(self):
++        before = set(core.ENV.avatars.iterdir())
++        for content, filename in [(b'not image', 'fake.png'), (b'<svg/>', 'evil.svg'), (b'x'*(2*1024*1024+1), 'large.png')]:
++            result = self.api('user/register.php', self.registration(), status=422,
++                              upload=('avatar', filename, content, 'image/png'))
++            self.assertIn('avatar', result['errors'])
++        self.api('user/register.php', self.registration('validate'),
++                 upload=('avatar', 'valid.png', (core.ENV.images/'valid.png').read_bytes(), 'image/png'))
++        self.assertEqual(set(core.ENV.avatars.iterdir()), before)
++
++    def test_registration_rejects_executable_trailer(self):
++        # Same rejection contract as Profile; never execute uploaded bytes.
++        image = (core.ENV.images/'valid.gif').read_bytes() + b'<?php echo "TASK09"; ?>'
++        self.api('user/register.php', self.registration(), status=422,
++                 upload=('avatar', 'poly.gif', image, 'image/gif'))
++
++    def test_import_template_bom_duplicates_update_skip(self):
++        self.login()
++        env = core.ENV
++        before = env.mysql('SELECT COUNT(*) FROM customers')
++        template = (core.ROOT/'final-api/web/import_template.csv').read_text(encoding='utf-8-sig')
++        preview = self.csv('\ufeff'+template)
++        self.assertEqual(preview['summary']['total'], 2)
++        self.assertEqual(env.mysql('SELECT COUNT(*) FROM customers'), before)
++        text = 'code,name,type,email,phone,facebook,note\nTASK09,Nguyễn Test,lead,task09@example.test,,,\n'
++        self.csv(text)
++        self.assertEqual(self.api('customers/import_confirm.php', {})['data']['inserted'], 1)
++        preview = self.csv(text)
++        self.assertEqual(preview['summary']['will_skip'], 1)
++        preview = self.csv(text.replace('Nguyễn Test', 'Updated'), on_duplicate='update')
++        self.assertEqual(preview['summary']['will_update'], 1)
++        self.assertEqual(env.mysql("SELECT name FROM customers WHERE code='TASK09'"), 'Nguyễn Test')
++        self.assertEqual(self.api('customers/import_confirm.php', {})['data']['updated'], 1)
++        self.assertEqual(env.mysql("SELECT name FROM customers WHERE code='TASK09'"), 'Updated')
++        duplicate = self.csv(text+text.split('\n')[1]+'\n')
++        self.assertEqual(duplicate['summary']['error'], 1)
++
++    def test_import_format_encoding_limits(self):
++        self.login()
++        header = 'code,name,type,email,phone,facebook,note\n'
++        for raw in [b'bad,header\nx,y\n', header.encode(), b'\xff\xfeinvalid', b'\x00invalid',
++                    (header+''.join(f',Row{i},lead,row{i}@example.test,,,\n' for i in range(1001))).encode(), b'x'*(2*1024*1024+1)]:
++            self.api('customers/import_preview.php', {}, status=422, upload=('file', 'invalid.csv', raw, 'text/csv'))
++
++    def test_import_transaction_second_row_failure_and_retry(self):
++        self.login()
++        env = core.ENV
++        before = env.mysql('SELECT COUNT(*) FROM customers')
++        self.csv('code,name,type,email,phone,facebook,note\nT09A,First,lead,first09@example.test,,,\nT09B,Second,lead,second09@example.test,,,\n')
++        env.mysql("DELIMITER //\nCREATE TRIGGER task09_fail BEFORE INSERT ON customers FOR EACH ROW BEGIN IF NEW.code='T09B' THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='TASK09 injected failure'; END IF; END//\nDELIMITER ;")
++        response = self.api('customers/import_confirm.php', {}, status=400)
++        self.assertNotIn('SQL', json.dumps(response))
++        self.assertEqual(env.mysql('SELECT COUNT(*) FROM customers'), before)
++        self.assertEqual(env.mysql("SELECT COUNT(*) FROM customers WHERE code='T09A'"), '0')
++        env.mysql('DROP TRIGGER task09_fail')
++        self.assertEqual(self.api('customers/import_confirm.php', {})['data']['inserted'], 2)
++
++    def test_report_seven_kpi_sql_empty_previous_zero(self):
++        self.login()
++        env = core.ENV
++        month = core.profile.orders.TODAY[:7]
++        env.mysql('DELETE FROM orders; DELETE FROM customer_activities; DELETE FROM customers')
++        data = self.api(f'report/index.php?from={month}&to={month}')['data']
++        self.assertFalse(data['has_data'])
++        for key in ['total_customers', 'new_customers', 'revenue', 'orders', 'receivable']:
++            self.assertEqual(int(data['kpi'][key]), 0)
++        self.assertIsNone(data['kpi']['conversion_rate'])
++        self.assertIsNone(data['kpi']['aov'])
++        self.assertEqual(data['top_customers'], [])
++        self.csv('code,name,type,email,phone,facebook,note\nT09,Report,lead,report09@example.test,,,\n')
++        self.api('customers/import_confirm.php', {})
++        cid = int(env.mysql("SELECT id FROM customers WHERE code='T09'"))
++        self.api('orders/save.php', dict(phase='commit',customer_id=cid,order_date=core.profile.orders.TODAY,
++                 product_name='Report',quantity=3,unit_price='12345',payment_status=2,paid_amount='10000'))
++        data = self.api(f'report/index.php?from={month}&to={month}')['data']
++        expected = dict(total_customers=1,new_customers=1,conversion_rate=100,revenue=37035,orders=1,aov=37035,receivable=27035)
++        for key, value in expected.items(): self.assertEqual(int(data['kpi'][key]), value, key)
++        for key in ['revenue_change_pct','orders_change_pct','new_customers_change_pct']:
++            self.assertIsNone(data['kpi'][key])
++        self.assertEqual(data['revenue'], [37035])
++        self.assertEqual(data['paid'], [10000])
++        self.assertEqual(data['top_customers'][0]['id'], cid)
++        self.assertEqual(str(data['kpi']['revenue']), env.mysql('SELECT SUM(total_amount) FROM orders WHERE user_id=1'))
++        orders = self.api('orders/index.php')['data']['totals']
++        self.assertEqual(int(orders['remaining_amount']), 27035)
++
++
++if __name__ == '__main__':
++    env = core.profile.start_environment()
++    core.ENV = env
++    results = []
++    try:
++        for directory in ['auth','customers','dashboard','report']:
++            shutil.copytree(core.ROOT/'final-api/api'/directory, env.web/'api'/directory)
++        for name in ['register.php','activate.php']:
++            shutil.copy2(core.ROOT/'final-api/api/user'/name, env.web/'api/user'/name)
++        shutil.copy2(core.ROOT/'final-api/web/import_template.csv', env.web/'web/import_template.csv')
++        with (env.root/'http-tests.log').open('w',encoding='utf-8') as log:
++            result = unittest.TextTestRunner(stream=log,verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(Acceptance))
++        print((env.root/'http-tests.log').read_text(encoding='utf-8'), flush=True)
++        results.append(dict(suite='HTTP_SQL',pass_count=result.testsRun-len(result.failures)-len(result.errors),fail_count=len(result.failures),error_count=len(result.errors)))
++        # Reset before browser: production Auth throughout, no interception.
++        env.reset()
++        with (env.web/'.env').open('a',encoding='utf-8') as config: config.write('MAIL_DRIVER=log\nFRONTEND_URL=http://localhost:5173\n')
++        port = core.profile.orders.free_port()
++        node = shutil.which('node')
++        child = os.environ | {'CRM_REAL_PHP':f'http://127.0.0.1:{env.http_ports[0]}','CRM_VITE_PORT':str(port)}
++        env.spawn([node,str(HERE.parent/'profile/vite_real.mjs')], 'vite', cwd=core.ROOT/'frontend',env=child)
++        base = f'http://127.0.0.1:{port}'
++        for _ in range(100):
++            try: urllib.request.urlopen(base,timeout=1).close(); break
++            except OSError: time.sleep(.1)
++        else: raise RuntimeError('BLOCKED Vite startup')
++        child |= {'CRM_TEST_URL':base,'CRM_REAL_ARTIFACTS':str(env.root),'CRM_PROFILE_PNG':str(env.images/'valid.png'),
++                  'CRM_TEST_PHP':env.php,'CRM_MYSQL_BIN':str(env.bin),'CRM_DB_PORT':str(env.port),'CRM_DB_NAME':env.database}
++        with (env.root/'browser.log').open('w',encoding='utf-8') as log:
++            browser = subprocess.run([node,'--test',str(HERE/'task09.browser.mjs')],cwd=core.ROOT/'frontend',env=child,stdout=log,stderr=subprocess.STDOUT)
++        print((env.root/'browser.log').read_text(encoding='utf-8'),flush=True)
++        records = json.loads((env.root/'browser-results.json').read_text(encoding='utf-8'))
++        results.append(dict(suite='Chromium',exit_code=browser.returncode,
++                            pass_count=sum(r['status']=='PASS' for r in records),fail_count=sum(r['status']=='FAIL' for r in records)))
++        (env.root/'summary.json').write_text(json.dumps(results,indent=2),encoding='utf-8')
++        raise SystemExit(0 if result.wasSuccessful() and browser.returncode==0 else 1)
++    finally:
++        print('TASK09 artifacts:',env.root,flush=True)
++        env.close()
+diff --git a/frontend/src/tests/audit/run_task10.py b/frontend/src/tests/audit/run_task10.py
+new file mode 100644
+index 0000000..a2d9ed7
+--- /dev/null
++++ b/frontend/src/tests/audit/run_task10.py
+@@ -0,0 +1,127 @@
++"""TASK10 orchestration: exact worktree sources, no integration source overlay.
++
++Retains private artifacts, never recursively removes dependencies or datadirs.
++Set PLAYWRIGHT_MODULE and CHROMIUM_EXECUTABLE to existing installations.
++"""
++import datetime as dt
++import hashlib
++import json
++import os
++from pathlib import Path
++import re
++import shutil
++import subprocess
++import sys
++import tempfile
++import time
++import urllib.request
++
++sys.dont_write_bytecode = True
++sys.stdout.reconfigure(encoding='utf-8', errors='replace')
++ROOT = Path(__file__).resolve().parents[4]
++FRONT = ROOT / 'frontend'
++HERE = Path(__file__).resolve().parent
++
++
++def git(*args):
++    return subprocess.check_output(['git', '-C', str(ROOT), *args]).decode('utf-8').strip()
++
++
++def main():
++    out = Path(tempfile.mkdtemp(prefix='crm_task10_'))
++    print('TASK10 artifacts:', out, flush=True)
++    child = os.environ | {'PYTHONDONTWRITEBYTECODE': '1', 'PYTHONIOENCODING': 'utf-8',
++                              'NODE_OPTIONS': '--test-reporter=tap',
++                              'CRM_AUDIT_CACHE': str(out / 'vite-cache')}
++    summary = []
++
++    def run(label, args, cwd=ROOT):
++        start = time.monotonic()
++        with (out / (label + '.log')).open('wb') as log:
++            try:
++                result = subprocess.run(args, cwd=cwd, env=child, stdout=log, stderr=subprocess.STDOUT)
++                code = result.returncode
++            except OSError as exc:
++                log.write(('BLOCKED: ' + str(exc)).encode())
++                code = 127
++        text = (out / (label + '.log')).read_text(encoding='utf-8', errors='replace')
++        node_counts = re.search(r'# tests (\d+).*?# pass (\d+).*?# fail (\d+)', text, re.S)
++        py_count = re.search(r'Ran (\d+) tests?', text)
++        passes = fails = blocked = 0
++        if node_counts:
++            passes, fails = int(node_counts[2]), int(node_counts[3])
++            blocked = int(node_counts[1]) - passes - fails
++        elif py_count:
++            failures = re.search(r'FAILED \((.*?)\)', text)
++            fails = sum(int(n) for n in re.findall(r'(?:failures|errors)=(\d+)', failures[1])) if failures else 0
++            passes = int(py_count[1]) - fails
++        elif code == 0:
++            passes = 1
++        else:
++            blocked = 1
++        summary.append(dict(suite=label, exit_code=code, PASS=passes, FAIL=fails,
++                            BLOCKED=blocked, NOT_TESTED=0, seconds=round(time.monotonic()-start, 2)))
++        (out / 'summary.json').write_text(json.dumps(summary, indent=2), encoding='utf-8')
++        print(f'{label}: exit {code}; PASS={passes} FAIL={fails} BLOCKED={blocked}', flush=True)
++        return code
++
++    tracked = git('ls-files').splitlines()
++    production = [p for p in tracked if (p.startswith('final-api/') or p.startswith('frontend/'))
++                  and '/tests/' not in p and not p.endswith('.md')]
++    changed = git('diff', '--name-only', 'origin/main', '--', *production)
++    if changed:
++        raise RuntimeError('Production differs from the verified origin/main baseline: ' + changed)
++    manifest = {p: hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in production}
++    (out/'production-manifest.json').write_text(json.dumps(manifest, indent=2), encoding='utf-8')
++    (out/'baseline.json').write_text(json.dumps(dict(date=dt.datetime.now(dt.timezone.utc).isoformat(),
++        main=git('rev-parse', 'origin/main'), initial=git('rev-parse', 'HEAD'),
++        task09=git('rev-parse', 'origin/test/member3-core-e2e'), branch=git('branch', '--show-current'),
++        overlay=[], dependency_junction=str(FRONT/'node_modules'),
++        commands='See run_task10.py; child runners use owned TEMP servers only.'), indent=2), encoding='utf-8')
++    run('environment', [sys.executable, str(HERE/'task10_checks.py'), 'environment'])
++    run('php-lint', [sys.executable, str(HERE/'task10_checks.py'), 'php'])
++    run('runner-syntax', [sys.executable, str(HERE/'task10_checks.py'), 'syntax'])
++    run('build', [shutil.which('node'), str(FRONT/'node_modules/vite/bin/vite.js'), 'build', '--outDir', str(out/'dist')], FRONT)
++    run('units', ['node', '--test', 'src/utils/format.test.js', 'src/tests/orders/orderApi.test.mjs',
++                  'src/tests/profile/userApi.test.mjs'], FRONT)
++    for label, path in [('orders-http','final-api/api/orders/tests/run_orders.py'),
++                        ('dashboard-http','final-api/api/dashboard/tests/run_dashboard.py'),
++                        ('profile-http','final-api/api/user/tests/run_profile.py'),
++                        ('sql','final-api/sql/tests/run_audit.py')]:
++        run(label, [sys.executable, path])
++    # Fixture UI is separately labelled; it does not count as production Auth.
++    import socket
++    with socket.socket() as sock:
++        sock.bind(('127.0.0.1',0))
++        port = sock.getsockname()[1]
++    child |= {'CRM_AUDIT_PORT':str(port), 'CRM_TEST_URL':f'http://127.0.0.1:{port}'}
++    with (out/'vite-fixtures.log').open('wb') as log:
++        proc = subprocess.Popen(['node', 'src/tests/audit/vite_isolated.mjs'], cwd=FRONT, env=child,
++                  stdout=log, stderr=log, creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
++        try:
++            for _ in range(100):
++                try:
++                    urllib.request.urlopen(child['CRM_TEST_URL'],timeout=1).close()
++                    break
++                except OSError:
++                    time.sleep(.1)
++            run('browser-fixtures', ['node','--test','src/tests/member3-foundation.browser.mjs',
++                  'src/tests/orders/orders.browser.mjs','src/tests/dashboard/dashboard.browser.mjs',
++                  'src/tests/profile/profile.browser.mjs'], FRONT)
++        finally:
++            proc.terminate()
++            proc.wait(timeout=15)
++    child.pop('CRM_TEST_URL')
++    for module in ['orders','dashboard','profile']:
++        run(module+'-browser-adapter', [sys.executable,f'src/tests/{module}/run_real.py'], FRONT)
++    run('postmerge-real', [sys.executable, str(HERE/'run_postmerge.py')])
++    # Acceptance inherits all run_core cases, so run_core is not counted twice.
++    run('core-acceptance', [sys.executable, str(HERE/'task10_acceptance.py')])
++    run('git-diff-check', ['git','diff','--check'])
++    assert all(hashlib.sha256((ROOT/p).read_bytes()).hexdigest()==h for p,h in manifest.items())
++    print('Production manifest unchanged; TASK10 artifacts:', out, flush=True)
++    return int(any(s['exit_code'] for s in summary))
++
++
++if __name__ == '__main__':
++    raise SystemExit(main())
+diff --git a/frontend/src/tests/audit/task09.browser.mjs b/frontend/src/tests/audit/task09.browser.mjs
+new file mode 100644
+index 0000000..5b1f16a
+--- /dev/null
++++ b/frontend/src/tests/audit/task09.browser.mjs
+@@ -0,0 +1,196 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { pathToFileURL } from 'node:url';
++import { execFileSync } from 'node:child_process';
++import { writeFileSync } from 'node:fs';
++const { chromium } = await import(process.env.PLAYWRIGHT_MODULE ? pathToFileURL(process.env.PLAYWRIGHT_MODULE).href : 'playwright-core');
++const base = process.env.CRM_TEST_URL, artifacts = process.env.CRM_REAL_ARTIFACTS;
++if (!base || !artifacts) throw Error('Use run_task09.py');
++const sql = query => execFileSync(process.env.CRM_MYSQL_BIN+'/mysql.exe', ['--no-defaults','--protocol=tcp','--host=127.0.0.1',`--port=${process.env.CRM_DB_PORT}`,'--user=root','--batch','--skip-column-names','--default-character-set=utf8mb4',`--database=${process.env.CRM_DB_NAME}`], {input:query,encoding:'utf8'}).trim();
++const records=[];
++const browser = await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE});
++async function run(name, work, width=1440) {
++  await test(name, async () => {
++    const context=await browser.newContext({viewport:{width,height:1000}}),page=await context.newPage();
++    page.setDefaultTimeout(10000);
++    const errors=[],requests=[];
++    page.on('pageerror',e=>errors.push(e.message));
++    page.on('console',m=>{if(m.type()==='error'&&!m.text().startsWith('Failed to load resource:'))errors.push(m.text());});
++    page.on('response', async r=>{if(new URL(r.url()).pathname.startsWith('/api/')) {let body;try{body=await r.json();}catch{} requests.push({url:r.url(),method:r.request().method(),status:r.status(),body});}});
++    let status='PASS',detail='';
++    try {await work(page,context);assert.deepEqual(errors,[],'runtime errors');}
++    catch(e){status='FAIL';detail=e.stack;throw e;}
++    finally {
++      const file=name.replace(/[^a-zA-Z0-9-]/g,'_');
++      await page.screenshot({path:artifacts+'/'+file+'.png',fullPage:true}).catch(()=>{});
++      records.push({name,status,detail,errors,requests});
++      writeFileSync(artifacts+'/browser-results.json',JSON.stringify(records,null,2));
++      await context.close();
++    }
++  });
++}
++async function login(context){const r=await context.request.post(base+'/api/auth/login.php',{data:{login_id:'seller.one@example.test',password:'DemoCrm2026'}});assert.equal(r.status(),200,await r.text());}
++async function registerConfirm(page,email){
++  await page.goto(base+'/register');
++  await page.locator('#reg-email').fill(email);
++  await page.locator('#reg-password').fill('Task09Password2026');
++  await page.locator('#reg-password-confirm').count().then(async n=>{await page.locator(n?'#reg-password-confirm':'[name=password_confirm]').fill('Task09Password2026');});
++  await page.locator('#reg-name').fill('Task09 Browser');
++  await page.getByLabel('Avatar',{exact:true}).setInputFiles(process.env.CRM_PROFILE_PNG);
++  await page.getByRole('button',{name:'Xác nhận',exact:true}).click();
++  await page.getByRole('button',{name:'Đăng ký',exact:true}).waitFor();
++}
++try {
++  await run('registration three steps activation and real login',async(page,context)=>{
++    const email='browser09@example.test';
++    const before=sql('SELECT COUNT(*) FROM users');
++    await registerConfirm(page,email);
++    assert.equal(sql('SELECT COUNT(*) FROM users'),before);
++    await page.getByRole('button',{name:'Sửa lại'}).click();
++    assert.equal(await page.locator('#reg-email').inputValue(),email);
++    await page.getByRole('button',{name:'Xác nhận',exact:true}).click();
++    await page.getByRole('button',{name:'Đăng ký',exact:true}).click();
++    await page.getByRole('status').filter({hasText:'Đăng ký thành công'}).waitFor();
++    assert.equal(sql(`SELECT status FROM users WHERE email='${email}'`),'0');
++    const token=sql(`SELECT activation_token FROM users WHERE email='${email}'`);
++    await page.goto(base+'/activate?token='+token);
++    await page.getByRole('status').filter({hasText:'Bạn có thể đăng nhập'}).waitFor();
++    assert.equal(sql(`SELECT status FROM users WHERE email='${email}'`),'1');
++    await page.goto(base+'/login');
++    await page.locator('input[name=login_id]').fill(email);
++    await page.locator('input[type=password]').fill('Task09Password2026');
++    await page.getByRole('button',{name:'Đăng nhập',exact:true}).click();
++    await page.waitForURL('**/home');
++    assert.equal((await (await context.request.get(base+'/api/auth/me.php')).json()).data.email,email);
++  });
++  await run('registration confirmation masks password',async page=>{
++    await registerConfirm(page,'mask09@example.test');
++    assert.equal((await page.locator('body').innerText()).includes('Task09Password2026'),false,'plaintext password exposed at confirmation');
++  });
++  await run('registration keyboard errors and loading',async(page,context)=>{
++    await page.goto(base+'/register');
++    await page.locator('#reg-email').focus();await page.keyboard.press('Enter');
++    await page.locator('#reg-email[aria-invalid=true]').waitFor();
++    assert.ok(await page.getByRole('alert').count()>=4);
++    const cdp=await context.newCDPSession(page);
++    await cdp.send('Network.enable');
++    await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:700,downloadThroughput:1000000,uploadThroughput:1000000});
++    await page.locator('#reg-email').fill('loading09@example.test');await page.locator('#reg-password').fill('Task09Password2026');
++    await page.locator('#reg-password-confirm').fill('Task09Password2026');await page.locator('#reg-name').fill('Loading');
++    await page.getByRole('button',{name:'Xác nhận',exact:true}).click();
++    assert.equal(await page.locator('form').getAttribute('aria-busy'),'true');
++    assert.equal(await page.locator('fieldset').evaluate(e=>e.disabled),true);
++    await page.getByRole('button',{name:'Đăng ký',exact:true}).waitFor();
++  });
++  await run('activation browser expired and used tokens',async(page,context)=>{
++    const r=await context.request.post(base+'/api/user/register.php',{data:{email:'expired09@example.test',name:'Expired',password:'Task09Password2026',password_confirm:'Task09Password2026',phase:'commit'}});
++    assert.equal(r.status(),200);
++    const token=sql("SELECT activation_token FROM users WHERE email='expired09@example.test'");
++    sql("UPDATE users SET token_expired=NOW()-INTERVAL 1 HOUR WHERE email='expired09@example.test'");
++    await page.goto(base+'/activate?token='+token);await page.getByRole('link',{name:'Đăng ký lại'}).waitFor();
++    assert.equal(sql("SELECT status FROM users WHERE email='expired09@example.test'"),'0');
++    await page.goto(base+'/activate?token=already-used');await page.getByRole('alert').waitFor();
++  });
++  await run('registration network failure retry retains form',async(page,context)=>{
++    await page.goto(base+'/register');
++    await page.locator('#reg-email').fill('retry09@example.test');await page.locator('#reg-password').fill('Task09Password2026');
++    await page.locator('#reg-password-confirm').fill('Task09Password2026');await page.locator('#reg-name').fill('Retry');
++    await context.setOffline(true);await page.getByRole('button',{name:'Xác nhận',exact:true}).click();await page.getByRole('alert').waitFor();
++    assert.equal(await page.locator('#reg-email').inputValue(),'retry09@example.test');
++    await context.setOffline(false);await page.getByRole('button',{name:'Xác nhận',exact:true}).click();await page.getByRole('button',{name:'Đăng ký',exact:true}).waitFor();
++  });
++  await run('report browser no data',async(page,context)=>{
++    await login(context);await page.goto(base+'/report');await page.locator('.kpi').first().waitFor();
++    await page.getByLabel('Từ tháng',{exact:true}).fill('2020-01');await page.getByLabel('Đến tháng',{exact:true}).fill('2020-01');
++    await page.getByRole('button',{name:'Xem báo cáo'}).click();await page.getByText('Chưa có dữ liệu trong khoảng thời gian này.',{exact:true}).waitFor();
++    assert.equal(await page.locator('.kpi').count(),7);assert.equal(await page.locator('canvas').count(),0);
++  });
++  await run('forgot keyboard validation success non enumeration',async(page,context)=>{
++    await page.goto(base+'/forgot-password');
++    await page.locator('#forgot-email').waitFor();
++    assert.equal(await page.locator('#forgot-email').evaluate(e=>document.activeElement===e),true);
++    await page.keyboard.press('Enter');
++    await page.getByRole('alert').waitFor();
++    assert.equal(await page.locator('#forgot-email').getAttribute('aria-invalid'),'true');
++    let notice;
++    for(const email of ['seller.one@example.test','unknown09@example.test']){
++      await page.getByLabel('Email',{exact:true}).fill(email);
++      await page.keyboard.press('Enter');
++      await page.getByRole('status').waitFor();
++      const current=await page.getByRole('status').innerText();
++      if(notice)assert.equal(current,notice);notice=current;
++    }
++    assert.equal(sql('SELECT reset_requested FROM users WHERE id=1'),'1');
++    assert.equal((await context.request.post(base+'/api/auth/forgot_password.php',{data:{email:'unknown09@example.test'}})).status(),200);
++  });
++  await run('CSV browser preview confirm customers orders picker',async(page,context)=>{
++    await login(context);
++    const before=sql('SELECT COUNT(*) FROM customers');
++    await page.goto(base+'/customers/import');
++    const template=await context.request.get(base+'/web/import_template.csv');assert.equal(template.status(),200);
++    await page.getByLabel('Tệp CSV',{exact:true}).setInputFiles({name:'task09.csv',mimeType:'text/csv',buffer:Buffer.from('\ufeffcode,name,type,email,phone,facebook,note\nBROWSER09,Nguyễn CSV,lead,browser-csv09@example.test,,,\n')});
++    await page.getByRole('button',{name:/Kiểm tra/}).click();
++    await page.getByRole('button',{name:'Nhập 1 dòng'}).waitFor();
++    assert.equal(sql('SELECT COUNT(*) FROM customers'),before);
++    await page.getByRole('button',{name:'Nhập 1 dòng'}).click();
++    await page.getByRole('status').filter({hasText:'Đã nhập:'}).waitFor();
++    assert.equal(Number(sql('SELECT COUNT(*) FROM customers')),Number(before)+1);
++    const cid=sql("SELECT id FROM customers WHERE code='BROWSER09'");
++    const picker=await (await context.request.get(base+'/api/orders/index.php?mode=customers')).json();
++    assert.ok(picker.data.items.some(x=>String(x.id)===cid));
++    await page.goto(base+'/orders/new?customer_id='+cid);
++    await page.waitForFunction(id=>document.querySelector('#order-customer_id')?.value===id,cid);
++  });
++  await run('imported customer visible in Customers destination',async(page,context)=>{
++    await login(context);
++    const response=page.waitForResponse(r=>r.url().includes('/api/customers/index.php'));
++    await page.goto(base+'/customers');
++    const r=await response;assert.equal(r.status(),200,await r.text());
++    await page.getByText('Nguyễn CSV',{exact:true}).waitFor();
++  });
++  await run('report real month filter seven KPI four charts top links',async(page,context)=>{
++    await login(context);await page.goto(base+'/report');
++    await page.locator('.kpi').first().waitFor();
++    assert.equal(await page.locator('.kpi').count(),7);
++    assert.equal(await page.locator('canvas').count(),4);
++    const month=sql("SELECT DATE_FORMAT(MAX(order_date),'%Y-%m') FROM orders WHERE user_id=1");
++    await page.getByLabel('Từ tháng',{exact:true}).fill(month);await page.getByLabel('Đến tháng',{exact:true}).fill(month);
++    const response=page.waitForResponse(r=>r.url().includes('/api/report/index.php')&&r.url().includes('from='+month));
++    await page.getByRole('button',{name:'Xem báo cáo'}).click();
++    const data=await (await response).json();
++    const expected=sql(`SELECT SUM(total_amount) FROM orders WHERE user_id=1 AND payment_status<>4 AND DATE_FORMAT(order_date,'%Y-%m')='${month}'`);
++    assert.equal(String(data.data.kpi.revenue),expected);
++    await page.getByRole('button',{name:'Xem báo cáo'}).waitFor({state:'visible'});
++    const top=page.locator('table tbody tr');assert.equal(await top.count(),data.data.top_customers.length);
++    const link=top.first().getByRole('link');assert.equal(await link.getAttribute('href'),'/customers/'+data.data.top_customers[0].id);
++    await page.getByLabel('Từ tháng',{exact:true}).fill('2026-12');await page.getByLabel('Đến tháng',{exact:true}).fill('2026-01');
++    await page.getByRole('button',{name:'Xem báo cáo'}).click();await page.locator('#report-from[aria-invalid=true]').waitFor();
++    await page.getByLabel('Từ tháng',{exact:true}).fill(month);await page.getByLabel('Đến tháng',{exact:true}).fill(month);
++    await page.getByRole('button',{name:'Xem báo cáo'}).click();assert.equal(await page.locator('#report-from').getAttribute('aria-invalid'),'false');
++  });
++  await run('real protected return retains customer query',async page=>{
++    await page.goto(base+'/orders/new?customer_id=1');await page.waitForURL('**/login');
++    await page.locator('input[name=login_id]').fill('seller.one@example.test');await page.locator('input[type=password]').fill('DemoCrm2026');
++    await page.getByRole('button',{name:'Đăng nhập',exact:true}).click();await page.waitForURL('**/orders/new*');
++    assert.equal(new URL(page.url()).search,'?customer_id=1');
++  });
++  await run('dashboard contact link real API',async(page,context)=>{
++    await login(context);await page.goto(base+'/home');
++    const response=page.waitForResponse(r=>r.url().includes('/api/customers/index.php'));
++    await page.locator('a[href="/customers?need_contact=1"]').first().click();
++    const r=await response;assert.equal(r.status(),200,await r.text());
++  });
++  for(const width of [1440,768,375,320])for(const path of ['/register','/forgot-password','/activate?token=invalid','/customers/import','/report']){
++    await run('viewport '+width+' '+path,async(page,context)=>{
++      if(path==='/report'||path==='/customers/import')await login(context);
++      await page.goto(base+path);await page.locator('h1').waitFor();
++      if(path==='/report')await page.locator('.kpi').first().waitFor();
++      if(path.startsWith('/activate'))await page.getByRole('alert').waitFor();
++      await page.evaluate(()=>document.fonts.ready);
++      const geometry=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,8).map(e=>({tag:e.tagName,class:e.className,right:e.getBoundingClientRect().right}))}));
++      assert.ok(geometry.document<=width+1,JSON.stringify(geometry));
++      for(const input of await page.locator('input:not([type=hidden]):not([type=radio])').all())assert.ok(await input.evaluate(e=>e.labels.length>0),'missing label');
++      await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement!==document.body),true);
++    },width);
++  }
++} finally {await browser.close();}
+diff --git a/frontend/src/tests/audit/task10.admin.browser.mjs b/frontend/src/tests/audit/task10.admin.browser.mjs
+new file mode 100644
+index 0000000..c6d5fb1
+--- /dev/null
++++ b/frontend/src/tests/audit/task10.admin.browser.mjs
+@@ -0,0 +1,60 @@
++// Real Admin login/API/browser on the private TASK10 database, no interception.
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { pathToFileURL } from 'node:url';
++import { writeFileSync } from 'node:fs';
++const { chromium } = await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE).href);
++const base = process.env.CRM_TEST_URL;
++const out = process.env.CRM_REAL_ARTIFACTS;
++const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_EXECUTABLE });
++const records = [];
++async function run(name, work) {
++  await test(name, async () => {
++    const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
++    const page = await context.newPage();
++    page.setDefaultTimeout(10000);
++    const errors = [];
++    page.on('pageerror', error => errors.push(error.message));
++    let status = 'PASS', detail = '';
++    try {
++      await page.goto(base + '/login');
++      await page.locator('#login_id').fill('admin001');
++      await page.locator('#password').fill('DemoAdmin2026');
++      await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click();
++      await page.waitForURL('**/admin');
++      await page.goto(base + '/admin/users');
++      await page.locator('table tbody tr').first().waitFor();
++      await work(page, context);
++      assert.deepEqual(errors, []);
++    } catch (error) { status = 'FAIL'; detail = error.stack; throw error; }
++    finally {
++      await page.screenshot({ path: out + '/' + name.replaceAll(/[^a-zA-Z0-9]/g, '_') + '.png', fullPage: true });
++      records.push({ name, status, detail, errors });
++      writeFileSync(out + '/admin-browser-results.json', JSON.stringify(records, null, 2));
++      await context.close();
++    }
++  });
++}
++try {
++  await run('admin list filter and lock unlock real API', async (page, context) => {
++    await page.locator('#admin-user-status').selectOption('2');
++    let loaded = page.waitForResponse(r => r.url().includes('/api/admin/users.php'));
++    await page.getByRole('button', { name: 'Lọc', exact: true }).click();
++    assert.equal((await loaded).status(), 200);
++    const row = page.locator('tr').filter({ hasText: 'locked@example.test' });
++    await row.getByRole('button', { name: 'Mở khóa', exact: true }).click();
++    const changed = page.waitForResponse(r => r.url().includes('/api/admin/user_action.php'));
++    await page.getByRole('alertdialog').getByRole('button', { name: 'Xác nhận', exact: true }).click();
++    assert.equal((await changed).status(), 200);
++    const users = await (await context.request.get(base + '/api/admin/users.php?status=1')).json();
++    assert.ok(users.data.items.some(user => user.id === 4));
++    assert.equal((await context.request.post(base + '/api/admin/user_action.php', { data: { id: 4, action: 'lock' } })).status(), 200);
++  });
++  await run('admin search real results', async page => {
++    await page.locator('#admin-user-q').fill('seller.one');
++    const loaded = page.waitForResponse(r => r.url().includes('/api/admin/users.php'));
++    await page.getByRole('button', { name: 'Lọc', exact: true }).click();
++    assert.equal((await loaded).status(), 200);
++    await page.getByText('seller.one@example.test', { exact: true }).waitFor();
++  });
++} finally { await browser.close(); }
+diff --git a/frontend/src/tests/audit/task10.browser.mjs b/frontend/src/tests/audit/task10.browser.mjs
+new file mode 100644
+index 0000000..0783585
+--- /dev/null
++++ b/frontend/src/tests/audit/task10.browser.mjs
+@@ -0,0 +1,202 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { pathToFileURL } from 'node:url';
++import { execFileSync } from 'node:child_process';
++import { writeFileSync } from 'node:fs';
++const { chromium } = await import(process.env.PLAYWRIGHT_MODULE ? pathToFileURL(process.env.PLAYWRIGHT_MODULE).href : 'playwright-core');
++const base = process.env.CRM_TEST_URL, artifacts = process.env.CRM_REAL_ARTIFACTS;
++if (!base || !artifacts) throw Error('Use run_task09.py');
++const sql = query => execFileSync(process.env.CRM_MYSQL_BIN+'/mysql.exe', ['--no-defaults','--protocol=tcp','--host=127.0.0.1',`--port=${process.env.CRM_DB_PORT}`,'--user=root','--batch','--skip-column-names','--default-character-set=utf8mb4',`--database=${process.env.CRM_DB_NAME}`], {input:query,encoding:'utf8'}).trim();
++const records=[];
++const browser = await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE});
++async function run(name, work, width=1440) {
++  await test(name, async () => {
++    const context=await browser.newContext({viewport:{width,height:1000}}),page=await context.newPage();
++    page.setDefaultTimeout(10000);
++    const errors=[],requests=[];
++    page.on('pageerror',e=>errors.push(e.message));
++    page.on('console',m=>{if(m.type()==='error'&&!m.text().startsWith('Failed to load resource:'))errors.push(m.text());});
++    page.on('response', async r=>{if(new URL(r.url()).pathname.startsWith('/api/')) {let body;try{body=await r.json();}catch{} requests.push({url:r.url(),method:r.request().method(),status:r.status(),body});}});
++    let status='PASS',detail='';
++    try {await work(page,context);assert.deepEqual(errors,[],'runtime errors');}
++    catch(e){status='FAIL';detail=e.stack;throw e;}
++    finally {
++      const file=name.replace(/[^a-zA-Z0-9-]/g,'_');
++      await page.screenshot({path:artifacts+'/'+file+'.png',fullPage:true}).catch(()=>{});
++      const redact = value => {
++        if (Array.isArray(value)) return value.map(redact);
++        if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,/password|token/i.test(k)?'[REDACTED]':redact(v)]));
++        if (typeof value === 'string') return value.replace(/([?&]token=)[^&\s"']+/g,'$1[REDACTED]');
++        return value;
++      };
++      records.push(redact({name,status,detail,errors,requests}));
++      writeFileSync(artifacts+'/browser-results.json',JSON.stringify(records,null,2));
++      await context.close();
++    }
++  });
++}
++async function login(context){const r=await context.request.post(base+'/api/auth/login.php',{data:{login_id:'seller.one@example.test',password:'DemoCrm2026'}});assert.equal(r.status(),200,await r.text());}
++async function registerConfirm(page,email){
++  await page.goto(base+'/register');
++  await page.locator('#reg-email').fill(email);
++  await page.locator('#reg-password').fill('Task09Password2026');
++  await page.locator('#reg-password-confirm').count().then(async n=>{await page.locator(n?'#reg-password-confirm':'[name=password_confirm]').fill('Task09Password2026');});
++  await page.locator('#reg-name').fill('Task09 Browser');
++  await page.getByLabel('Avatar',{exact:true}).setInputFiles(process.env.CRM_PROFILE_PNG);
++  await page.getByRole('button',{name:'Xác nhận',exact:true}).click();
++  await page.getByRole('button',{name:'Đăng ký',exact:true}).waitFor();
++}
++try {
++  await run('registration three steps activation and real login',async(page,context)=>{
++    const email='browser09@example.test';
++    const before=sql('SELECT COUNT(*) FROM users');
++    await registerConfirm(page,email);
++    assert.equal(sql('SELECT COUNT(*) FROM users'),before);
++    await page.getByRole('button',{name:'Sửa lại'}).click();
++    assert.equal(await page.locator('#reg-email').inputValue(),email);
++    await page.getByRole('button',{name:'Xác nhận',exact:true}).click();
++    await page.getByRole('button',{name:'Đăng ký',exact:true}).click();
++    await page.getByRole('status').filter({hasText:'Đăng ký thành công'}).waitFor();
++    assert.equal(sql(`SELECT status FROM users WHERE email='${email}'`),'0');
++    const token=sql(`SELECT activation_token FROM users WHERE email='${email}'`);
++    await page.goto(base+'/activate?token='+token);
++    await page.getByRole('status').filter({hasText:'Bạn có thể đăng nhập'}).waitFor();
++    assert.equal(sql(`SELECT status FROM users WHERE email='${email}'`),'1');
++    await page.goto(base+'/login');
++    await page.locator('input[name=login_id]').fill(email);
++    await page.locator('input[type=password]').fill('Task09Password2026');
++    await page.getByRole('button',{name:'Đăng nhập',exact:true}).click();
++    await page.waitForURL('**/home');
++    assert.equal((await (await context.request.get(base+'/api/auth/me.php')).json()).data.email,email);
++  });
++  await run('registration confirmation masks password',async page=>{
++    await registerConfirm(page,'mask09@example.test');
++    assert.equal((await page.locator('body').innerText()).includes('Task09Password2026'),false,'plaintext password exposed at confirmation');
++  });
++  await run('registration keyboard errors and loading',async(page,context)=>{
++    await page.goto(base+'/register');
++    await page.locator('#reg-email').focus();await page.keyboard.press('Enter');
++    await page.locator('#reg-email[aria-invalid=true]').waitFor();
++    assert.ok(await page.getByRole('alert').count()>=4);
++    const cdp=await context.newCDPSession(page);
++    await cdp.send('Network.enable');
++    await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:700,downloadThroughput:1000000,uploadThroughput:1000000});
++    await page.locator('#reg-email').fill('loading09@example.test');await page.locator('#reg-password').fill('Task09Password2026');
++    await page.locator('#reg-password-confirm').fill('Task09Password2026');await page.locator('#reg-name').fill('Loading');
++    await page.getByRole('button',{name:'Xác nhận',exact:true}).click();
++    assert.equal(await page.locator('form').getAttribute('aria-busy'),'true');
++    assert.equal(await page.locator('fieldset').evaluate(e=>e.disabled),true);
++    await page.getByRole('button',{name:'Đăng ký',exact:true}).waitFor();
++  });
++  await run('activation browser expired and used tokens',async(page,context)=>{
++    const r=await context.request.post(base+'/api/user/register.php',{data:{email:'expired09@example.test',name:'Expired',password:'Task09Password2026',password_confirm:'Task09Password2026',phase:'commit'}});
++    assert.equal(r.status(),200);
++    const token=sql("SELECT activation_token FROM users WHERE email='expired09@example.test'");
++    sql("UPDATE users SET token_expired=NOW()-INTERVAL 1 HOUR WHERE email='expired09@example.test'");
++    await page.goto(base+'/activate?token='+token);await page.getByRole('link',{name:'Đăng ký lại'}).waitFor();
++    assert.equal(sql("SELECT status FROM users WHERE email='expired09@example.test'"),'0');
++    await page.goto(base+'/activate?token=already-used');await page.getByRole('alert').waitFor();
++  });
++  await run('registration network failure retry retains form',async(page,context)=>{
++    await page.goto(base+'/register');
++    await page.locator('#reg-email').fill('retry09@example.test');await page.locator('#reg-password').fill('Task09Password2026');
++    await page.locator('#reg-password-confirm').fill('Task09Password2026');await page.locator('#reg-name').fill('Retry');
++    await context.setOffline(true);await page.getByRole('button',{name:'Xác nhận',exact:true}).click();await page.getByRole('alert').waitFor();
++    assert.equal(await page.locator('#reg-email').inputValue(),'retry09@example.test');
++    await context.setOffline(false);await page.getByRole('button',{name:'Xác nhận',exact:true}).click();await page.getByRole('button',{name:'Đăng ký',exact:true}).waitFor();
++  });
++  await run('report browser no data',async(page,context)=>{
++    await login(context);await page.goto(base+'/report');await page.locator('.kpi').first().waitFor();
++    await page.getByLabel('Từ tháng',{exact:true}).fill('2020-01');await page.getByLabel('Đến tháng',{exact:true}).fill('2020-01');
++    await page.getByRole('button',{name:'Xem báo cáo'}).click();await page.getByText('Chưa có dữ liệu trong khoảng thời gian này.',{exact:true}).waitFor();
++    assert.equal(await page.locator('.kpi').count(),7);assert.equal(await page.locator('canvas').count(),0);
++  });
++  await run('forgot keyboard validation success non enumeration',async(page,context)=>{
++    await page.goto(base+'/forgot-password');
++    await page.locator('#forgot-email').waitFor();
++    assert.equal(await page.locator('#forgot-email').evaluate(e=>document.activeElement===e),true);
++    await page.keyboard.press('Enter');
++    await page.getByRole('alert').waitFor();
++    assert.equal(await page.locator('#forgot-email').getAttribute('aria-invalid'),'true');
++    let notice;
++    for(const email of ['seller.one@example.test','unknown09@example.test']){
++      await page.getByLabel('Email',{exact:true}).fill(email);
++      await page.keyboard.press('Enter');
++      await page.getByRole('status').waitFor();
++      const current=await page.getByRole('status').innerText();
++      if(notice)assert.equal(current,notice);notice=current;
++    }
++    assert.equal(sql('SELECT reset_requested FROM users WHERE id=1'),'1');
++    assert.equal((await context.request.post(base+'/api/auth/forgot_password.php',{data:{email:'unknown09@example.test'}})).status(),200);
++  });
++  await run('CSV browser preview confirm customers orders picker',async(page,context)=>{
++    await login(context);
++    const before=sql('SELECT COUNT(*) FROM customers');
++    await page.goto(base+'/customers/import');
++    const template=await context.request.get(base+'/web/import_template.csv');assert.equal(template.status(),200);
++    await page.getByLabel('Tệp CSV',{exact:true}).setInputFiles({name:'task09.csv',mimeType:'text/csv',buffer:Buffer.from('\ufeffcode,name,type,email,phone,facebook,note\nBROWSER09,Nguyễn CSV,lead,browser-csv09@example.test,,,\n')});
++    await page.getByRole('button',{name:/Kiểm tra/}).click();
++    await page.getByRole('button',{name:'Nhập 1 dòng'}).waitFor();
++    assert.equal(sql('SELECT COUNT(*) FROM customers'),before);
++    await page.getByRole('button',{name:'Nhập 1 dòng'}).click();
++    await page.getByRole('status').filter({hasText:'Đã nhập:'}).waitFor();
++    assert.equal(Number(sql('SELECT COUNT(*) FROM customers')),Number(before)+1);
++    const cid=sql("SELECT id FROM customers WHERE code='BROWSER09'");
++    const picker=await (await context.request.get(base+'/api/orders/index.php?mode=customers')).json();
++    assert.ok(picker.data.items.some(x=>String(x.id)===cid));
++    await page.goto(base+'/orders/new?customer_id='+cid);
++    await page.waitForFunction(id=>document.querySelector('#order-customer_id')?.value===id,cid);
++  });
++  await run('imported customer visible in Customers destination',async(page,context)=>{
++    await login(context);
++    const response=page.waitForResponse(r=>r.url().includes('/api/customers/index.php'));
++    await page.goto(base+'/customers');
++    const r=await response;assert.equal(r.status(),200,await r.text());
++    await page.getByText('Nguyễn CSV',{exact:true}).waitFor();
++  });
++  await run('report real month filter seven KPI four charts top links',async(page,context)=>{
++    await login(context);await page.goto(base+'/report');
++    await page.locator('.kpi').first().waitFor();
++    assert.equal(await page.locator('.kpi').count(),7);
++    assert.equal(await page.locator('canvas').count(),4);
++    const month=sql("SELECT DATE_FORMAT(MAX(order_date),'%Y-%m') FROM orders WHERE user_id=1");
++    await page.getByLabel('Từ tháng',{exact:true}).fill(month);await page.getByLabel('Đến tháng',{exact:true}).fill(month);
++    const response=page.waitForResponse(r=>r.url().includes('/api/report/index.php')&&r.url().includes('from='+month));
++    await page.getByRole('button',{name:'Xem báo cáo'}).click();
++    const data=await (await response).json();
++    const expected=sql(`SELECT SUM(total_amount) FROM orders WHERE user_id=1 AND payment_status<>4 AND DATE_FORMAT(order_date,'%Y-%m')='${month}'`);
++    assert.equal(String(data.data.kpi.revenue),expected);
++    await page.getByRole('button',{name:'Xem báo cáo'}).waitFor({state:'visible'});
++    const top=page.locator('table tbody tr');assert.equal(await top.count(),data.data.top_customers.length);
++    const link=top.first().getByRole('link');assert.equal(await link.getAttribute('href'),'/customers/'+data.data.top_customers[0].id);
++    await page.getByLabel('Từ tháng',{exact:true}).fill('2026-12');await page.getByLabel('Đến tháng',{exact:true}).fill('2026-01');
++    await page.getByRole('button',{name:'Xem báo cáo'}).click();await page.locator('#report-from[aria-invalid=true]').waitFor();
++    await page.getByLabel('Từ tháng',{exact:true}).fill(month);await page.getByLabel('Đến tháng',{exact:true}).fill(month);
++    await page.getByRole('button',{name:'Xem báo cáo'}).click();assert.equal(await page.locator('#report-from').getAttribute('aria-invalid'),'false');
++  });
++  await run('real protected return retains customer query',async page=>{
++    await page.goto(base+'/orders/new?customer_id=1');await page.waitForURL('**/login');
++    await page.locator('input[name=login_id]').fill('seller.one@example.test');await page.locator('input[type=password]').fill('DemoCrm2026');
++    await page.getByRole('button',{name:'Đăng nhập',exact:true}).click();await page.waitForURL('**/orders/new*');
++    assert.equal(new URL(page.url()).search,'?customer_id=1');
++  });
++  await run('dashboard contact link real API',async(page,context)=>{
++    await login(context);await page.goto(base+'/home');
++    const response=page.waitForResponse(r=>r.url().includes('/api/customers/index.php'));
++    await page.locator('a[href="/customers?need_contact=1"]').first().click();
++    const r=await response;assert.equal(r.status(),200,await r.text());
++  });
++  for(const width of [1440,768,375,320])for(const path of ['/register','/forgot-password','/activate?token=invalid','/customers/import','/report']){
++    await run('viewport '+width+' '+path,async(page,context)=>{
++      if(path==='/report'||path==='/customers/import')await login(context);
++      await page.goto(base+path);await page.locator('h1').waitFor();
++      if(path==='/report')await page.locator('.kpi').first().waitFor();
++      if(path.startsWith('/activate'))await page.getByRole('alert').waitFor();
++      await page.evaluate(()=>document.fonts.ready);
++      const geometry=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,8).map(e=>({tag:e.tagName,class:e.className,right:e.getBoundingClientRect().right}))}));
++      assert.ok(geometry.document<=width+1,JSON.stringify(geometry));
++      for(const input of await page.locator('input:not([type=hidden]):not([type=radio])').all())assert.ok(await input.evaluate(e=>e.labels.length>0),'missing label');
++      await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement!==document.body),true);
++    },width);
++  }
++} finally {await browser.close();}
+diff --git a/frontend/src/tests/audit/task10_acceptance.py b/frontend/src/tests/audit/task10_acceptance.py
+new file mode 100644
+index 0000000..5d41923
+--- /dev/null
++++ b/frontend/src/tests/audit/task10_acceptance.py
+@@ -0,0 +1,267 @@
++"""All TASK09/Core cases plus targeted post-merge checks, production unmodified."""
++import hashlib
++import html
++import importlib.util
++import json
++import os
++from pathlib import Path
++import re
++import shutil
++import subprocess
++import sys
++import time
++import unittest
++import urllib.request
++
++sys.dont_write_bytecode = True
++HERE = Path(__file__).resolve().parent
++spec = importlib.util.spec_from_file_location('task09', HERE/'run_task09.py')
++t09 = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(t09)
++core = t09.core
++
++
++class Acceptance(t09.Acceptance):
++    def test_customer_boolean_filters(self):
++        self.login()
++        for value in ['true','false','0','1']:
++            self.api('customers/index.php?need_contact='+value)
++        self.api('customers/index.php?page=0', status=422)
++
++    def customer(self, **changes):
++        return dict(phase='commit',name='TASK10 Customer',customer_type=1,
++                    email='task10-customer@example.test',phone='',facebook='',note='') | changes
++
++    def test_customer_crud_transaction_and_owner(self):
++        self.login()
++        before = core.ENV.mysql('SELECT COUNT(*) FROM customers')
++        self.api('customers/save.php',self.customer(phase='validate'))
++        self.assertEqual(core.ENV.mysql('SELECT COUNT(*) FROM customers'),before)
++        cid = self.api('customers/save.php',self.customer())['data']['customer']['id']
++        self.assertRegex(core.ENV.mysql(f'SELECT code FROM customers WHERE id={cid}'),r'^KH\d{5}$')
++        self.api('customers/save.php',self.customer(id=cid,name='Updated'))
++        self.assertEqual(core.ENV.mysql(f'SELECT name FROM customers WHERE id={cid}'),'Updated')
++        self.api('customers/save.php',self.customer(email='seller.two.customer@example.test'))
++        self.api('customers/save.php',self.customer(id=5),status=422)
++        self.api('customers/delete.php',dict(id=cid))
++        self.assertEqual(core.ENV.mysql(f'SELECT COUNT(*) FROM customers WHERE id={cid}'),'0')
++
++    def test_customer_vietnamese_validation(self):
++        self.login()
++        data = self.api('customers/save.php', self.customer(name=''), status=422)
++        self.assertEqual(data['errors']['name'],'Hãy nhập tên khách hàng.')
++
++    def activity(self, **changes):
++        return dict(customer_id=4,activity_type=1,activity_at='2026-01-01 10:00:00',
++                    next_contact_at='2026-01-02 10:00:00',content='TASK10') | changes
++
++    def test_activity_valid_seconds_and_minutes(self):
++        self.login()
++        for value in ['2026-01-01 10:00:00','2026-01-01 10:00']:
++            self.api('customers/activity.php',self.activity(activity_at=value))
++
++    def test_activity_invalid_dates_and_vietnamese_validation(self):
++        self.login()
++        self.api('customers/activity.php',self.activity(activity_at='2026-02-30 10:00:00'),status=422)
++        result = self.api('customers/activity.php', self.activity(activity_type=99), status=422)
++        self.assertEqual(result['errors']['activity_type'],'Hình thức chăm sóc không hợp lệ.')
++
++    def admin(self):
++        self.login('admin001','DemoAdmin2026')
++
++    def test_admin_list_filters_and_pagination(self):
++        self.admin()
++        for query in ['', '?status=1','?reset_requested=1','?page_size=20','?page=2']:
++            data = self.api('admin/users.php'+query)['data']
++            self.assertLessEqual(len(data['items']),20)
++            for row in data['items']:
++                self.assertNotIn('password',row)
++                if query=='?status=1': self.assertEqual(row['status'],1)
++                if query=='?reset_requested=1': self.assertEqual(row['reset_requested'],1)
++
++    def test_admin_search_native_prepares(self):
++        self.admin()
++        data = self.api('admin/users.php?q=seller.one')['data']
++        self.assertEqual([row['id'] for row in data['items']],[1])
++
++    def test_admin_vietnamese_validation(self):
++        self.admin()
++        response = self.api('admin/users.php?page_size=11',status=422)
++        self.assertRegex(response['errors']['page_size'],r'[À-ỹ]')
++
++    def test_admin_role_permissions(self):
++        self.api('admin/users.php',status=401)
++        self.login()
++        self.api('admin/users.php',status=403)
++
++    def test_admin_lock_unlock_and_delete(self):
++        self.login()
++        user_client=self.client
++        self.client=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(core.http.cookiejar.CookieJar()))
++        self.admin()
++        admin_client=self.client
++        self.api('admin/user_action.php',dict(id=1,action='lock'))
++        self.client=user_client
++        self.api('auth/me.php',status=401)
++        self.client=admin_client
++        self.api('admin/user_action.php',dict(id=1,action='unlock'))
++        self.api('admin/user_action.php',dict(id=1,action='delete'),status=409)
++        self.api('admin/user_action.php',dict(id=999999,action='lock'),status=404)
++
++    def test_admin_reset_mail_log(self):
++        self.admin()
++        before=core.ENV.mysql('SELECT password FROM users WHERE id=1')
++        core.ENV.mysql('UPDATE users SET reset_requested=1 WHERE id=1')
++        self.api('admin/user_action.php',dict(id=1,action='reset'))
++        self.assertNotEqual(core.ENV.mysql('SELECT password FROM users WHERE id=1'),before)
++        self.assertEqual(core.ENV.mysql('SELECT reset_requested,reset_requested_at IS NULL FROM users WHERE id=1'),'0\t1')
++        content=(core.ENV.web/'batch/log/mail.log').read_text(encoding='utf-8')
++        temporary=re.search(r'Temporary password: <strong>(.*?)</strong>',content)
++        self.assertIsNotNone(temporary)
++        self.assertEqual(len(temporary[1]),10)
++        self.assertRegex(temporary[1],r'\d')
++        self.assertTrue(core.ENV.verify(html.unescape(temporary[1])))
++
++    def test_real_login_at_preserved_and_role_switch(self):
++        self.login()
++        jar=next(h.cookiejar for h in self.client.handlers if hasattr(h,'cookiejar'))
++        sid=next(c.value for c in jar if c.name=='PHPSESSID')
++        subprocess.run([core.ENV.php,'-d','session.save_path='+str(core.ENV.sessions),'-r',
++          'session_id($argv[1]); session_start(); $_SESSION["user"]["login_at"]="2026-01-01 01:23"; session_write_close();',sid],check=True)
++        self.assertEqual(self.api('auth/me.php')['data']['login_at'],'2026-01-01 01:23')
++        self.api('user/profile.php',dict(name='TASK10 timestamp'),
++                 upload=('avatar','valid.png',(core.ENV.images/'valid.png').read_bytes(),'image/png'))
++        self.assertEqual(self.api('auth/me.php')['data']['login_at'],'2026-01-01 01:23')
++        self.api('user/change_password.php',dict(current_password='DemoCrm2026',new_password='Task10Changed2026',confirm_password='Task10Changed2026'))
++        self.assertEqual(self.api('auth/me.php')['data']['login_at'],'2026-01-01 01:23')
++        self.admin()
++        data=self.api('auth/me.php')['data']
++        self.assertEqual(data['role'],'admin')
++        self.assertNotEqual(data['login_at'],'2026-01-01 01:23')
++        self.api('user/profile.php',status=403)
++
++    def test_admin_reset_replay_requires_pending_flag(self):
++        self.admin()
++        core.ENV.mysql('UPDATE users SET reset_requested=0 WHERE id=1')
++        before=core.ENV.mysql('SELECT password FROM users WHERE id=1')
++        # Spec No2 requires conditional UPDATE reset_requested=1 and no second reset.
++        self.api('admin/user_action.php',dict(id=1,action='reset'))
++        self.assertEqual(core.ENV.mysql('SELECT password FROM users WHERE id=1'),before,
++                         'Reset without pending request must not replace password')
++
++    def test_admin_reset_mail_failure_rolls_back(self):
++        self.admin()
++        env=core.ENV
++        env.mysql('UPDATE users SET reset_requested=1 WHERE id=1')
++        before=env.mysql('SELECT password,reset_requested FROM users WHERE id=1')
++        log=env.web/'batch/log/mail.log'
++        saved=env.root/'mail-before-failure.private'
++        if log.exists(): log.rename(saved)
++        log.mkdir()
++        try:
++            self.api('admin/user_action.php',dict(id=1,action='reset'),status=500)
++            self.assertEqual(env.mysql('SELECT password,reset_requested FROM users WHERE id=1'),before)
++        finally:
++            log.rmdir()
++            if saved.exists(): saved.rename(log)
++
++    def test_customer_save_failure_rolls_back(self):
++        self.login()
++        env=core.ENV
++        before=env.mysql('SELECT COUNT(*) FROM customers')
++        env.mysql("CREATE TRIGGER task10_customer_failure BEFORE INSERT ON customers FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='TASK10 injected failure'")
++        try:
++            self.api('customers/save.php',self.customer(),status=500)
++            self.assertEqual(env.mysql('SELECT COUNT(*) FROM customers'),before)
++        finally:
++            env.mysql('DROP TRIGGER task10_customer_failure')
++
++    def test_registration_stored_bytes_retain_inert_marker(self):
++        original=(core.ENV.images/'valid.gif').read_bytes()+b'TASK10_INERT_TRAILER'
++        self.api('user/register.php',self.registration(),upload=('avatar','safe.gif',original,'image/gif'))
++        name=core.ENV.mysql("SELECT avatar FROM users WHERE email='task08@example.test'")
++        stored=(core.ENV.avatars/name).read_bytes()
++        observation=dict(input_sha256=hashlib.sha256(original).hexdigest(),
++                         stored_sha256=hashlib.sha256(stored).hexdigest(),
++                         original_preserved=stored==original,marker_preserved=b'TASK10_INERT_TRAILER' in stored)
++        (core.ENV.root/'registration-storage.json').write_text(json.dumps(observation,indent=2))
++        self.assertNotIn(b'TASK10_INERT_TRAILER',stored,'Registration must sanitize image trailers under security acceptance')
++
++    def test_shared_helper_vietnamese_message(self):
++        script="require $argv[1]; try { generateRandomPassword(7); } catch (Throwable $e) { echo $e->getMessage(); }"
++        result=subprocess.check_output([core.ENV.php,'-r',script,str(core.ENV.web/'app/common/helpers.php')],text=True)
++        self.assertEqual(result,'Mật khẩu ngẫu nhiên phải dài ít nhất 8 ký tự.')
++
++    def test_batch_cli_and_http_guard(self):
++        env=core.ENV
++        env.mysql("DELETE FROM customer_activities WHERE user_id=3; DELETE FROM orders WHERE user_id=3; DELETE FROM customers WHERE user_id=3")
++        env.mysql("UPDATE users SET status=0,created=NOW()-INTERVAL 2 DAY,avatar='task10-stale.gif' WHERE id=3")
++        (env.avatars/'task10-stale.gif').write_bytes((env.images/'valid.gif').read_bytes())
++        result=subprocess.run([env.php,str(env.web/'batch/delete_inactive_users.php')],capture_output=True,text=True)
++        self.assertEqual(result.returncode,0,result.stderr)
++        self.assertEqual(env.mysql('SELECT COUNT(*) FROM users WHERE id=3'),'0')
++        self.assertEqual(env.mysql('SELECT COUNT(*) FROM users WHERE id IN (1,2,4)'),'3')
++        self.assertFalse((env.avatars/'task10-stale.gif').exists())
++        try: response=urllib.request.urlopen(f'http://127.0.0.1:{env.http_ports[0]}/batch/delete_inactive_users.php')
++        except urllib.error.HTTPError as error: response=error
++        self.assertEqual(response.status,403)
++
++
++class Result(unittest.TextTestResult):
++    records=[]
++    def addSuccess(self,test):
++        super().addSuccess(test)
++        self.records.append(dict(id=test.id(),status='PASS'))
++    def addFailure(self,test,error):
++        super().addFailure(test,error)
++        self.records.append(dict(id=test.id(),status='FAIL',detail=self._exc_info_to_string(error,test)))
++    def addError(self,test,error):
++        super().addError(test,error)
++        self.records.append(dict(id=test.id(),status='FAIL',detail=self._exc_info_to_string(error,test)))
++
++
++if __name__=='__main__':
++    env=core.profile.start_environment()
++    core.ENV=env
++    try:
++        for directory in ['auth','customers','dashboard','report','admin']:
++            shutil.copytree(core.ROOT/'final-api/api'/directory,env.web/'api'/directory)
++        for name in ['register.php','activate.php']:
++            shutil.copy2(core.ROOT/'final-api/api/user'/name,env.web/'api/user'/name)
++        shutil.copytree(core.ROOT/'final-api/batch',env.web/'batch',ignore=shutil.ignore_patterns('*.log'))
++        shutil.copy2(core.ROOT/'final-api/web/import_template.csv',env.web/'web/import_template.csv')
++        hashes={}
++        for p in env.web.rglob('*.php'):
++            relative=p.relative_to(env.web)
++            source=core.ROOT/'final-api'/relative
++            assert source.is_file() and source.read_bytes()==p.read_bytes(),relative
++            hashes[str(relative)]=hashlib.sha256(p.read_bytes()).hexdigest()
++        (env.root/'tested-source.json').write_text(json.dumps(hashes,indent=2))
++        with (env.root/'http-tests.log').open('w',encoding='utf-8') as log:
++            result=unittest.TextTestRunner(stream=log,verbosity=2,resultclass=Result).run(unittest.defaultTestLoader.loadTestsFromTestCase(Acceptance))
++        print((env.root/'http-tests.log').read_text(encoding='utf-8'),flush=True)
++        (env.root/'http-results.json').write_text(json.dumps(Result.records,indent=2),encoding='utf-8')
++        env.reset()
++        with (env.web/'.env').open('a') as f: f.write('MAIL_DRIVER=log\nFRONTEND_URL=http://localhost:5173\n')
++        port=core.profile.orders.free_port()
++        child=os.environ|{'CRM_REAL_PHP':f'http://127.0.0.1:{env.http_ports[0]}','CRM_VITE_PORT':str(port)}
++        env.spawn(['node',str(HERE.parent/'profile/vite_real.mjs')],'vite',cwd=core.ROOT/'frontend',env=child)
++        base=f'http://127.0.0.1:{port}'
++        for _ in range(100):
++            try: urllib.request.urlopen(base,timeout=1).close(); break
++            except OSError: time.sleep(.1)
++        else: raise RuntimeError('BLOCKED Vite startup')
++        child|={'CRM_TEST_URL':base,'CRM_REAL_ARTIFACTS':str(env.root),'CRM_PROFILE_PNG':str(env.images/'valid.png'),
++                'CRM_TEST_PHP':env.php,'CRM_MYSQL_BIN':str(env.bin),'CRM_DB_PORT':str(env.port),'CRM_DB_NAME':env.database}
++        with (env.root/'browser.log').open('wb') as log:
++            browser=subprocess.run(['node','--test',str(HERE/'task10.browser.mjs')],cwd=core.ROOT/'frontend',env=child,stdout=log,stderr=subprocess.STDOUT)
++        print((env.root/'browser.log').read_text(encoding='utf-8'),flush=True)
++        env.reset()
++        with (env.web/'.env').open('a') as f: f.write('MAIL_DRIVER=log\n')
++        with (env.root/'admin-browser.log').open('wb') as log:
++            admin_browser=subprocess.run(['node','--test',str(HERE/'task10.admin.browser.mjs')],cwd=core.ROOT/'frontend',env=child,stdout=log,stderr=subprocess.STDOUT)
++        print((env.root/'admin-browser.log').read_text(encoding='utf-8'),flush=True)
++        print('TASK10 acceptance artifacts:',env.root,flush=True)
++        raise SystemExit(int(not result.wasSuccessful() or browser.returncode!=0 or admin_browser.returncode!=0))
++    finally:
++        env.close()
+diff --git a/frontend/src/tests/audit/task10_checks.py b/frontend/src/tests/audit/task10_checks.py
+new file mode 100644
+index 0000000..736801a
+--- /dev/null
++++ b/frontend/src/tests/audit/task10_checks.py
+@@ -0,0 +1,39 @@
++"""Read-only environment/static checks; does not load application .env."""
++import ast
++import json
++from pathlib import Path
++import shutil
++import subprocess
++import sys
++
++ROOT = Path(__file__).resolve().parents[4]
++mode = sys.argv[1]
++failed = False
++if mode == 'environment':
++    for args in [['php','-v'],['php','-m'],['node','--version'],['python','--version'],
++                 ['C:/xampp/mysql/bin/mysqld.exe','--version']]:
++        result = subprocess.run(args, capture_output=True, text=True)
++        print(result.stdout, result.stderr)
++        failed |= result.returncode != 0
++    print((ROOT/'frontend/package.json').read_text())
++    print('Resolved dependencies:', subprocess.check_output(['node','--input-type=module','-e',
++          "for (const n of ['vite','react','axios','chart.js']) console.log(n,import.meta.resolve(n));"],
++          cwd=ROOT/'frontend', text=True))
++elif mode == 'php':
++    for path in (ROOT/'final-api').rglob('*.php'):
++        if 'vendor' in path.parts:
++            continue
++        result = subprocess.run(['php','-l',str(path)],capture_output=True,text=True)
++        print(result.stdout, result.stderr, end='')
++        failed |= result.returncode != 0
++elif mode == 'syntax':
++    for base in [ROOT/'frontend/src/tests',ROOT/'final-api']:
++        for path in base.rglob('*'):
++            if path.suffix == '.py':
++                ast.parse(path.read_text(encoding='utf-8'),filename=str(path))
++                print('Python syntax OK:',path.relative_to(ROOT))
++            elif path.suffix == '.mjs':
++                result = subprocess.run(['node','--check',str(path)],capture_output=True,text=True)
++                print('Node syntax:',path.relative_to(ROOT),result.returncode,result.stderr)
++                failed |= result.returncode != 0
++raise SystemExit(int(failed))
+diff --git a/frontend/src/tests/audit/task10_github_snapshot.json b/frontend/src/tests/audit/task10_github_snapshot.json
+new file mode 100644
+index 0000000..bd21b66
+--- /dev/null
++++ b/frontend/src/tests/audit/task10_github_snapshot.json
+@@ -0,0 +1,195 @@
++{
++  "issue6": {
++    "issue": {
++      "id": 6983655629,
++      "url": "https://github.com/23172c43/team_18_no_3/issues/6",
++      "title": "[Integration] Các lỗi phát hiện sau khi merge trên main",
++      "issue_number": 6,
++      "body": "Mình đã chạy kiểm thử tích hợp trên main `0958c947`.\n\nCác phần Orders, Dashboard, Profile của mình đều PASS backend; build và PHP lint cũng PASS.\n\nTuy nhiên, có một số vấn đề cần phối hợp:\n\n**@doanminhkhue25 – Thành viên 2**\n- P1: `customers/save.php` trả 500 khi tạo/sửa do cú pháp `FOR UPDATE` trước `LIMIT 1`.\n- P1: Bộ lọc `need_contact` frontend gửi boolean nhưng backend chỉ chấp nhận `0/1`.\n- P2: Activity chấp nhận ngày không tồn tại.\n- P2: Helper sinh mã vượt giới hạn 6 chữ số; mật khẩu ngẫu nhiên có thể thiếu chữ số.\n- P3: Customers chấp nhận `page=0`.\n\n**@23172c43 – Nhóm trưởng**\n- P1: PHP mặc định chưa bật GD, upload avatar hợp lệ trả 500; cần xác minh bảo mật thư mục upload trên Apache.\n- P2: ProtectedRoute chưa giữ query string sau đăng nhập.\n- P2: Header thiếu thời gian đăng nhập theo đặc tả.\n\n**Phần mình – Thành viên 3**\n- Mình sẽ cập nhật các browser test Foundation/Dashboard cho tương thích Auth/Customers mới và kiểm thử lại sau khi các lỗi trên được sửa.\n- Sẵn sàng phối hợp phần header nếu nhóm trưởng chốt hợp đồng dữ liệu thời gian đăng nhập.\n\nĐề nghị ưu tiên các lỗi P1 trước khi nghiệm thu toàn hệ thống. Cảm ơn mọi người!",
++      "state": "closed",
++      "user": {
++        "login": "thao-181",
++        "name": "thao-181",
++        "email": null,
++        "avatar_url": "https://avatars.githubusercontent.com/u/166579271?v=4",
++        "id": 166579271
++      },
++      "assignees": null,
++      "labels": null,
++      "milestone": null,
++      "state_reason": "completed",
++      "comments": 4,
++      "created_at": "2026-12-13T17:00:58Z",
++      "updated_at": "2026-12-15T15:41:55Z",
++      "closed_at": "2026-12-15T15:40:28Z",
++      "display_url": "https://github.com/23172c43/team_18_no_3/issues/6",
++      "display_title": "[Integration] Các lỗi phát hiện sau khi merge trên main"
++    },
++    "url": "https://github.com/23172c43/team_18_no_3/issues/6",
++    "title": "[Integration] Các lỗi phát hiện sau khi merge trên main",
++    "display_url": "https://github.com/23172c43/team_18_no_3/issues/6",
++    "display_title": "[Integration] Các lỗi phát hiện sau khi merge trên main"
++  },
++  "prs": [
++    {
++      "url": "https://github.com/23172c43/team_18_no_3/pull/7",
++      "number": 7,
++      "state": "closed",
++      "merged": true,
++      "mergeable": false,
++      "draft": true,
++      "body": "﻿# Member 3 – TASK08 revalidation after Core merge\n\nĐã merge thường main `0b80d09152549564fcd64757c35482b9de79fba3` vào nhánh PR #7, không xung đột. Giữ nguyên lịch sử và file regression Auth; không sửa production code ngoài nội dung merge.\n\n- Merge: `07c45cdffa86032bb63c5076213f48421ef58561`.\n- Test riêng: `9c3ba1432fdf7a352fceec45fc09d9ddbc5e153e`.\n- HEAD đã push: `e2db7b18ce98ede4fea8381070da75aafaeaf7e1`.\n\n## PASS\n\nBuild; 20 unit cases; Foundation 11; Dashboard/Orders/Profile browser fixtures 7/12/9; Orders/Dashboard/Profile HTTP-SQL 16/9/17; real API browser 5/3/3; SQL audit 7; PHP lint 32 files. Không skip/cancelled ở lần cuối.\n\nCore HTTP-SQL: 7 PASS trên MariaDB/datadir, document root, sessions/uploads riêng. Register validate/commit/avatar → Activate → login/me/Profile; duplicate/expired token; Forgot Password flag/non-enumeration/throttle; CSV preview/commit/session isolation → Orders → Customer detail/conversion → Report totals, permissions/ranges/tenant scope và tổng tiền lẻ vượt JS safe integer. userApi.js giữ đầy đủ Profile và Registration, có unit coverage.\n\n## FAIL\n\nAuth thật: **2 PASS, 2 FAIL**, giữ nguyên assertion. Runner tổng hợp cuối **exit 1**:\n\n1. Thành viên 2: Dashboard → Customers gửi `need_contact=true`, nhận 422 thay vì 200.\n2. Nhóm trưởng/Auth: login return làm mất `?customer_id=1`.\n\nTheo dõi lỗi cũ tại #6. SQL audit xác nhận lại helper sinh `DH1000000` vượt sáu chữ số và 28/100 mật khẩu mẫu thiếu chữ số (Thành viên 2/shared helpers, phối hợp nhóm trưởng). Orders allocator riêng vẫn PASS. Report dùng number cho tiền nhỏ và string cho tổng lớn: nhóm trưởng cần thống nhất contract.\n\n## BLOCKED / chưa test\n\nUpload production/Apache còn BLOCKED: PHP mặc định tắt GD; PNG hợp lệ trả 500, DB không đổi. Upload PASS chỉ với GD bật cho child PHP test; không đổi cấu hình toàn máy.\n\nChưa test browser business E2E của năm luồng Core mới, SMTP, Admin reset delivery, batch và các edge/concurrency cases nêu trong báo cáo. Foundation chỉ kiểm mount/route Core với fixture; Core business bên trên là HTTP/SQL thật. Không dùng database ứng dụng thật.\n\n**Giữ nguyên Open / Draft; chưa chuyển Ready for review hoặc merge.**\n\nBáo cáo: [TASK08.md](https://github.com/23172c43/team_18_no_3/blob/fix/member3-postmerge-tests/frontend/src/tests/audit/TASK08.md). Bằng chứng cuối: `%TEMP%/crm_member3_integration_mfbqg9_3/`.\r\n",
++      "title": "test(member3): restore post-merge browser compatibility and preserve …",
++      "base": "main",
++      "base_sha": "0b80d09152549564fcd64757c35482b9de79fba3",
++      "head": "fix/member3-postmerge-tests",
++      "head_sha": "e2db7b18ce98ede4fea8381070da75aafaeaf7e1",
++      "head_repo_id": 1486485059,
++      "head_repo_full_name": "23172c43/team_18_no_3",
++      "merge_commit_sha": "2e090f6d7d2bf83c8fafdb835d1a269ef1ae9c28",
++      "user": {
++        "login": "thao-181",
++        "name": "thao-181",
++        "email": null,
++        "avatar_url": "https://avatars.githubusercontent.com/u/166579271?v=4",
++        "id": 166579271
++      },
++      "requested_reviewers": [
++        {
++          "login": "23172c43",
++          "name": "23172c43",
++          "email": null,
++          "avatar_url": "https://avatars.githubusercontent.com/u/169478812?v=4",
++          "id": 169478812
++        }
++      ],
++      "requested_team_reviewers": null,
++      "diff": null,
++      "comments": null,
++      "created_at": "2026-12-13T17:14:24Z",
++      "updated_at": "2026-12-16T08:05:32Z",
++      "closed_at": "2026-12-16T08:05:32Z",
++      "merged_at": "2026-12-16T08:05:32Z",
++      "commits": 4,
++      "changed_files": 13,
++      "additions": 747,
++      "deletions": 19,
++      "display_url": "https://github.com/23172c43/team_18_no_3/pull/7",
++      "display_title": "test(member3): restore post-merge browser compatibility and preserve …"
++    },
++    {
++      "url": "https://github.com/23172c43/team_18_no_3/pull/8",
++      "number": 8,
++      "state": "closed",
++      "merged": true,
++      "mergeable": false,
++      "draft": false,
++      "body": "## Summary\n\nFix các lỗi tích hợp khách hàng được phát hiện trong Issue #6.\n\n## Changes\n\n- Fix thứ tự cú pháp `LIMIT 1 FOR UPDATE` trong `customers/save.php`.\n- Chuẩn hóa bộ lọc `need_contact` về giá trị `0/1`.\n- Chặn tham số `page=0` trong `customers/index.php`.\n- Từ chối ngày không tồn tại trong `customers/activity.php`.\n- Chặn mã khách hàng/đơn hàng vượt quá số chữ số cho phép.\n- Đảm bảo mật khẩu ngẫu nhiên luôn chứa ít nhất một chữ số.\n- Khóa customer khi xóa activity để cập nhật `next_contact_at` an toàn.\n\n## Validation\n\n- PHP lint: PASS.\n- `npm run build`: PASS.\n- `git diff --check`: PASS.\n\n## Related issue\n\nCloses #6",
++      "title": "fix: resolve issue 6 customer integration errors",
++      "base": "main",
++      "base_sha": "784c312832bf132907d5572fa583f2ff97a3bafb",
++      "head": "fix/issue-6-member2",
++      "head_sha": "5a016956407212c46d7949dd48e4fe8b0359b0ba",
++      "head_repo_id": 1486485059,
++      "head_repo_full_name": "23172c43/team_18_no_3",
++      "merge_commit_sha": "4d49ffb13d27f0725b2f68b7ce08b86765e91887",
++      "user": {
++        "login": "doanminhkhue25",
++        "name": "doanminhkhue25",
++        "email": null,
++        "avatar_url": "https://avatars.githubusercontent.com/u/230329151?v=4",
++        "id": 230329151
++      },
++      "requested_reviewers": null,
++      "requested_team_reviewers": null,
++      "diff": null,
++      "comments": null,
++      "created_at": "2026-12-15T15:40:12Z",
++      "updated_at": "2026-12-15T15:40:31Z",
++      "closed_at": "2026-12-15T15:40:26Z",
++      "merged_at": "2026-12-15T15:40:26Z",
++      "commits": 1,
++      "changed_files": 5,
++      "additions": 36,
++      "deletions": 101,
++      "display_url": "https://github.com/23172c43/team_18_no_3/pull/8",
++      "display_title": "fix: resolve issue 6 customer integration errors"
++    },
++    {
++      "url": "https://github.com/23172c43/team_18_no_3/pull/9",
++      "number": 9,
++      "state": "closed",
++      "merged": true,
++      "mergeable": false,
++      "draft": false,
++      "body": "## Summary\n\nTriển khai chức năng quản lý User Admin.\n\n## Changes\n\n- Thêm API lấy danh sách user.\n- Tìm kiếm theo email/tên.\n- Lọc theo trạng thái user.\n- Lọc user có yêu cầu reset mật khẩu.\n- Phân trang 10/20.\n- Thêm thống kê tổng user, user hoạt động, chờ kích hoạt, bị khóa và yêu cầu reset.\n- Thêm thao tác khóa/mở khóa user.\n- Xóa user và avatar.\n- Chặn xóa user đã có khách hàng.\n- Reset mật khẩu và gửi email mật khẩu tạm thời.\n- Thêm trang Dashboard Admin.\n- Thêm trang quản lý user.\n- Tích hợp `ConfirmDialog` và `ImageModal`.\n\n## Validation\n\n- PHP lint: PASS.\n- `npm run build`: PASS.\n- `git diff --check`: PASS.",
++      "title": "feat: implement admin user management",
++      "base": "main",
++      "base_sha": "4d49ffb13d27f0725b2f68b7ce08b86765e91887",
++      "head": "feature/admin-user-management",
++      "head_sha": "952997bac00a1fe15055b660575c75d44022c2b4",
++      "head_repo_id": 1486485059,
++      "head_repo_full_name": "23172c43/team_18_no_3",
++      "merge_commit_sha": "8d1e6df854b7db9579e492fc99bced7972193d43",
++      "user": {
++        "login": "doanminhkhue25",
++        "name": "doanminhkhue25",
++        "email": null,
++        "avatar_url": "https://avatars.githubusercontent.com/u/230329151?v=4",
++        "id": 230329151
++      },
++      "requested_reviewers": null,
++      "requested_team_reviewers": null,
++      "diff": null,
++      "comments": null,
++      "created_at": "2026-12-15T15:53:22Z",
++      "updated_at": "2026-12-15T15:53:41Z",
++      "closed_at": "2026-12-15T15:53:35Z",
++      "merged_at": "2026-12-15T15:53:35Z",
++      "commits": 1,
++      "changed_files": 5,
++      "additions": 70,
++      "deletions": 7,
++      "display_url": "https://github.com/23172c43/team_18_no_3/pull/9",
++      "display_title": "feat: implement admin user management"
++    },
++    {
++      "url": "https://github.com/23172c43/team_18_no_3/pull/11",
++      "number": 11,
++      "state": "closed",
++      "merged": true,
++      "mergeable": false,
++      "draft": false,
++      "body": "## Tóm tắt\n\nGộp các thay đổi thuộc module Profile / Auth / Header vào `main`:\n\n1. **Bỏ phép quét byte `<?` trong upload avatar** — đây là nguyên nhân chặn nhầm ảnh JPEG/PNG thật.\n2. **Thêm thời gian đăng nhập vào menu header** theo đặc tả No3.\n3. **Giữ query string khi quay lại sau đăng nhập** (ProtectedRoute).\n4. **Merge PR #7** (nhánh `fix/member3-postmerge-tests`) vào nhánh này, để nhánh có đầy đủ test mới nhất.\n\nNhánh dựa trên `0b80d09`, không chứa 4 commit mới của `origin/main` (xem mục \"Quan hệ với origin/main\" bên dưới).\n\n---\n\n## 1) Bỏ quét `<?` trong upload avatar\n\n`profile.php` trước đây chặn mọi file upload chứa cặp byte `0x3C 0x3F`.\n\n**Vì sao sai**: dữ liệu nén JPEG/PNG/GIF có entropy cao, xác suất chứa cặp byte đó tăng theo kích thước:\n\n| Kích thước | Xác suất chặn nhầm |\n|---|---|\n| 10 KB | ~14% |\n| 50 KB | ~53% |\n| 100 KB | ~78% |\n| 200 KB | ~95% |\n\nẢnh chụp điện thoại thường 300 KB – 2 MB ⇒ gần như chắc chắn bị từ chối.\n\n**Vì sao không mất bảo vệ**: luồng này **không bao giờ lưu file gốc**. Ảnh được `imagecreatefromstring()` giải mã ra pixel rồi `imagejpeg/png/gif()` ghi lại file mới, nên toàn bộ comment/EXIF/tEXt/đuôi file bị xoá. Tên file do server sinh (`u{uid}_{32 hex}.{jpg|png|gif}`).\n\n**Bằng chứng thực tế** (chạy với XAMPP trên máy kiểm chứng):\n\n```\nJPEG nhiễu 1.27 MB chứa 130 cặp 0x3C 0x3F  →  upload thành công (200)\n                                              file lưu ra không còn payload\n```\n\n**Còn lại nguyên vẹn**: whitelist đuôi ↔ MIME `finfo` ↔ MIME `getimagesizefromstring`, giới hạn 2 MB / 16 MP, `imagecreatefromstring()`, re-encode, tên ngẫu nhiên, row lock, rollback.\n\nKèm theo: `profile.php:104` cũng bỏ phép quét `<?` trên file **sau khi encode** (mắc cùng lỗi logic), giữ lại kiểm tra `$saved`.\n\n---\n\n## 2) Thời gian đăng nhập trong header\n\nĐặc tả No3 yêu cầu dòng đầu menu con ở góc phải header là **\"Thời gian đăng nhập\"** (`Y-m-d H:i`).\n\n`auth.php` thêm `login_at` vào session và trả ra `currentUser()` / `currentAdmin()`:\n\n```php\n'login_at' => (string) ($row['login_at'] ?? $_SESSION['user']['login_at'] ?? ''),\n```\n\n`login.php` đóng dấu **một lần** lúc đăng nhập:\n\n```php\n$user['login_at'] = date('Y-m-d H:i');\nsetSessionUser($user);\n```\n\n`MainLayout.jsx` hiển thị ở dòng đầu menu.\n\n**Bẫy đã xử lý**: `setSessionUser()` được gọi ở 3 chỗ (login, `profile.php`, `change_password.php`). Nếu đặt `date()` vô điều kiện trong hàm đó thì mỗi lần đổi tên/đổi mật khẩu sẽ **đẩy giờ đăng nhập về hiện tại**. Đã kiểm chứng:\n\n```\nlogin lúc 16:12            → login_at = 2026-12-15 16:12\ncập nhật profile lúc 16:14 → login_at = 2026-12-15 16:12   (giữ nguyên ✓)\n```\n\nCũng chặn trường hợp đăng nhập chồng (user → admin cùng cookie, không logout).\n\n---\n\n## 3) Giữ query string khi quay lại sau đăng nhập\n\n`ProtectedRoute.jsx` trước chỉ lưu `location.pathname`, mất `?customer_id=123`:\n\n```jsx\n// trước\nstate={{ from: location.pathname }}\n// sau\nstate={{ from: location.pathname + location.search }}\n```\n\n`LoginPage.jsx` không cần sửa (đã `navigate(state.from)` nguyên chuỗi).\n\nKiểm chứng bằng render thật với react-router:\n\n```\nmở /orders/new?customer_id=123  → state.from = \"/orders/new?customer_id=123\"\nmở /customers?need_contact=1    → \"/customers?need_contact=1\"\nmở /profile                     → \"/profile\"\n/orders/new?customer_id=123#hash → \"/orders/new?customer_id=123\"   (bỏ hash, đúng）\n```\n\n---\n\n## 4) Merge PR #7\n\nNhánh này đã merge `fix/member3-postmerge-tests` (PR #7) để có bộ test mới: `run_core.py`, `run_postmerge.py`, `postmerge.real.browser.mjs`, TASK07/08.\n\nSau khi merge, assertion của nhánh gốc và của nhánh này **cùng tồn tại** (không mất phần nào):\n\n- `member3-foundation.browser.mjs` giữ assert `login_at` (2 chỗ) và `from === '/orders/new?customer_id=123'`\n- fixture `user`/`admin` có `login_at`\n\n---\n\n## File thay đổi\n\n| File | Thay đổi |\n|---|---|\n| `final-api/api/user/profile.php` | bỏ 2 phép quét `<?` |\n| `final-api/app/common/auth.php` | `login_at` trong session + 2 hàm đọc |\n| `final-api/api/auth/login.php` | đóng dấu `login_at` |\n| `final-api/api/user/tests/run_profile.py` | test `login_at`, test ảnh chứa `<?php` được nhận (`test_06b`) |\n| `frontend/src/components/layout/MainLayout.jsx` | render `login_at` |\n| `frontend/src/components/layout/ProtectedRoute.jsx` | giữ query string |\n| `frontend/src/tests/member3-foundation.browser.mjs` | assert query + `login_at` |\n| `frontend/src/tests/profile/TESTING.md` | cập nhật mô tả upload + ghi chú môi trường Linux XAMPP |\n| `docs/CONTRACT.md` | contract `login_at` |\n| (+ 13 file từ PR #7) | test + docs |\n\n---\n\n## Kiểm chứng đã chạy\n\n| Kiểm tra | Kết quả |\n|---|---|\n| `php -l` trên `auth.php`, `login.php` | PASS |\n| `npm run build` | PASS (124 modules) |\n| `node --check` các file `.mjs` đã sửa | PASS |\n| Render `ProtectedRoute` với react-router thật | `from` giữ đủ query |\n| Upload thật: PNG 64×64, JPEG nhiễu 1.27 MB (130× `0x3C 0x3F`) | 200, file đúng định dạng |\n| `login_at` giữ nguyên sau cập nhật profile | PASS |\n| Đăng nhập chồng user → admin | `login_at` không lẫn |\n\n**Chưa chạy được**: các test cần `playwright-core` + Chromium (máy kiểm chứng không có). Cụ thể `member3-foundation.browser.mjs` chưa được thực thi — cần chạy trên máy có Playwright:\n\n```bash\ncd frontend && npx vite &\nPLAYWRIGHT_MODULE=/path/to/playwright-core/index.mjs node --test src/tests/member3-foundation.browser.mjs\n```\n\nCũng chưa chạy `run_profile.py` (hard-code `C:/xampp`), dù đã kiểm chứng logic upload bằng HTTP thật trên `/opt/lampp`.\n\n---\n\n## Quan hệ với `origin/main`\n\n`origin/main` hiện ở `8d1e6df` (sau PR #8 và #9), **đi trước nhánh này 4 commit**. Merge PR này vào `main` sẽ cần giải quyết:\n\n- `origin/main` có `admin/users.php` mới, `feature/admin-ui-polish` chưa merge\n- `origin/main` có thay đổi trong `customers/*` và `helpers.php` — **không đụng** 9 file của nhánh này, nên merge được\n\n**Lưu ý chéo**: PR #8 (`5a01695`) trên `origin/main` gây hồi quy đã báo ở #10 (message tiếng Anh trái đặc tả, code nén 1 dòng, test sẽ FAIL). Nếu merge PR này trước khi xử lý #10, test vẫn đỏ vì lý do đó — **không phải** do nhánh này.\n\n---\n\n## Hướng dẫn review\n\nThứ tự đọc gợi ý:\n\n1. `final-api/api/user/profile.php` — diff nhỏ, là thay đổi quan trọng nhất\n2. `final-api/app/common/auth.php` — xem bẫy `login_at` không bị reset\n3. `frontend/src/components/layout/ProtectedRoute.jsx` — 1 dòng\n4. `run_profile.py:test_06b` — chứng minh ảnh chứa `<?php` được nhận\n",
++      "title": "fix(profile,auth,header): bỏ quét byte \"<?\", thêm login_at, giữ query khi quay lại",
++      "base": "main",
++      "base_sha": "8d1e6df854b7db9579e492fc99bced7972193d43",
++      "head": "fix/profile-avatar-login-at",
++      "head_sha": "2e090f6d7d2bf83c8fafdb835d1a269ef1ae9c28",
++      "head_repo_id": 1486485059,
++      "head_repo_full_name": "23172c43/team_18_no_3",
++      "merge_commit_sha": "9e0a76d39cfda81a10f5ca521c2fa17292e85b9c",
++      "user": {
++        "login": "23172c43",
++        "name": "23172c43",
++        "email": null,
++        "avatar_url": "https://avatars.githubusercontent.com/u/169478812?v=4",
++        "id": 169478812
++      },
++      "requested_reviewers": null,
++      "requested_team_reviewers": null,
++      "diff": null,
++      "comments": null,
++      "created_at": "2026-12-15T16:50:59Z",
++      "updated_at": "2026-12-16T08:05:30Z",
++      "closed_at": "2026-12-16T08:05:30Z",
++      "merged_at": "2026-12-16T08:05:30Z",
++      "commits": 5,
++      "changed_files": 13,
++      "additions": 747,
++      "deletions": 19,
++      "display_url": "https://github.com/23172c43/team_18_no_3/pull/11",
++      "display_title": "fix(profile,auth,header): bỏ quét byte \"<?\", thêm login_at, giữ query khi quay lại"
++    }
++  ]
++}
+diff --git a/frontend/src/tests/audit/task10_issue10_snapshot.json b/frontend/src/tests/audit/task10_issue10_snapshot.json
+new file mode 100644
+index 0000000..a1e576e
+--- /dev/null
++++ b/frontend/src/tests/audit/task10_issue10_snapshot.json
+@@ -0,0 +1,31 @@
++{
++  "issue": {
++    "id": 7031957786,
++    "url": "https://github.com/23172c43/team_18_no_3/issues/10",
++    "title": "[Integration] PR #8 gây hồi quy: message tiếng Anh trái đặc tả, code nén 1 dòng, test sẽ FAIL",
++    "issue_number": 10,
++    "body": "## Tóm tắt\n\nCommit `5a01695` (PR #8, `fix/issue-6-member2`) sửa đúng vài bug trong issue #6, nhưng kéo theo **4 vấn đề hồi quy** không liên quan tới mục tiêu sửa lỗi. Đề nghị xử lý trước khi tiếp tục merge PR khác vào `main`.\n\nĐối chiếu: local `2e090f6` (nhánh `fix/profile-avatar-login-at`) vs `origin/main` `8d1e6df`.\n\n---\n\n## P1 — Message lỗi bị dịch sang tiếng Anh, trái đặc tả\n\n`final-api/api/customers/save.php` và `activity.php` trả message tiếng Anh trong khi đặc tả `docs/No3_quan_ly_khach_hang_crm.md` quy định tiếng Việt (xem bảng \"Thông báo lỗi\" mục Khách hàng, dòng ~717–730).\n\n| File | Số message bị dịch | Ví dụ |\n|---|---:|---|\n| `api/customers/save.php` | 11 | `Hãy nhập tên khách hàng.` → `Name is required.` |\n| `api/customers/activity.php` | 12 | `Hình thức chăm sóc không hợp lệ.` → `Invalid activity type.` |\n| `app/common/helpers.php` | 1 | `Mật khẩu ngẫu nhiên phải dài ít nhất 8 ký tự.` → `Password must be at least 8 characters.` |\n\nBảng đối chiếu đầy đủ (`save.php`):\n\n| Trước (đúng đặc tả) | Sau (origin/main) |\n|---|---|\n| `Không có quyền truy cập.` | `User access required.` |\n| `Pha xử lý không hợp lệ.` | `Invalid processing phase.` |\n| `Hãy nhập tên khách hàng.` | `Name is required.` |\n| `Phân loại khách hàng không hợp lệ.` | `Invalid customer type.` |\n| `Email không đúng định dạng.` | `Invalid email.` |\n| `Số điện thoại phải có 10–11 chữ số và bắt đầu bằng 0.` | `Invalid phone number.` |\n| `Link Facebook không đúng định dạng.` | `Invalid Facebook URL.` |\n| `Ghi chú không hợp lệ.` | `Invalid note.` |\n| `Cần có ít nhất Email, Số điện thoại hoặc Facebook.` | `At least one contact method is required.` |\n| `Mã khách hàng không hợp lệ.` | `Invalid customer code.` |\n| `Không tìm thấy khách hàng.` | `Customer not found.` |\n| `Giá trị đã tồn tại trong tài khoản này.` | `Value already exists for this user.` |\n\n**Ảnh hưởng tới người dùng**: giao diện CRM là tiếng Việt; khi validate sai, người dùng sẽ thấy thông báo tiếng Anh ngay dưới ô nhập.\n\n**Ảnh hưởng tới test**: test hiện tại assert message tiếng Việt, nên chắc chắn đỏ:\n\n- `final-api/api/orders/tests/run_orders.py:268` — `assertEqual(error[\"errors\"][\"customer_id\"], \"Khách hàng không hợp lệ.\")`\n- `final-api/api/customers/*` cũng đổi message thành công (`Đã tạo khách hàng.` → `Customer created.`, `Đã xóa lịch sử chăm sóc.` → `Activity deleted.`)\n\nLưu ý: `orders/save.php` vẫn giữ message tiếng Việt, nên hiện tại **hai module trả hai ngôn ngữ khác nhau** cho cùng loại lỗi.\n\n---\n\n## P2 — Code bị nén thành một dòng, mất khả năng đọc và review\n\nKhông phải refactor có chủ đích: nội dung logic gần như y hệt, chỉ bị dồn hết vào 1 dòng.\n\n| File | Trước | Sau | Dòng dài nhất |\n|---|---:|---:|---:|\n| `app/common/helpers.php` | 67 dòng | 11 dòng | **1040 ký tự** |\n| `api/customers/save.php` | có cấu trúc | dồn dòng | 558 ký tự |\n| `api/customers/activity.php` | có cấu trúc | dồn dòng | 269 ký tự |\n\nVí dụ `helpers.php` sau khi merge:\n\n```php\nfunction generateScopedCode(PDO $pdo,string $table,string $column,string $prefix,int $width,int $userId): string { if(!preg_match('/^[a-z_]+$/',$table)||!preg_match('/^[a-z_]+$/',$column))throw new InvalidArgumentException('Invalid table or column.');if(!$pdo->inTransaction())throw new LogicException('Code generation requires a transaction.');$stmt=$pdo->prepare(...) ... }\n```\n\nHệ quả: `git diff` không còn đọc được theo dòng, review từng thay đổi gần như không thể, và việc thêm comment (như comment giải thích `FOR UPDATE` trong bản trước) bị mất.\n\nĐề nghị format lại theo chuẩn của repo (`php -l` không bắt được lỗi này) và thêm bước kiểm tra style nếu cần.\n\n---\n\n## P3 — `admin/users.php` có query lặp và biến bị tái sử dụng\n\n`final-api/api/admin/users.php` (mới, từ `952997b`):\n\n1. **Query chính bị lặp 2 lần** (cùng một `SELECT u.id,u.email,...`).\n2. **`$stmt` bị gán lại bằng closure ngay trong lời gọi `jsonSuccess`**:\n\n```php\njsonSuccess(['items' => $stmt = (function() use ($pdo,$params,$pageSize,$offset,$whereSql) {\n    $s = $pdo->prepare('SELECT u.id,u.email,...');  // query lặp lần 2\n    ...\n})(), 'summary' => ..., 'pagination' => ...]);\n```\n\n3. Ba mục đích khác nhau dùng chung một biến `$stmt` (đếm, lấy dữ liệu, lấy summary).\n\nKhông sai chức năng nhưng khó bảo trì. Đề nghị tách hàm hoặc bỏ closure, dùng biến tên rõ ràng.\n\nKèm theo: response message `'Unable to load users.'`, `'Page size must be 10 or 20.'` cũng là tiếng Anh (cùng vấn đề P1).\n\n---\n\n## Phần sửa ĐÚNG trong cùng commit (ghi nhận)\n\nCác thay đổi sau là đúng, chỉ cần giữ lại:\n\n- `api/customers/index.php` — chặn `page=0` (bug P3 trong #6)\n- `api/customers/index.php` — nhận `need_contact=true/false` (tương thích ngược)\n- `frontend/src/api/customerApi.js` — boolean → `'1'/'0'` (sửa bug P1 trong #6, đây là bug `need_contact=true → 422` mà TASK08 báo FAIL)\n- `api/customers/activity.php` — dùng `DateTimeImmutable::getLastErrors()` để chặn ngày không tồn tại (`2026-02-30`), sửa bug P2 trong #6\n- `api/customers/activity.php` DELETE — thêm `SELECT ... FOR UPDATE` trên `customers`, chống race khi xoá hoạt động\n- `api/admin/users.php` — implement thật thay cho TODO\n\n---\n\n## Đề xuất\n\n1. **P1**: khôi phục toàn bộ message tiếng Việt theo đặc tả; nếu cần chuẩn hoá thì thống nhất một ngôn ngữ cho toàn bộ API và cập nhật đặc tả trước.\n2. **P2**: format lại 3 file về cấu trúc nhiều dòng như bản trước `5a01695`.\n3. **P3**: refactor `admin/users.php` (bỏ closure, tách biến, bỏ query lặp).\n4. **Kiểm chứng sau khi sửa**: chạy `python final-api/api/orders/tests/run_orders.py` và `run_core.py` — hiện dự kiến FAIL ở assertion message.\n\n## Môi trường kiểm chứng\n\n```\nlocal  : 2e090f6 (nhánh fix/profile-avatar-login-at, dựa trên 0b80d09)\nremote : 8d1e6df (origin/main, sau PR #8 và #9)\nPHP 8.2.12 / MariaDB 10.4.32 / XAMPP tại /opt/lampp\n```\n",
++    "state": "open",
++    "user": {
++      "login": "23172c43",
++      "name": "23172c43",
++      "email": null,
++      "avatar_url": "https://avatars.githubusercontent.com/u/169478812?v=4",
++      "id": 169478812
++    },
++    "assignees": null,
++    "labels": null,
++    "milestone": null,
++    "state_reason": null,
++    "comments": 0,
++    "created_at": "2026-12-15T16:45:16Z",
++    "updated_at": "2026-12-15T16:45:16Z",
++    "closed_at": null,
++    "display_url": "https://github.com/23172c43/team_18_no_3/issues/10",
++    "display_title": "[Integration] PR #8 gây hồi quy: message tiếng Anh trái đặc tả, code nén 1 dòng, test sẽ FAIL"
++  },
++  "url": "https://github.com/23172c43/team_18_no_3/issues/10",
++  "title": "[Integration] PR #8 gây hồi quy: message tiếng Anh trái đặc tả, code nén 1 dòng, test sẽ FAIL",
++  "display_url": "https://github.com/23172c43/team_18_no_3/issues/10",
++  "display_title": "[Integration] PR #8 gây hồi quy: message tiếng Anh trái đặc tả, code nén 1 dòng, test sẽ FAIL"
++}
+diff --git a/frontend/src/tests/audit/task10_issue6_comments.json b/frontend/src/tests/audit/task10_issue6_comments.json
+new file mode 100644
+index 0000000..4c1891a
+--- /dev/null
++++ b/frontend/src/tests/audit/task10_issue6_comments.json
+@@ -0,0 +1,96 @@
++{
++  "comments": [
++    {
++      "url": "https://github.com/23172c43/team_18_no_3/issues/6#issuecomment-7701099937",
++      "body": "Mình đã hoàn thành TASK 08 và cập nhật PR #7 lên HEAD `e2db7b1`.\n\nĐã tích hợp Core mới trên main và chạy lại kiểm thử. Build, unit, Orders, Dashboard, Profile và 7 ca HTTP/SQL Core mới đều PASS.\n\nHai regression vẫn FAIL:\n- @doanminhkhue25: `need_contact=true` gây HTTP 422.\n- @23172c43: đăng nhập lại làm mất query `customer_id`.\n\nCác vấn đề helper, GD/Apache và kiểu tiền Report vẫn cần phối hợp theo Issue #6.\n\nBáo cáo: https://github.com/23172c43/team_18_no_3/blob/fix/member3-postmerge-tests/frontend/src/tests/audit/TASK08.md\n\nPR #7 hiện vẫn Draft, chưa đề nghị merge cho đến khi xử lý các lỗi chặn và kiểm thử lại.",
++      "user": {
++        "login": "thao-181",
++        "name": "thao-181",
++        "email": null,
++        "avatar_url": "https://avatars.githubusercontent.com/u/166579271?v=4",
++        "id": 166579271
++      },
++      "id": 7701099937,
++      "pull_request_review_id": null,
++      "in_reply_to_id": null,
++      "created_at": "2026-12-14T13:49:11Z",
++      "updated_at": "2026-12-14T13:49:11Z",
++      "review": null,
++      "side": null,
++      "line": null,
++      "start_line": null,
++      "path": null,
++      "body_html": "<p dir=\"auto\">Mình đã hoàn thành TASK 08 và cập nhật PR <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6983824292\" data-permission-text=\"Title is private\" data-url=\"https://github.com/23172c43/team_18_no_3/issues/7\" data-hovercard-type=\"pull_request\" data-hovercard-url=\"/23172c43/team_18_no_3/pull/7/hovercard\" href=\"https://github.com/23172c43/team_18_no_3/pull/7\">#7</a> lên HEAD <code class=\"notranslate\">e2db7b1</code>.</p>\n<p dir=\"auto\">Đã tích hợp Core mới trên main và chạy lại kiểm thử. Build, unit, Orders, Dashboard, Profile và 7 ca HTTP/SQL Core mới đều PASS.</p>\n<p dir=\"auto\">Hai regression vẫn FAIL:</p>\n<ul dir=\"auto\">\n<li><a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/doanminhkhue25/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/doanminhkhue25\">@doanminhkhue25</a>: <code class=\"notranslate\">need_contact=true</code> gây HTTP 422.</li>\n<li><a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/23172c43/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/23172c43\">@23172c43</a>: đăng nhập lại làm mất query <code class=\"notranslate\">customer_id</code>.</li>\n</ul>\n<p dir=\"auto\">Các vấn đề helper, GD/Apache và kiểu tiền Report vẫn cần phối hợp theo Issue <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6983655629\" data-permission-text=\"Title is private\" data-url=\"https://github.com/23172c43/team_18_no_3/issues/6\" data-hovercard-type=\"issue\" data-hovercard-url=\"/23172c43/team_18_no_3/issues/6/hovercard\" href=\"https://github.com/23172c43/team_18_no_3/issues/6\">#6</a>.</p>\n<p dir=\"auto\">Báo cáo: <a href=\"https://github.com/23172c43/team_18_no_3/blob/fix/member3-postmerge-tests/frontend/src/tests/audit/TASK08.md\">https://github.com/23172c43/team_18_no_3/blob/fix/member3-postmerge-tests/frontend/src/tests/audit/TASK08.md</a></p>\n<p dir=\"auto\">PR <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6983824292\" data-permission-text=\"Title is private\" data-url=\"https://github.com/23172c43/team_18_no_3/issues/7\" data-hovercard-type=\"pull_request\" data-hovercard-url=\"/23172c43/team_18_no_3/pull/7/hovercard\" href=\"https://github.com/23172c43/team_18_no_3/pull/7\">#7</a> hiện vẫn Draft, chưa đề nghị merge cho đến khi xử lý các lỗi chặn và kiểm thử lại.</p>"
++    },
++    {
++      "url": "https://github.com/23172c43/team_18_no_3/issues/6#issuecomment-7737459788",
++      "body": "Mình đã hoàn thành TASK 09 – kiểm thử E2E Core mới trên main `0b80d091`.\n\n**Kết quả: 63 PASS, 7 FAIL, 1 BLOCKED (SMTP).** Có 5 lỗi ứng dụng được xác nhận.\n\n**@23172c43 – Nhóm trưởng:**\n- P1: Đăng ký chấp nhận file GIF có nội dung PHP nối thêm. Kiểm thử chưa xác nhận thực thi mã, nhưng file gốc đang được lưu mà không mã hóa lại như Profile.\n- P1: Trang xác nhận đăng ký hiển thị mật khẩu và mật khẩu nhập lại dưới dạng văn bản rõ.\n- P2: Đăng nhập lại làm mất query `customer_id`.\n- P2: Report tràn ngang trên màn hình 375px và 320px.\n\n**@doanminhkhue25 – Thành viên 2:**\n- P1: Customers vẫn gửi `need_contact=true/false`, API trả 422, khiến danh sách Customers lỗi kể cả sau khi import CSV thành công.\n\nMình đã giữ nguyên các assertion FAIL, không sửa production code của thành viên khác.\n\nBáo cáo và bằng chứng:\nhttps://github.com/23172c43/team_18_no_3/blob/test/member3-core-e2e/frontend/src/tests/audit/TASK09.md\n\nNhờ mọi người ưu tiên xử lý lỗi P1. Sau khi có bản sửa, mình sẽ chạy lại E2E và kiểm thử hồi quy để hỗ trợ nghiệm thu.",
++      "user": {
++        "login": "thao-181",
++        "name": "thao-181",
++        "email": null,
++        "avatar_url": "https://avatars.githubusercontent.com/u/166579271?v=4",
++        "id": 166579271
++      },
++      "id": 7737459788,
++      "pull_request_review_id": null,
++      "in_reply_to_id": null,
++      "created_at": "2026-12-15T13:59:57Z",
++      "updated_at": "2026-12-15T13:59:57Z",
++      "review": null,
++      "side": null,
++      "line": null,
++      "start_line": null,
++      "path": null,
++      "body_html": "<p dir=\"auto\">Mình đã hoàn thành TASK 09 – kiểm thử E2E Core mới trên main <code class=\"notranslate\">0b80d091</code>.</p>\n<p dir=\"auto\"><strong>Kết quả: 63 PASS, 7 FAIL, 1 BLOCKED (SMTP).</strong> Có 5 lỗi ứng dụng được xác nhận.</p>\n<p dir=\"auto\"><strong><a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/23172c43/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/23172c43\">@23172c43</a> – Nhóm trưởng:</strong></p>\n<ul dir=\"auto\">\n<li>P1: Đăng ký chấp nhận file GIF có nội dung PHP nối thêm. Kiểm thử chưa xác nhận thực thi mã, nhưng file gốc đang được lưu mà không mã hóa lại như Profile.</li>\n<li>P1: Trang xác nhận đăng ký hiển thị mật khẩu và mật khẩu nhập lại dưới dạng văn bản rõ.</li>\n<li>P2: Đăng nhập lại làm mất query <code class=\"notranslate\">customer_id</code>.</li>\n<li>P2: Report tràn ngang trên màn hình 375px và 320px.</li>\n</ul>\n<p dir=\"auto\"><strong><a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/doanminhkhue25/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/doanminhkhue25\">@doanminhkhue25</a> – Thành viên 2:</strong></p>\n<ul dir=\"auto\">\n<li>P1: Customers vẫn gửi <code class=\"notranslate\">need_contact=true/false</code>, API trả 422, khiến danh sách Customers lỗi kể cả sau khi import CSV thành công.</li>\n</ul>\n<p dir=\"auto\">Mình đã giữ nguyên các assertion FAIL, không sửa production code của thành viên khác.</p>\n<p dir=\"auto\">Báo cáo và bằng chứng:<br>\n<a href=\"https://github.com/23172c43/team_18_no_3/blob/test/member3-core-e2e/frontend/src/tests/audit/TASK09.md\">https://github.com/23172c43/team_18_no_3/blob/test/member3-core-e2e/frontend/src/tests/audit/TASK09.md</a></p>\n<p dir=\"auto\">Nhờ mọi người ưu tiên xử lý lỗi P1. Sau khi có bản sửa, mình sẽ chạy lại E2E và kiểm thử hồi quy để hỗ trợ nghiệm thu.</p>"
++    },
++    {
++      "url": "https://github.com/23172c43/team_18_no_3/issues/6#issuecomment-7738281619",
++      "body": "đã sửa:\nP1: PHP mặc định chưa bật GD, upload avatar hợp lệ trả 500; cần xác minh bảo mật thư mục upload trên Apache.\nP2: ProtectedRoute chưa giữ query string sau đăng nhập.\nP2: Header thiếu thời gian đăng nhập theo đặc tả.",
++      "user": {
++        "login": "23172c43",
++        "name": "23172c43",
++        "email": null,
++        "avatar_url": "https://avatars.githubusercontent.com/u/169478812?v=4",
++        "id": 169478812
++      },
++      "id": 7738281619,
++      "pull_request_review_id": null,
++      "in_reply_to_id": null,
++      "created_at": "2026-12-15T14:27:43Z",
++      "updated_at": "2026-12-15T14:27:43Z",
++      "review": null,
++      "side": null,
++      "line": null,
++      "start_line": null,
++      "path": null,
++      "body_html": "<p dir=\"auto\">đã sửa:<br>\nP1: PHP mặc định chưa bật GD, upload avatar hợp lệ trả 500; cần xác minh bảo mật thư mục upload trên Apache.<br>\nP2: ProtectedRoute chưa giữ query string sau đăng nhập.<br>\nP2: Header thiếu thời gian đăng nhập theo đặc tả.</p>"
++    },
++    {
++      "url": "https://github.com/23172c43/team_18_no_3/issues/6#issuecomment-7740560465",
++      "body": "## Thành viên 2 – Đã xử lý các lỗi thuộc phạm vi phụ trách\n\nĐã sửa các lỗi tích hợp trên nhánh `fix/issue-6-member2`:\n\n- **P1 – `customers/save.php`:** sửa cú pháp khóa bản ghi thành `LIMIT 1 FOR UPDATE`.\n- **P1 – `need_contact`:** chuẩn hóa giá trị frontend/backend về `0/1`, đồng thời vẫn hỗ trợ giá trị boolean dạng chuỗi.\n- **P2 – `customers/activity.php`:** kiểm tra ngày không tồn tại bằng cách đối chiếu lại giá trị sau khi parse.\n- **P2 – `helpers.php`:** chặn sinh mã khách hàng/đơn hàng vượt quá số chữ số cho phép.\n- **P2 – `helpers.php`:** mật khẩu ngẫu nhiên luôn chứa ít nhất một chữ số.\n- **P3 – `customers/index.php`:** từ chối `page=0`.\n- Khi xóa activity, customer được khóa trong transaction để cập nhật `next_contact_at` an toàn hơn.\n\nĐã kiểm tra:\n\n- PHP lint: PASS.\n- `npm run build`: PASS.\n- `git diff --check`: PASS.\n",
++      "user": {
++        "login": "doanminhkhue25",
++        "name": "doanminhkhue25",
++        "email": null,
++        "avatar_url": "https://avatars.githubusercontent.com/u/230329151?v=4",
++        "id": 230329151
++      },
++      "id": 7740560465,
++      "pull_request_review_id": null,
++      "in_reply_to_id": null,
++      "created_at": "2026-12-15T15:41:55Z",
++      "updated_at": "2026-12-15T15:41:55Z",
++      "review": null,
++      "side": null,
++      "line": null,
++      "start_line": null,
++      "path": null,
++      "body_html": "<h2 dir=\"auto\">Thành viên 2 – Đã xử lý các lỗi thuộc phạm vi phụ trách</h2>\n<p dir=\"auto\">Đã sửa các lỗi tích hợp trên nhánh <code class=\"notranslate\">fix/issue-6-member2</code>:</p>\n<ul dir=\"auto\">\n<li><strong>P1 – <code class=\"notranslate\">customers/save.php</code>:</strong> sửa cú pháp khóa bản ghi thành <code class=\"notranslate\">LIMIT 1 FOR UPDATE</code>.</li>\n<li><strong>P1 – <code class=\"notranslate\">need_contact</code>:</strong> chuẩn hóa giá trị frontend/backend về <code class=\"notranslate\">0/1</code>, đồng thời vẫn hỗ trợ giá trị boolean dạng chuỗi.</li>\n<li><strong>P2 – <code class=\"notranslate\">customers/activity.php</code>:</strong> kiểm tra ngày không tồn tại bằng cách đối chiếu lại giá trị sau khi parse.</li>\n<li><strong>P2 – <code class=\"notranslate\">helpers.php</code>:</strong> chặn sinh mã khách hàng/đơn hàng vượt quá số chữ số cho phép.</li>\n<li><strong>P2 – <code class=\"notranslate\">helpers.php</code>:</strong> mật khẩu ngẫu nhiên luôn chứa ít nhất một chữ số.</li>\n<li><strong>P3 – <code class=\"notranslate\">customers/index.php</code>:</strong> từ chối <code class=\"notranslate\">page=0</code>.</li>\n<li>Khi xóa activity, customer được khóa trong transaction để cập nhật <code class=\"notranslate\">next_contact_at</code> an toàn hơn.</li>\n</ul>\n<p dir=\"auto\">Đã kiểm tra:</p>\n<ul dir=\"auto\">\n<li>PHP lint: PASS.</li>\n<li><code class=\"notranslate\">npm run build</code>: PASS.</li>\n<li><code class=\"notranslate\">git diff --check</code>: PASS.</li>\n</ul>"
++    }
++  ],
++  "url": "https://github.com/23172c43/team_18_no_3/issues/6",
++  "title": "23172c43/team_18_no_3 Issue #6 comments",
++  "display_url": "https://github.com/23172c43/team_18_no_3/issues/6",
++  "display_title": "23172c43/team_18_no_3 Issue #6 comments"
++}
+diff --git a/frontend/src/tests/audit/verify_task10.py b/frontend/src/tests/audit/verify_task10.py
+new file mode 100644
+index 0000000..82fea26
+--- /dev/null
++++ b/frontend/src/tests/audit/verify_task10.py
+@@ -0,0 +1,43 @@
++"""Verify TASK10 artifact/source hashes, accounting and known secret patterns."""
++import collections
++import hashlib
++import json
++from pathlib import Path
++import re
++import sys
++
++sys.dont_write_bytecode=True
++ROOT=Path(__file__).resolve().parents[4]
++evidence=Path(sys.argv[1]).resolve()
++read=lambda name:json.loads((evidence/name).read_text(encoding='utf-8'))
++manifest=read('manifest.json')
++actual={str(p.relative_to(evidence)).replace('\\','/') for p in evidence.rglob('*') if p.is_file()}
++assert actual==set(manifest)|{'manifest.json'},'Unlisted or missing artifacts'
++for name,digest in manifest.items():
++    assert hashlib.sha256((evidence/name).read_bytes()).hexdigest()==digest,name
++source=read('production-manifest.json')
++for name,digest in source.items():
++    assert hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==digest,name
++inventory=read('test-inventory.json')
++counts=collections.Counter(r['status'] for r in inventory if r['counted'])
++checks={'environment','php-lint','runner-syntax','build','git-diff-check'}
++summary=read('summary.json')
++for status in ['PASS','FAIL']:
++    assert counts[status]==sum(s[status] for s in summary if s['suite'] not in checks and s.get('unit')!='coverage group')
++assert all(not lines for lines in read('php-runtime.json').values()),'Unresolved PHP diagnostics'
++patterns=[r'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----',r'\bAKIA[0-9A-Z]{16}\b',
++          r'\bgh[pousr]_[A-Za-z0-9]{30,}\b',r'github_pat_[A-Za-z0-9_]{30,}',
++          r'PHPSESSID=[a-f0-9]{20,}',r'\$2[ayb]\$\d{2}\$[./A-Za-z0-9]{53}',
++          r'\$argon2id\$v=\d+\$m=\d+,t=\d+,p=\d+\$[A-Za-z0-9+/]+\$[A-Za-z0-9+/]+']
++for path in evidence.rglob('*'):
++    if not path.is_file():continue
++    assert path.name!='.env' and path.suffix not in {'.php','.ibd','.frm','.MYD'},str(path)
++    if path.suffix in {'.json','.jsonl','.log','.md','.diff'}:
++        text=path.read_text(encoding='utf-8',errors='replace')
++        for pattern in patterns:
++            assert not re.search(pattern,text),f'Known secret pattern in {path.relative_to(evidence)}'
++print(json.dumps(dict(artifacts=len(manifest),production_files=len(source),test_cases=dict(counts),
++    duplicates_excluded=sum(not r['counted'] for r in inventory),
++    technical_checks=sum(s['PASS'] for s in summary if s['suite'] in checks),
++    screenshots=len(list((evidence/'screenshots').rglob('*.png'))),
++    integrity='PASS',known_secret_pattern_scan='PASS',php_runtime='PASS'),indent=2))
+diff --git a/frontend/src/tests/dashboard/dashboard.browser.mjs b/frontend/src/tests/dashboard/dashboard.browser.mjs
+index 2d33fa5..208efef 100644
+--- a/frontend/src/tests/dashboard/dashboard.browser.mjs
++++ b/frontend/src/tests/dashboard/dashboard.browser.mjs
+@@ -35,10 +35,9 @@ test('Dashboard with mocked Axios adapter in Chromium', async (t) => {
+   } }));
+   try {
+     const restored = page.waitForResponse(`${base}/api/auth/me.php`);
+-    // Login now redirects an authenticated identity immediately. Bootstrap on a
+-    // public page that remains mounted, then install the Axios adapter before Home.
+-    await page.goto(base + '/register');
+-    await page.getByRole('heading', { name: 'Đăng ký tài khoản', exact: true }).waitFor();
++    // Register also redirects restored users; Forgot Password remains public.
++    await page.goto(base + '/forgot-password');
++    await page.getByRole('heading', { name: 'Quên mật khẩu', exact: true }).waitFor();
+     await restored;
+     await page.evaluate(async (data) => {
+       const client = (await import('/src/api/axiosClient.js')).default;
+diff --git a/frontend/src/tests/member3-foundation.browser.mjs b/frontend/src/tests/member3-foundation.browser.mjs
+index 6fed054..8822939 100644
+--- a/frontend/src/tests/member3-foundation.browser.mjs
++++ b/frontend/src/tests/member3-foundation.browser.mjs
+@@ -61,6 +61,11 @@ test('Member 3 React foundation in Chromium', async (t) => {
+           unpaid_order_count: 0, unpaid_amount: '0' }, customers: [], orders: [] },
+       } });
+       if (url.pathname === '/api/user/profile.php') return route.fulfill({ json: { success: true, message: '', data: identity } });
++      if (url.pathname === '/api/admin/users.php') return route.fulfill({ json: {
++        success: true, message: '', data: { items: [],
++          summary: { total: 0, active: 0, pending: 0, locked: 0, reset_requested: 0 },
++          pagination: { page: 1, page_size: 10, total: 0, total_pages: 1 } },
++      } });
+       // Core pages now perform real reads on mount; route/layout fixtures model
+       // those envelopes without claiming to exercise Core business behavior.
+       if (url.pathname === '/api/user/activate.php') return route.fulfill({ json: {
+@@ -216,7 +221,7 @@ test('Member 3 React foundation in Chromium', async (t) => {
+       const page = await pageFor(admin);
+       await visit(page, '/admin', 'Trang chủ Admin');
+       assert.equal(await page.locator('.crm-nav a').count(), 2);
+-      await page.getByRole('link', { name: 'Quản lý user', exact: true }).click();
++      await page.locator('.crm-nav').getByRole('link', { name: 'Quản lý user', exact: true }).click();
+       await page.getByRole('heading', { name: 'Quản lý user', exact: true }).waitFor();
+       assert.equal(await page.locator('.crm-nav a[aria-current="page"]').count(), 1);
+       await page.locator('.crm-account summary').click();
+diff --git a/frontend/src/tests/profile/vite_real.mjs b/frontend/src/tests/profile/vite_real.mjs
+index 87aa63f..d1ac002 100644
+--- a/frontend/src/tests/profile/vite_real.mjs
++++ b/frontend/src/tests/profile/vite_real.mjs
+@@ -3,7 +3,7 @@ import { createServer } from 'vite';
+ 
+ const target = process.env.CRM_REAL_PHP;
+ if (!target) throw new Error('Use run_real.py');
+-const server = await createServer({ server: {
++const server = await createServer({ cacheDir: process.env.CRM_AUDIT_CACHE, server: {
+   host: '127.0.0.1', port: Number(process.env.CRM_VITE_PORT), strictPort: true,
+   proxy: { '/api': { target, changeOrigin: true }, '/web': { target, changeOrigin: true } },
+ } });

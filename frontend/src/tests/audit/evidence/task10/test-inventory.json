@@ -1,0 +1,1160 @@
+[
+  {
+    "id": "list preserves filters, CSV statuses and abort signal; excludes tenant input",
+    "status": "PASS",
+    "suite": "units",
+    "counted": true
+  },
+  {
+    "id": "detail and customer picker use the existing endpoint modes",
+    "status": "PASS",
+    "suite": "units",
+    "counted": true
+  },
+  {
+    "id": "validate and commit force the phase and serialize only editable fields",
+    "status": "PASS",
+    "suite": "units",
+    "counted": true
+  },
+  {
+    "id": "delete sends only id",
+    "status": "PASS",
+    "suite": "units",
+    "counted": true
+  },
+  {
+    "id": "422 errors retain field errors through the shared interceptor",
+    "status": "PASS",
+    "suite": "units",
+    "counted": true
+  },
+  {
+    "id": "GET keeps credentials/signal and unwraps one envelope",
+    "status": "PASS",
+    "suite": "units",
+    "counted": true
+  },
+  {
+    "id": "object becomes FormData with optional avatar and no caller identity/email",
+    "status": "PASS",
+    "suite": "units",
+    "counted": true
+  },
+  {
+    "id": "an existing FormData remains intact",
+    "status": "PASS",
+    "suite": "units",
+    "counted": true
+  },
+  {
+    "id": "Registration validate/commit and activation coexist with Profile exports",
+    "status": "PASS",
+    "suite": "units",
+    "counted": true
+  },
+  {
+    "id": "password request includes only three editable fields",
+    "status": "PASS",
+    "suite": "units",
+    "counted": true
+  },
+  {
+    "id": "422/401/403/500 preserve status/field errors; only 401 signals expired session",
+    "status": "PASS",
+    "suite": "units",
+    "counted": true
+  },
+  {
+    "id": "VND accepts DECIMAL strings, zero and large exact amounts; rejects missing and nonfinite data",
+    "status": "PASS",
+    "suite": "units",
+    "counted": true
+  },
+  {
+    "id": "VND preserves odd signed integer strings beyond Number.MAX_SAFE_INTEGER",
+    "status": "PASS",
+    "suite": "units",
+    "counted": true
+  },
+  {
+    "id": "SQL dates keep their calendar date and SQL DATETIME is Vietnam time",
+    "status": "PASS",
+    "suite": "units",
+    "counted": true
+  },
+  {
+    "id": "zoned instants cross midnight into the correct Vietnam date",
+    "status": "PASS",
+    "suite": "units",
+    "counted": true
+  },
+  {
+    "id": "reject invalid dates rather than letting JS roll them into another month",
+    "status": "PASS",
+    "suite": "units",
+    "counted": true
+  },
+  {
+    "id": "care is due for the entire Vietnam day, including an appointment later today",
+    "status": "PASS",
+    "suite": "units",
+    "counted": true
+  },
+  {
+    "id": "calendar day arithmetic works at month/year/leap boundaries and the UTC day split",
+    "status": "PASS",
+    "suite": "units",
+    "counted": true
+  },
+  {
+    "id": "formatting and overdue calculation are independent of the browser/system timezone",
+    "status": "PASS",
+    "suite": "units",
+    "counted": true
+  },
+  {
+    "id": "constants preserve DB codes, labels, sample colors and immutable options",
+    "status": "PASS",
+    "suite": "units",
+    "counted": true
+  },
+  {
+    "id": "__main__.OrdersHTTP.test_01_seed_list_filters_and_totals",
+    "suite": "orders-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.OrdersHTTP.test_02_pagination_and_invalid_filters",
+    "suite": "orders-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.OrdersHTTP.test_03_detail_and_customer_picker",
+    "suite": "orders-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.OrdersHTTP.test_04_validate_never_writes",
+    "suite": "orders-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.OrdersHTTP.test_05_all_payment_states_server_amount_and_conversion",
+    "suite": "orders-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.OrdersHTTP.test_06_edit_code_and_conversion_history",
+    "suite": "orders-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.OrdersHTTP.test_07_delete_preserves_customer",
+    "suite": "orders-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.OrdersHTTP.test_08_idor",
+    "suite": "orders-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.OrdersHTTP.test_09_permissions_and_methods",
+    "suite": "orders-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.OrdersHTTP.test_10_invalid_numeric_dates_text_and_missing_fields",
+    "suite": "orders-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.OrdersHTTP.test_11_injection_and_literal_like",
+    "suite": "orders-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.OrdersHTTP.test_12_max_suffix_and_code_exhaustion",
+    "suite": "orders-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.OrdersHTTP.test_13_rollback_insert_and_update",
+    "suite": "orders-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.OrdersHTTP.test_14_commit_rechecks_validate_ownership",
+    "suite": "orders-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.OrdersHTTP.test_15_actual_concurrency_empty_tenant_two_http_workers",
+    "suite": "orders-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.OrdersHTTP.test_16_unique_collision_rolls_back_conversion",
+    "suite": "orders-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.DashboardHTTP.test_01_access_and_method",
+    "suite": "dashboard-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.DashboardHTTP.test_02_seed_and_owner_isolation",
+    "suite": "dashboard-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.DashboardHTTP.test_03_vietnam_whole_day_and_null",
+    "suite": "dashboard-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.DashboardHTTP.test_04_month_and_year_calendar_days",
+    "suite": "dashboard-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.DashboardHTTP.test_05_latest_activity_time_then_id_no_duplicates",
+    "suite": "dashboard-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.DashboardHTTP.test_06_contact_limit_full_summary_and_stable_ties",
+    "suite": "dashboard-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.DashboardHTTP.test_07_large_decimal_debt_limit_summary_stable_ties",
+    "suite": "dashboard-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.DashboardHTTP.test_08_empty_excludes_paid_cancelled_and_null",
+    "suite": "dashboard-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.DashboardHTTP.test_09_error_is_generic_and_snapshot_is_configured",
+    "suite": "dashboard-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.ProfileHTTP.test_01_get_own_profile_no_secrets",
+    "suite": "profile-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.ProfileHTTP.test_02_access_and_methods",
+    "suite": "profile-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.ProfileHTTP.test_03_unicode_name_validation_and_identity_ignored",
+    "suite": "profile-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.ProfileHTTP.test_04_jpg_jpeg_png_gif_random_filename",
+    "suite": "profile-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.ProfileHTTP.test_05_preserve_avatar_and_delete_managed_old_after_commit",
+    "suite": "profile-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.ProfileHTTP.test_06_reject_fake_svg_php_mismatched_mime_and_truncation",
+    "suite": "profile-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.ProfileHTTP.test_06b_accept_valid_image_containing_php_tag_bytes",
+    "suite": "profile-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.ProfileHTTP.test_06c_accept_real_jpeg_with_tag_bytes_in_compressed_pixels",
+    "suite": "profile-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.ProfileHTTP.test_07_upload_size_limit",
+    "suite": "profile-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.ProfileHTTP.test_08_path_traversal_and_other_or_default_avatars_never_deleted",
+    "suite": "profile-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.ProfileHTTP.test_09_shared_avatar_is_preserved",
+    "suite": "profile-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.ProfileHTTP.test_10_db_failure_rolls_back_and_cleans_new_upload",
+    "suite": "profile-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.ProfileHTTP.test_11_required_and_wrong_current_password_keep_session",
+    "suite": "profile-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.ProfileHTTP.test_12_new_password_rules_and_confirmation",
+    "suite": "profile-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.ProfileHTTP.test_13_change_success_hash_rotation_new_session_old_invalid",
+    "suite": "profile-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.ProfileHTTP.test_14_unicode_32_characters_without_bcrypt_truncation",
+    "suite": "profile-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.ProfileHTTP.test_15_concurrent_old_password_requests_cannot_overwrite",
+    "suite": "profile-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.ProfileHTTP.test_16_password_db_failure_leaks_no_secrets_and_keeps_session",
+    "suite": "profile-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.ProfileHTTP.test_17_recheck_active_status_after_waiting_for_update_lock",
+    "suite": "profile-http",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.DatabaseAudit.test_01_import_and_78_real_verify_assertions",
+    "suite": "sql",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.DatabaseAudit.test_02_all_55_spec_fields_types_and_declared_defaults",
+    "suite": "sql",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.DatabaseAudit.test_03_verify_rejects_incorrect_expectation",
+    "suite": "sql",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.DatabaseAudit.test_04_seed_is_atomic_when_orders_insert_fails",
+    "suite": "sql",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.DatabaseAudit.test_05_cli_fixtures_return_http_404",
+    "suite": "sql",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.DatabaseAudit.test_06_main_helper_basic_contract_and_seed_hashes",
+    "suite": "sql",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.DatabaseAudit.test_07_default_php_upload_fails_closed_when_gd_is_disabled",
+    "suite": "sql",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "unwrapped envelope, exact large VND, server calendar labels and escaped names",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "customer/order links and exact filter query parameters",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "1440/768/375/320px fit page; tables scroll inside their regions",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "loading and newer refresh wins even if older adapter resolves last",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "generic error, retry, and empty zero totals",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "defensive ten-row limit and safe unmount while request is pending",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "business 401 uses the shared Axios/AuthContext session redirect",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "login fixture returns identity directly and me restores User/Admin header",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "public routes render while session restoration is still pending",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "all route declarations render and new/import paths beat customer IDs",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "protected routes wait for session restoration; business 401 expires the UI session",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "a real default-export page replaces the pending notice automatically",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "existing ProtectedRoute redirects anonymous and wrong-role users",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "admin navigation excludes user modules and profile",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "mobile menu, user dropdown, avatar fallback, focus and overflow",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "styles integrate actual member2 components from origin/main without merging",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "member2 StepBar source can be compiled for integration",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "logout calls the existing contract and failure is not reported as server success",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "list filters, exact totals, pagination and escaped text",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "delete Cancel/ESC never writes; confirm refreshes empty last page",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "stale filter responses cannot overwrite newer search",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "create three steps, normalized confirmation, BigInt amounts and one in-flight commit",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "frontend bounds and backend 422 preserve entered data; commit error permits editing",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "edit loads existing data, keeps code and handles missing ID and server errors",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "customer preselect beyond first page, owned-only invalid ID, search and paging",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "validate 422, list failures, empty results and business 401",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "changing edit IDs ignores a stale detail response; integer previews stay exact",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "real shared ConfirmDialog and Pagination default exports replace fallbacks",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "shared StepBar integration readiness",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "desktop/tablet/mobile remain within viewport with scrolling table",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "loading, initial error and retry",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "readonly email, default avatar, masked fields and single header",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "client validates blank/long name, invalid type and size",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "preview, multipart save, double-submit guard, independent password form and header refresh",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "server 422 field error, 403 and 500 retain editable profile",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "password 422 maps fields, preserves values and never writes browser storage",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "password success clears only its own fields",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "1440/768/375/320px fit without horizontal page overflow and keyboard labels work",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "business 401 reuses the shared session-expiration redirect",
+    "status": "PASS",
+    "suite": "browser-fixtures",
+    "counted": true
+  },
+  {
+    "id": "seed list and full-filter totals come from real Orders SQL",
+    "status": "PASS",
+    "suite": "orders-browser-adapter",
+    "counted": true
+  },
+  {
+    "id": "preselect and validate perform no writes; commit creates real order and converts Lead",
+    "status": "PASS",
+    "suite": "orders-browser-adapter",
+    "counted": true
+  },
+  {
+    "id": "edit loads and commits actual data, preserving generated code",
+    "status": "PASS",
+    "suite": "orders-browser-adapter",
+    "counted": true
+  },
+  {
+    "id": "foreign customer and missing order are rejected using real data",
+    "status": "PASS",
+    "suite": "orders-browser-adapter",
+    "counted": true
+  },
+  {
+    "id": "delete Cancel is read-only; confirm removes real row and refreshes totals",
+    "status": "PASS",
+    "suite": "orders-browser-adapter",
+    "counted": true
+  },
+  {
+    "id": "user1 renders actual reminders/debt; destination filters retain query",
+    "status": "PASS",
+    "suite": "dashboard-browser-adapter",
+    "counted": true
+  },
+  {
+    "id": "user2 receives its own real customer and debt despite user_id query",
+    "status": "PASS",
+    "suite": "dashboard-browser-adapter",
+    "counted": true
+  },
+  {
+    "id": "missing real session returns HTTP 401 and shared auth redirects to login",
+    "status": "PASS",
+    "suite": "dashboard-browser-adapter",
+    "counted": true
+  },
+  {
+    "id": "real profile, multipart PNG upload and header synchronized through me fixture",
+    "status": "PASS",
+    "suite": "profile-browser-adapter",
+    "counted": true
+  },
+  {
+    "id": "wrong password returns real 422 and keeps inputs/session",
+    "status": "PASS",
+    "suite": "profile-browser-adapter",
+    "counted": true
+  },
+  {
+    "id": "successful real password change rotates browser cookie and keeps profile access",
+    "status": "PASS",
+    "suite": "profile-browser-adapter",
+    "counted": true
+  },
+  {
+    "id": "Customers API accepts boolean and numeric need_contact after PR 8",
+    "status": "PASS",
+    "suite": "postmerge-real",
+    "counted": false
+  },
+  {
+    "id": "REGRESSION: Dashboard to Customers must load filtered records without 422",
+    "status": "PASS",
+    "suite": "postmerge-real",
+    "counted": false
+  },
+  {
+    "id": "REGRESSION: login return preserves customer_id and selects the owned customer",
+    "status": "PASS",
+    "suite": "postmerge-real",
+    "counted": false
+  },
+  {
+    "id": "REGRESSION: password rotation preserves real me, profile and header after reload",
+    "status": "PASS",
+    "suite": "postmerge-real",
+    "counted": true
+  },
+  {
+    "id": "__main__.Acceptance.test_activity_invalid_dates_and_vietnamese_validation",
+    "suite": "core-http-sql",
+    "status": "FAIL",
+    "counted": true
+  },
+  {
+    "id": "__main__.Acceptance.test_activity_valid_seconds_and_minutes",
+    "suite": "core-http-sql",
+    "status": "FAIL",
+    "counted": true
+  },
+  {
+    "id": "__main__.Acceptance.test_admin_list_filters_and_pagination",
+    "suite": "core-http-sql",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.Acceptance.test_admin_lock_unlock_and_delete",
+    "suite": "core-http-sql",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.Acceptance.test_admin_reset_mail_failure_rolls_back",
+    "suite": "core-http-sql",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.Acceptance.test_admin_reset_mail_log",
+    "suite": "core-http-sql",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.Acceptance.test_admin_reset_replay_requires_pending_flag",
+    "suite": "core-http-sql",
+    "status": "FAIL",
+    "counted": true
+  },
+  {
+    "id": "__main__.Acceptance.test_admin_role_permissions",
+    "suite": "core-http-sql",
+    "status": "FAIL",
+    "counted": true
+  },
+  {
+    "id": "__main__.Acceptance.test_admin_search_native_prepares",
+    "suite": "core-http-sql",
+    "status": "FAIL",
+    "counted": true
+  },
+  {
+    "id": "__main__.Acceptance.test_admin_vietnamese_validation",
+    "suite": "core-http-sql",
+    "status": "FAIL",
+    "counted": true
+  },
+  {
+    "id": "__main__.Acceptance.test_batch_cli_and_http_guard",
+    "suite": "core-http-sql",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.Acceptance.test_customer_boolean_filters",
+    "suite": "core-http-sql",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.Acceptance.test_customer_crud_transaction_and_owner",
+    "suite": "core-http-sql",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.Acceptance.test_customer_save_failure_rolls_back",
+    "suite": "core-http-sql",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.Acceptance.test_customer_vietnamese_validation",
+    "suite": "core-http-sql",
+    "status": "FAIL",
+    "counted": true
+  },
+  {
+    "id": "__main__.Acceptance.test_forgot_password_non_enumeration_flag_and_throttle",
+    "suite": "core-http-sql",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.Acceptance.test_forgot_window_expiry_and_separate_session",
+    "suite": "core-http-sql",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.Acceptance.test_import_format_encoding_limits",
+    "suite": "core-http-sql",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.Acceptance.test_import_preview_commit_orders_customer_report",
+    "suite": "core-http-sql",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.Acceptance.test_import_preview_is_session_scoped_and_clearable",
+    "suite": "core-http-sql",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.Acceptance.test_import_template_bom_duplicates_update_skip",
+    "suite": "core-http-sql",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.Acceptance.test_import_transaction_second_row_failure_and_retry",
+    "suite": "core-http-sql",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.Acceptance.test_real_login_at_preserved_and_role_switch",
+    "suite": "core-http-sql",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.Acceptance.test_registration_activation_profile_avatar_session",
+    "suite": "core-http-sql",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.Acceptance.test_registration_avatar_invalid_and_validate_no_files",
+    "suite": "core-http-sql",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.Acceptance.test_registration_duplicate_and_expired_activation",
+    "suite": "core-http-sql",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.Acceptance.test_registration_password_matrix_no_writes",
+    "suite": "core-http-sql",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.Acceptance.test_registration_rejects_executable_trailer",
+    "suite": "core-http-sql",
+    "status": "FAIL",
+    "counted": true
+  },
+  {
+    "id": "__main__.Acceptance.test_registration_stored_bytes_retain_inert_marker",
+    "suite": "core-http-sql",
+    "status": "FAIL",
+    "counted": true
+  },
+  {
+    "id": "__main__.Acceptance.test_report_permissions_ranges_and_tenant_totals",
+    "suite": "core-http-sql",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.Acceptance.test_report_preserves_odd_aggregate_beyond_js_safe_integer",
+    "suite": "core-http-sql",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.Acceptance.test_report_seven_kpi_sql_empty_previous_zero",
+    "suite": "core-http-sql",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.Acceptance.test_report_top_five_matches_sql",
+    "suite": "core-http-sql",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "__main__.Acceptance.test_shared_helper_vietnamese_message",
+    "suite": "core-http-sql",
+    "status": "FAIL",
+    "counted": true
+  },
+  {
+    "id": "registration three steps activation and real login",
+    "suite": "core-browser-real",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "registration confirmation masks password",
+    "suite": "core-browser-real",
+    "status": "FAIL",
+    "counted": true
+  },
+  {
+    "id": "registration keyboard errors and loading",
+    "suite": "core-browser-real",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "activation browser expired and used tokens",
+    "suite": "core-browser-real",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "registration network failure retry retains form",
+    "suite": "core-browser-real",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "report browser no data",
+    "suite": "core-browser-real",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "forgot keyboard validation success non enumeration",
+    "suite": "core-browser-real",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "CSV browser preview confirm customers orders picker",
+    "suite": "core-browser-real",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "imported customer visible in Customers destination",
+    "suite": "core-browser-real",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "report real month filter seven KPI four charts top links",
+    "suite": "core-browser-real",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "real protected return retains customer query",
+    "suite": "core-browser-real",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "dashboard contact link real API",
+    "suite": "core-browser-real",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "viewport 1440 /register",
+    "suite": "core-browser-real",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "viewport 1440 /forgot-password",
+    "suite": "core-browser-real",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "viewport 1440 /activate?token=[REDACTED]",
+    "suite": "core-browser-real",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "viewport 1440 /customers/import",
+    "suite": "core-browser-real",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "viewport 1440 /report",
+    "suite": "core-browser-real",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "viewport 768 /register",
+    "suite": "core-browser-real",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "viewport 768 /forgot-password",
+    "suite": "core-browser-real",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "viewport 768 /activate?token=[REDACTED]",
+    "suite": "core-browser-real",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "viewport 768 /customers/import",
+    "suite": "core-browser-real",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "viewport 768 /report",
+    "suite": "core-browser-real",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "viewport 375 /register",
+    "suite": "core-browser-real",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "viewport 375 /forgot-password",
+    "suite": "core-browser-real",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "viewport 375 /activate?token=[REDACTED]",
+    "suite": "core-browser-real",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "viewport 375 /customers/import",
+    "suite": "core-browser-real",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "viewport 375 /report",
+    "suite": "core-browser-real",
+    "status": "FAIL",
+    "counted": true
+  },
+  {
+    "id": "viewport 320 /register",
+    "suite": "core-browser-real",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "viewport 320 /forgot-password",
+    "suite": "core-browser-real",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "viewport 320 /activate?token=[REDACTED]",
+    "suite": "core-browser-real",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "viewport 320 /customers/import",
+    "suite": "core-browser-real",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "viewport 320 /report",
+    "suite": "core-browser-real",
+    "status": "FAIL",
+    "counted": true
+  },
+  {
+    "id": "admin list filter and lock unlock real API",
+    "suite": "admin-browser-real",
+    "status": "PASS",
+    "counted": true
+  },
+  {
+    "id": "admin search real results",
+    "suite": "admin-browser-real",
+    "status": "FAIL",
+    "counted": true
+  }
+]

@@ -1,0 +1,51 @@
+ARTIFACTS: C:\Users\Admin\AppData\Local\Temp\crm_orders_test_mafrcrwi
+MariaDB: 10.4.32-MariaDB PHP: 8.2.12
+TAP version 13
+# Subtest: Orders UI with real PHP/MariaDB and CLI session fixture
+    # Subtest: seed list and full-filter totals come from real Orders SQL
+    ok 1 - seed list and full-filter totals come from real Orders SQL
+      ---
+      duration_ms: 291.0611
+      type: 'test'
+      ...
+    # Subtest: preselect and validate perform no writes; commit creates real order and converts Lead
+    ok 2 - preselect and validate perform no writes; commit creates real order and converts Lead
+      ---
+      duration_ms: 417.1099
+      type: 'test'
+      ...
+    # Subtest: edit loads and commits actual data, preserving generated code
+    ok 3 - edit loads and commits actual data, preserving generated code
+      ---
+      duration_ms: 394.3929
+      type: 'test'
+      ...
+    # Subtest: foreign customer and missing order are rejected using real data
+    ok 4 - foreign customer and missing order are rejected using real data
+      ---
+      duration_ms: 355.0062
+      type: 'test'
+      ...
+    # Subtest: delete Cancel is read-only; confirm removes real row and refreshes totals
+    ok 5 - delete Cancel is read-only; confirm removes real row and refreshes totals
+      ---
+      duration_ms: 446.1041
+      type: 'test'
+      ...
+    1..5
+ok 1 - Orders UI with real PHP/MariaDB and CLI session fixture
+  ---
+  duration_ms: 2421.4055
+  type: 'test'
+  ...
+1..1
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2661.1666
+Final user1 order count: 6
+Real-test artifacts: C:\Users\Admin\AppData\Local\Temp\crm_orders_test_mafrcrwi

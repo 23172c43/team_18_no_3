@@ -1,0 +1,24 @@
+ARTIFACTS: C:\Users\Admin\AppData\Local\Temp\crm_orders_test__yslw2bg
+MariaDB: 10.4.32-MariaDB PHP: 8.2.12
+test_01_seed_list_filters_and_totals (__main__.OrdersHTTP.test_01_seed_list_filters_and_totals) ... ok
+test_02_pagination_and_invalid_filters (__main__.OrdersHTTP.test_02_pagination_and_invalid_filters) ... ok
+test_03_detail_and_customer_picker (__main__.OrdersHTTP.test_03_detail_and_customer_picker) ... ok
+test_04_validate_never_writes (__main__.OrdersHTTP.test_04_validate_never_writes) ... ok
+test_05_all_payment_states_server_amount_and_conversion (__main__.OrdersHTTP.test_05_all_payment_states_server_amount_and_conversion) ... ok
+test_06_edit_code_and_conversion_history (__main__.OrdersHTTP.test_06_edit_code_and_conversion_history) ... ok
+test_07_delete_preserves_customer (__main__.OrdersHTTP.test_07_delete_preserves_customer) ... ok
+test_08_idor (__main__.OrdersHTTP.test_08_idor) ... ok
+test_09_permissions_and_methods (__main__.OrdersHTTP.test_09_permissions_and_methods) ... ok
+test_10_invalid_numeric_dates_text_and_missing_fields (__main__.OrdersHTTP.test_10_invalid_numeric_dates_text_and_missing_fields) ... ok
+test_11_injection_and_literal_like (__main__.OrdersHTTP.test_11_injection_and_literal_like) ... ok
+test_12_max_suffix_and_code_exhaustion (__main__.OrdersHTTP.test_12_max_suffix_and_code_exhaustion) ... ok
+test_13_rollback_insert_and_update (__main__.OrdersHTTP.test_13_rollback_insert_and_update) ... ok
+test_14_commit_rechecks_validate_ownership (__main__.OrdersHTTP.test_14_commit_rechecks_validate_ownership) ... ok
+test_15_actual_concurrency_empty_tenant_two_http_workers (__main__.OrdersHTTP.test_15_actual_concurrency_empty_tenant_two_http_workers) ... CONCURRENCY: observed 2 distinct LOCK WAIT transactions; two independent sessions/workers, codes DH000001/DH000002
+ok
+test_16_unique_collision_rolls_back_conversion (__main__.OrdersHTTP.test_16_unique_collision_rolls_back_conversion) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 9.000s
+
+OK

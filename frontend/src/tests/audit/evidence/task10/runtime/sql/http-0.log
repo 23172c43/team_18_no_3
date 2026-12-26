@@ -1,0 +1,16 @@
+[Sat Dec 26 21:23:10 2026] PHP 8.2.12 Development Server (http://127.0.0.1:64746) started
+[Sat Dec 26 21:23:10 2026] 127.0.0.1:64755 Accepted
+[Sat Dec 26 21:23:10 2026] 127.0.0.1:64755 [401]: GET /api/orders/index.php
+[Sat Dec 26 21:23:10 2026] 127.0.0.1:64755 Closing
+[Sat Dec 26 21:23:12 2026] 127.0.0.1:64861 Accepted
+[Sat Dec 26 21:23:12 2026] 127.0.0.1:64861 [404]: GET /api/orders/tests/fixture.php
+[Sat Dec 26 21:23:12 2026] 127.0.0.1:64861 Closing
+[Sat Dec 26 21:23:12 2026] 127.0.0.1:64862 Accepted
+[Sat Dec 26 21:23:12 2026] 127.0.0.1:64862 [404]: GET /api/user/tests/fixture.php
+[Sat Dec 26 21:23:12 2026] 127.0.0.1:64862 Closing
+[Sat Dec 26 21:23:12 2026] 127.0.0.1:64863 Accepted
+[Sat Dec 26 21:23:12 2026] 127.0.0.1:64863 [404]: GET /sql/tests/main_helpers_probe.php
+[Sat Dec 26 21:23:12 2026] 127.0.0.1:64863 Closing
+[Sat Dec 26 21:23:13 2026] 127.0.0.1:64877 Accepted
+[Sat Dec 26 21:23:13 2026] 127.0.0.1:64877 [500]: POST /api/user/profile.php
+[Sat Dec 26 21:23:13 2026] 127.0.0.1:64877 Closing

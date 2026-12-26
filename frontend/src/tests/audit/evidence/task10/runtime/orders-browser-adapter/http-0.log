@@ -1,0 +1,76 @@
+[Sat Dec 26 21:23:27 2026] PHP 8.2.12 Development Server (http://127.0.0.1:55374) started
+[Sat Dec 26 21:23:27 2026] 127.0.0.1:55384 Accepted
+[Sat Dec 26 21:23:27 2026] 127.0.0.1:55384 [401]: GET /api/orders/index.php
+[Sat Dec 26 21:23:27 2026] 127.0.0.1:55384 Closing
+[Sat Dec 26 21:23:29 2026] 127.0.0.1:49357 Accepted
+[Sat Dec 26 21:23:29 2026] 127.0.0.1:49357 [200]: GET /api/orders/index.php?customer=&product_name=&date_from=&date_to=&page=1&page_size=10&payment_status=1,2
+[Sat Dec 26 21:23:29 2026] 127.0.0.1:49357 Closing
+[Sat Dec 26 21:23:29 2026] 127.0.0.1:49359 Accepted
+[Sat Dec 26 21:23:29 2026] 127.0.0.1:49359 [200]: GET /api/orders/index.php
+[Sat Dec 26 21:23:29 2026] 127.0.0.1:49359 Closing
+[Sat Dec 26 21:23:29 2026] 127.0.0.1:51623 Accepted
+[Sat Dec 26 21:23:29 2026] 127.0.0.1:51623 [200]: GET /api/orders/index.php?customer=&page=1&page_size=10&mode=customers
+[Sat Dec 26 21:23:29 2026] 127.0.0.1:51623 Closing
+[Sat Dec 26 21:23:29 2026] 127.0.0.1:51625 Accepted
+[Sat Dec 26 21:23:29 2026] 127.0.0.1:51625 [200]: POST /api/orders/save.php
+[Sat Dec 26 21:23:29 2026] 127.0.0.1:51625 Closing
+[Sat Dec 26 21:23:29 2026] 127.0.0.1:51627 Accepted
+[Sat Dec 26 21:23:29 2026] 127.0.0.1:51627 [200]: GET /api/orders/index.php
+[Sat Dec 26 21:23:29 2026] 127.0.0.1:51627 Closing
+[Sat Dec 26 21:23:29 2026] 127.0.0.1:51629 Accepted
+[Sat Dec 26 21:23:29 2026] 127.0.0.1:51629 [200]: GET /api/orders/index.php?mode=customers&customer=KH00004
+[Sat Dec 26 21:23:29 2026] 127.0.0.1:51629 Closing
+[Sat Dec 26 21:23:29 2026] 127.0.0.1:51631 Accepted
+[Sat Dec 26 21:23:29 2026] 127.0.0.1:51631 [200]: POST /api/orders/save.php
+[Sat Dec 26 21:23:29 2026] 127.0.0.1:51631 Closing
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:51633 Accepted
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:51633 [200]: GET /api/orders/index.php?product_name=Browser%20E2E
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:51633 Closing
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:51635 Accepted
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:51635 [200]: GET /api/orders/index.php
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:51635 Closing
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:51637 Accepted
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:51637 [200]: GET /api/orders/index.php?mode=customers&customer=KH00004
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:51637 Closing
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:58715 Accepted
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:58715 [200]: GET /api/orders/index.php?id=9
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:58715 Closing
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:58716 Accepted
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:58716 [200]: GET /api/orders/index.php?customer=&page=1&page_size=10&mode=customers
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:58716 Closing
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:58719 Accepted
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:58719 [200]: POST /api/orders/save.php
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:58719 Closing
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:58721 Accepted
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:58721 [200]: POST /api/orders/save.php
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:58721 Closing
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:58723 Accepted
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:58723 [200]: GET /api/orders/index.php?id=9
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:58723 Closing
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:63306 Accepted
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:63306 [200]: GET /api/orders/index.php?customer=&page=1&page_size=10&mode=customers
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:63306 Closing
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:50836 Accepted
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:50836 [404]: GET /api/orders/index.php?id=999999
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:50836 Closing
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:50837 Accepted
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:50837 [200]: GET /api/orders/index.php?customer=&page=1&page_size=10&mode=customers
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:50837 Closing
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:51881 Accepted
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:51881 [200]: GET /api/orders/index.php?customer=&product_name=Browser+E2E&date_from=&date_to=&page=1&page_size=10&payment_status=
+[Sat Dec 26 21:23:30 2026] 127.0.0.1:51881 Closing
+[Sat Dec 26 21:23:31 2026] 127.0.0.1:51883 Accepted
+[Sat Dec 26 21:23:31 2026] 127.0.0.1:51883 [200]: GET /api/orders/index.php
+[Sat Dec 26 21:23:31 2026] 127.0.0.1:51883 Closing
+[Sat Dec 26 21:23:31 2026] 127.0.0.1:51885 Accepted
+[Sat Dec 26 21:23:31 2026] 127.0.0.1:51885 [200]: POST /api/orders/delete.php
+[Sat Dec 26 21:23:31 2026] 127.0.0.1:51885 Closing
+[Sat Dec 26 21:23:31 2026] 127.0.0.1:51887 Accepted
+[Sat Dec 26 21:23:31 2026] 127.0.0.1:51887 [200]: GET /api/orders/index.php?customer=&product_name=Browser+E2E&date_from=&date_to=&page=1&page_size=10&payment_status=
+[Sat Dec 26 21:23:31 2026] 127.0.0.1:51887 Closing
+[Sat Dec 26 21:23:31 2026] 127.0.0.1:51889 Accepted
+[Sat Dec 26 21:23:31 2026] 127.0.0.1:51889 [200]: GET /api/orders/index.php
+[Sat Dec 26 21:23:31 2026] 127.0.0.1:51889 Closing
+[Sat Dec 26 21:23:31 2026] 127.0.0.1:51891 Accepted
+[Sat Dec 26 21:23:31 2026] 127.0.0.1:51891 [200]: GET /api/orders/index.php?mode=customers&customer=KH00004
+[Sat Dec 26 21:23:31 2026] 127.0.0.1:51891 Closing

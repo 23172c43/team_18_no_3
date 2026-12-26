@@ -1,0 +1,421 @@
+[Sat Dec 26 21:22:36 2026] PHP 8.2.12 Development Server (http://127.0.0.1:49729) started
+[Sat Dec 26 21:22:36 2026] 127.0.0.1:49739 Accepted
+[Sat Dec 26 21:22:36 2026] 127.0.0.1:49739 [401]: GET /api/orders/index.php
+[Sat Dec 26 21:22:36 2026] 127.0.0.1:49739 Closing
+[Sat Dec 26 21:22:37 2026] 127.0.0.1:49748 Accepted
+[Sat Dec 26 21:22:37 2026] 127.0.0.1:49748 [200]: GET /api/orders/index.php
+[Sat Dec 26 21:22:37 2026] 127.0.0.1:49748 Closing
+[Sat Dec 26 21:22:37 2026] 127.0.0.1:49750 Accepted
+[Sat Dec 26 21:22:37 2026] 127.0.0.1:49750 [200]: GET /api/orders/index.php?payment_status=1,2
+[Sat Dec 26 21:22:37 2026] 127.0.0.1:49750 Closing
+[Sat Dec 26 21:22:37 2026] 127.0.0.1:49752 Accepted
+[Sat Dec 26 21:22:37 2026] 127.0.0.1:49752 [200]: GET /api/orders/index.php?payment_status%5B%5D=1&payment_status%5B%5D=2
+[Sat Dec 26 21:22:37 2026] 127.0.0.1:49752 Closing
+[Sat Dec 26 21:22:37 2026] 127.0.0.1:49754 Accepted
+[Sat Dec 26 21:22:37 2026] 127.0.0.1:49754 [200]: GET /api/orders/index.php?customer=KH00002
+[Sat Dec 26 21:22:37 2026] 127.0.0.1:49754 Closing
+[Sat Dec 26 21:22:37 2026] 127.0.0.1:49757 Accepted
+[Sat Dec 26 21:22:37 2026] 127.0.0.1:49757 [200]: GET /api/orders/index.php?date_from=2026-11-01&date_to=2026-11-01
+[Sat Dec 26 21:22:37 2026] 127.0.0.1:49757 Closing
+[Sat Dec 26 21:22:37 2026] 127.0.0.1:49759 Accepted
+[Sat Dec 26 21:22:37 2026] 127.0.0.1:49759 [200]: GET /api/orders/index.php?product_name=missing
+[Sat Dec 26 21:22:37 2026] 127.0.0.1:49759 Closing
+[Sat Dec 26 21:22:37 2026] 127.0.0.1:49761 Accepted
+[Sat Dec 26 21:22:37 2026] 127.0.0.1:49761 [200]: GET /api/orders/index.php?user_id=1
+[Sat Dec 26 21:22:37 2026] 127.0.0.1:49761 Closing
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49770 Accepted
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49770 [200]: GET /api/orders/index.php?product_name=Paging&page=2
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49770 Closing
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49772 Accepted
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49772 [200]: GET /api/orders/index.php?product_name=Paging&page_size=20
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49772 Closing
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49774 Accepted
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49774 [200]: GET /api/orders/index.php?product_name=Paging&page=999
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49774 Closing
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49776 Accepted
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49776 [422]: GET /api/orders/index.php?page=0
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49776 Closing
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49778 Accepted
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49778 [422]: GET /api/orders/index.php?page=1.5
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49778 Closing
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49780 Accepted
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49780 [422]: GET /api/orders/index.php?page=9999999999999999999999
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49780 Closing
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49782 Accepted
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49782 [422]: GET /api/orders/index.php?page_size=11
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49782 Closing
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49784 Accepted
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49784 [422]: GET /api/orders/index.php?payment_status=0
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49784 Closing
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49786 Accepted
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49786 [422]: GET /api/orders/index.php?payment_status=1,2,3,4,5
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49786 Closing
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49788 Accepted
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49788 [422]: GET /api/orders/index.php?payment_status[x][]=1
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49788 Closing
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49790 Accepted
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49790 [422]: GET /api/orders/index.php?date_from=2026-02-30
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49790 Closing
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49792 Accepted
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49792 [422]: GET /api/orders/index.php?date_from[]=x
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49792 Closing
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49794 Accepted
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49794 [422]: GET /api/orders/index.php?date_from=2026-02-01&date_to=2026-01-01
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49794 Closing
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49797 Accepted
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49797 [422]: GET /api/orders/index.php?customer[]=x
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49797 Closing
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49799 Accepted
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49799 [422]: GET /api/orders/index.php?mode=bad
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49799 Closing
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49801 Accepted
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49801 [422]: GET /api/orders/index.php?id=1e2
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49801 Closing
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49809 Accepted
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49809 [200]: GET /api/orders/index.php?id=1
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49809 Closing
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49811 Accepted
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49811 [200]: GET /api/orders/index.php?mode=customers
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49811 Closing
+[Sat Dec 26 21:22:38 2026] 127.0.0.1:49814 Accepted
+[Sat Dec 26 21:22:39 2026] 127.0.0.1:49814 [200]: GET /api/orders/index.php?mode=customers&customer=KH00004
+[Sat Dec 26 21:22:39 2026] 127.0.0.1:49814 Closing
+[Sat Dec 26 21:22:39 2026] 127.0.0.1:49822 Accepted
+[Sat Dec 26 21:22:39 2026] 127.0.0.1:49822 [200]: POST /api/orders/save.php
+[Sat Dec 26 21:22:39 2026] 127.0.0.1:49822 Closing
+[Sat Dec 26 21:22:39 2026] 127.0.0.1:49832 Accepted
+[Sat Dec 26 21:22:39 2026] 127.0.0.1:49832 [200]: POST /api/orders/save.php
+[Sat Dec 26 21:22:39 2026] 127.0.0.1:49832 Closing
+[Sat Dec 26 21:22:39 2026] 127.0.0.1:49835 Accepted
+[Sat Dec 26 21:22:39 2026] 127.0.0.1:49835 [200]: POST /api/orders/save.php
+[Sat Dec 26 21:22:39 2026] 127.0.0.1:49835 Closing
+[Sat Dec 26 21:22:39 2026] 127.0.0.1:49838 Accepted
+[Sat Dec 26 21:22:39 2026] 127.0.0.1:49838 [200]: POST /api/orders/save.php
+[Sat Dec 26 21:22:39 2026] 127.0.0.1:49838 Closing
+[Sat Dec 26 21:22:39 2026] 127.0.0.1:49841 Accepted
+[Sat Dec 26 21:22:39 2026] 127.0.0.1:49841 [200]: POST /api/orders/save.php
+[Sat Dec 26 21:22:39 2026] 127.0.0.1:49841 Closing
+[Sat Dec 26 21:22:39 2026] 127.0.0.1:49846 Accepted
+[Sat Dec 26 21:22:39 2026] 127.0.0.1:49846 [200]: POST /api/orders/save.php
+[Sat Dec 26 21:22:39 2026] 127.0.0.1:49846 Closing
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49855 Accepted
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49855 [200]: POST /api/orders/save.php
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49855 Closing
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49859 Accepted
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49859 [200]: POST /api/orders/save.php
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49859 Closing
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49863 Accepted
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49863 [200]: POST /api/orders/save.php
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49863 Closing
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49871 Accepted
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49871 [200]: POST /api/orders/delete.php
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49871 Closing
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49874 Accepted
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49874 [404]: POST /api/orders/delete.php
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49874 Closing
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49876 Accepted
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49876 [422]: POST /api/orders/delete.php
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49876 Closing
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49878 Accepted
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49878 [422]: POST /api/orders/delete.php
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49878 Closing
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49880 Accepted
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49880 [422]: POST /api/orders/delete.php
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49880 Closing
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49882 Accepted
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49882 [422]: POST /api/orders/delete.php
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49882 Closing
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49884 Accepted
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49884 [422]: POST /api/orders/delete.php
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49884 Closing
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49886 Accepted
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49886 [422]: POST /api/orders/delete.php
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49886 Closing
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49888 Accepted
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49888 [422]: POST /api/orders/delete.php
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49888 Closing
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49890 Accepted
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49890 [422]: POST /api/orders/delete.php
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49890 Closing
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49892 Accepted
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49892 [422]: POST /api/orders/delete.php
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49892 Closing
+[Sat Dec 26 21:22:40 2026] 127.0.0.1:49900 Accepted
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49900 [404]: GET /api/orders/index.php?id=7
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49900 Closing
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49902 Accepted
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49902 [404]: POST /api/orders/save.php
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49902 Closing
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49904 Accepted
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49904 [404]: POST /api/orders/save.php
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49904 Closing
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49906 Accepted
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49906 [404]: POST /api/orders/delete.php
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49906 Closing
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49908 Accepted
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49908 [404]: GET /api/orders/index.php?id=999999
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49908 Closing
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49912 Accepted
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49912 [404]: POST /api/orders/save.php
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49912 Closing
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49914 Accepted
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49914 [404]: POST /api/orders/save.php
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49914 Closing
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49916 Accepted
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49916 [404]: POST /api/orders/delete.php
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49916 Closing
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49918 Accepted
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49918 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49918 Closing
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49920 Accepted
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49920 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49920 Closing
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49931 Accepted
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49931 [401]: GET /api/orders/index.php
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49931 Closing
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49932 Accepted
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49932 [403]: GET /api/orders/index.php
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49932 Closing
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49934 Accepted
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49934 [401]: GET /api/orders/index.php
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49934 Closing
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49936 Accepted
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49936 [401]: GET /api/orders/index.php
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49936 Closing
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49940 Accepted
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49940 [401]: POST /api/orders/save.php
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49940 Closing
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49941 Accepted
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49941 [403]: POST /api/orders/save.php
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49941 Closing
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49943 Accepted
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49943 [401]: POST /api/orders/save.php
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49943 Closing
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49945 Accepted
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49945 [401]: POST /api/orders/save.php
+[Sat Dec 26 21:22:41 2026] 127.0.0.1:49945 Closing
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49950 Accepted
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49950 [401]: POST /api/orders/delete.php
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49950 Closing
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49951 Accepted
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49951 [403]: POST /api/orders/delete.php
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49951 Closing
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49953 Accepted
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49953 [401]: POST /api/orders/delete.php
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49953 Closing
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49955 Accepted
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49955 [401]: POST /api/orders/delete.php
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49955 Closing
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49957 Accepted
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49957 [405]: POST /api/orders/index.php
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49957 Closing
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49958 Accepted
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49958 [405]: GET /api/orders/save.php
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49958 Closing
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49959 Accepted
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49959 [405]: GET /api/orders/delete.php
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49959 Closing
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49966 Accepted
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49966 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49966 Closing
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49968 Accepted
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49968 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49968 Closing
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49970 Accepted
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49970 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49970 Closing
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49973 Accepted
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49973 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49973 Closing
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49975 Accepted
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49975 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49975 Closing
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49977 Accepted
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49977 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49977 Closing
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49979 Accepted
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49979 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49979 Closing
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49981 Accepted
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49981 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49981 Closing
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49984 Accepted
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49984 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49984 Closing
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49986 Accepted
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49986 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49986 Closing
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49988 Accepted
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49988 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49988 Closing
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49990 Accepted
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49990 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49990 Closing
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49992 Accepted
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49992 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49992 Closing
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49994 Accepted
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49994 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49994 Closing
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49996 Accepted
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49996 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49996 Closing
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49998 Accepted
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49998 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:49998 Closing
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:50061 Accepted
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:50061 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:50061 Closing
+[Sat Dec 26 21:22:42 2026] 127.0.0.1:50063 Accepted
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50063 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50063 Closing
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50065 Accepted
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50065 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50065 Closing
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50067 Accepted
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50067 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50067 Closing
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50070 Accepted
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50070 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50070 Closing
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50072 Accepted
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50072 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50072 Closing
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50074 Accepted
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50074 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50074 Closing
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50076 Accepted
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50076 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50076 Closing
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50078 Accepted
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50078 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50078 Closing
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50080 Accepted
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50080 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50080 Closing
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50082 Accepted
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50082 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50082 Closing
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50084 Accepted
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50084 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50084 Closing
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50086 Accepted
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50086 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50086 Closing
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50088 Accepted
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50088 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50088 Closing
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50090 Accepted
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50090 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50090 Closing
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50092 Accepted
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50092 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50092 Closing
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50094 Accepted
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50094 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50094 Closing
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50096 Accepted
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50096 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50096 Closing
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50098 Accepted
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50098 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50098 Closing
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50101 Accepted
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50101 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50101 Closing
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50103 Accepted
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50103 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50103 Closing
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50105 Accepted
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50105 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50105 Closing
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50107 Accepted
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50107 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50107 Closing
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50109 Accepted
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50109 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50109 Closing
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50111 Accepted
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50111 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50111 Closing
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50113 Accepted
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50113 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50113 Closing
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50115 Accepted
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50115 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50115 Closing
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50117 Accepted
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50117 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50117 Closing
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50120 Accepted
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50120 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50120 Closing
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50122 Accepted
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50122 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50122 Closing
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50124 Accepted
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50124 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50124 Closing
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50126 Accepted
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50126 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50126 Closing
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50128 Accepted
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50128 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50128 Closing
+[Sat Dec 26 21:22:43 2026] 127.0.0.1:50131 Accepted
+[Sat Dec 26 21:22:44 2026] 127.0.0.1:50131 [200]: POST /api/orders/save.php
+[Sat Dec 26 21:22:44 2026] 127.0.0.1:50131 Closing
+[Sat Dec 26 21:22:44 2026] 127.0.0.1:50139 Accepted
+[Sat Dec 26 21:22:44 2026] 127.0.0.1:50139 [200]: GET /api/orders/index.php?customer=%27%20OR%201%3D1%20--
+[Sat Dec 26 21:22:44 2026] 127.0.0.1:50139 Closing
+[Sat Dec 26 21:22:44 2026] 127.0.0.1:50141 Accepted
+[Sat Dec 26 21:22:44 2026] 127.0.0.1:50141 [422]: GET /api/orders/index.php?id=1%20OR%201%3D1
+[Sat Dec 26 21:22:44 2026] 127.0.0.1:50141 Closing
+[Sat Dec 26 21:22:44 2026] 127.0.0.1:50143 Accepted
+[Sat Dec 26 21:22:44 2026] 127.0.0.1:50143 [422]: GET /api/orders/index.php?payment_status=1%29%20OR%201%3D1
+[Sat Dec 26 21:22:44 2026] 127.0.0.1:50143 Closing
+[Sat Dec 26 21:22:44 2026] 127.0.0.1:50145 Accepted
+[Sat Dec 26 21:22:44 2026] 127.0.0.1:50145 [200]: POST /api/orders/save.php
+[Sat Dec 26 21:22:44 2026] 127.0.0.1:50145 Closing
+[Sat Dec 26 21:22:44 2026] 127.0.0.1:50147 Accepted
+[Sat Dec 26 21:22:44 2026] 127.0.0.1:50147 [200]: GET /api/orders/index.php?product_name=x%27%29%3B%20DROP%20TABLE%20orders%3B%20--
+[Sat Dec 26 21:22:44 2026] 127.0.0.1:50147 Closing
+[Sat Dec 26 21:22:44 2026] 127.0.0.1:50149 Accepted
+[Sat Dec 26 21:22:44 2026] 127.0.0.1:50149 [200]: GET /api/orders/index.php?product_name=%25
+[Sat Dec 26 21:22:44 2026] 127.0.0.1:50149 Closing
+[Sat Dec 26 21:22:44 2026] 127.0.0.1:50159 Accepted
+[Sat Dec 26 21:22:44 2026] 127.0.0.1:50159 [200]: POST /api/orders/save.php
+[Sat Dec 26 21:22:44 2026] 127.0.0.1:50159 Closing
+[Sat Dec 26 21:22:44 2026] 127.0.0.1:50161 Accepted
+[Sat Dec 26 21:22:44 2026] 127.0.0.1:50161 [200]: POST /api/orders/save.php
+[Sat Dec 26 21:22:44 2026] 127.0.0.1:50161 Closing
+[Sat Dec 26 21:22:44 2026] 127.0.0.1:50165 Accepted
+[Sat Dec 26 21:22:44 2026] 127.0.0.1:50165 [400]: POST /api/orders/save.php
+[Sat Dec 26 21:22:44 2026] 127.0.0.1:50165 Closing
+[Sat Dec 26 21:22:45 2026] 127.0.0.1:50175 Accepted
+[Sat Dec 26 21:22:45 2026] [orders/save] SQLSTATE[45000]: <<Unknown error>>: 1644 injected internal failure
+[Sat Dec 26 21:22:45 2026] 127.0.0.1:50175 [500]: POST /api/orders/save.php
+[Sat Dec 26 21:22:45 2026] 127.0.0.1:50175 Closing
+[Sat Dec 26 21:22:45 2026] 127.0.0.1:50182 Accepted
+[Sat Dec 26 21:22:45 2026] [orders/save] SQLSTATE[45000]: <<Unknown error>>: 1644 injected update failure
+[Sat Dec 26 21:22:45 2026] 127.0.0.1:50182 [500]: POST /api/orders/save.php
+[Sat Dec 26 21:22:45 2026] 127.0.0.1:50182 Closing
+[Sat Dec 26 21:22:45 2026] 127.0.0.1:50192 Accepted
+[Sat Dec 26 21:22:45 2026] 127.0.0.1:50192 [200]: POST /api/orders/save.php
+[Sat Dec 26 21:22:45 2026] 127.0.0.1:50192 Closing
+[Sat Dec 26 21:22:45 2026] 127.0.0.1:50195 Accepted
+[Sat Dec 26 21:22:45 2026] 127.0.0.1:50195 [422]: POST /api/orders/save.php
+[Sat Dec 26 21:22:45 2026] 127.0.0.1:50195 Closing
+[Sat Dec 26 21:22:45 2026] 127.0.0.1:50198 Accepted
+[Sat Dec 26 21:22:45 2026] 127.0.0.1:50198 [200]: POST /api/orders/save.php
+[Sat Dec 26 21:22:45 2026] 127.0.0.1:50198 Closing
+[Sat Dec 26 21:22:45 2026] 127.0.0.1:50204 Accepted
+[Sat Dec 26 21:22:45 2026] 127.0.0.1:50204 [404]: POST /api/orders/save.php
+[Sat Dec 26 21:22:45 2026] 127.0.0.1:50204 Closing
+[Sat Dec 26 21:22:46 2026] 127.0.0.1:50222 Accepted
+[Sat Dec 26 21:22:46 2026] 127.0.0.1:50222 [200]: POST /api/orders/save.php
+[Sat Dec 26 21:22:46 2026] 127.0.0.1:50222 Closing
+[Sat Dec 26 21:22:46 2026] 127.0.0.1:50238 Accepted
+[Sat Dec 26 21:22:46 2026] [orders/save] SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '1-DH000001' for key 'uq_orders_code'
+[Sat Dec 26 21:22:46 2026] 127.0.0.1:50238 [500]: POST /api/orders/save.php
+[Sat Dec 26 21:22:46 2026] 127.0.0.1:50238 Closing

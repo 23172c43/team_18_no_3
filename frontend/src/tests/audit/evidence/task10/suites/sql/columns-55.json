@@ -1,0 +1,442 @@
+[
+  {
+    "table": "admins",
+    "column": "id",
+    "type": "int(10)",
+    "nullable": "NO",
+    "default": null,
+    "extra": "auto_increment"
+  },
+  {
+    "table": "admins",
+    "column": "login_id",
+    "type": "varchar(20)",
+    "nullable": "NO",
+    "default": null,
+    "extra": ""
+  },
+  {
+    "table": "admins",
+    "column": "password",
+    "type": "varchar(64)",
+    "nullable": "NO",
+    "default": null,
+    "extra": ""
+  },
+  {
+    "table": "admins",
+    "column": "actived_flag",
+    "type": "int(1)",
+    "nullable": "NO",
+    "default": "1",
+    "extra": ""
+  },
+  {
+    "table": "admins",
+    "column": "reset_password_token",
+    "type": "varchar(100)",
+    "nullable": "YES",
+    "default": "NULL",
+    "extra": ""
+  },
+  {
+    "table": "admins",
+    "column": "updated",
+    "type": "datetime",
+    "nullable": "NO",
+    "default": "current_timestamp()",
+    "extra": "on update current_timestamp()"
+  },
+  {
+    "table": "admins",
+    "column": "created",
+    "type": "datetime",
+    "nullable": "NO",
+    "default": "current_timestamp()",
+    "extra": ""
+  },
+  {
+    "table": "customers",
+    "column": "id",
+    "type": "int(10)",
+    "nullable": "NO",
+    "default": null,
+    "extra": "auto_increment"
+  },
+  {
+    "table": "customers",
+    "column": "user_id",
+    "type": "int(10)",
+    "nullable": "NO",
+    "default": null,
+    "extra": ""
+  },
+  {
+    "table": "customers",
+    "column": "code",
+    "type": "varchar(20)",
+    "nullable": "NO",
+    "default": null,
+    "extra": ""
+  },
+  {
+    "table": "customers",
+    "column": "name",
+    "type": "varchar(100)",
+    "nullable": "NO",
+    "default": null,
+    "extra": ""
+  },
+  {
+    "table": "customers",
+    "column": "customer_type",
+    "type": "int(1)",
+    "nullable": "NO",
+    "default": "1",
+    "extra": ""
+  },
+  {
+    "table": "customers",
+    "column": "email",
+    "type": "varchar(100)",
+    "nullable": "YES",
+    "default": "NULL",
+    "extra": ""
+  },
+  {
+    "table": "customers",
+    "column": "phone",
+    "type": "varchar(11)",
+    "nullable": "YES",
+    "default": "NULL",
+    "extra": ""
+  },
+  {
+    "table": "customers",
+    "column": "facebook_url",
+    "type": "varchar(255)",
+    "nullable": "YES",
+    "default": "NULL",
+    "extra": ""
+  },
+  {
+    "table": "customers",
+    "column": "note",
+    "type": "text",
+    "nullable": "YES",
+    "default": "NULL",
+    "extra": ""
+  },
+  {
+    "table": "customers",
+    "column": "next_contact_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "default": "NULL",
+    "extra": ""
+  },
+  {
+    "table": "customers",
+    "column": "converted_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "default": "NULL",
+    "extra": ""
+  },
+  {
+    "table": "customers",
+    "column": "updated",
+    "type": "datetime",
+    "nullable": "NO",
+    "default": "current_timestamp()",
+    "extra": "on update current_timestamp()"
+  },
+  {
+    "table": "customers",
+    "column": "created",
+    "type": "datetime",
+    "nullable": "NO",
+    "default": "current_timestamp()",
+    "extra": ""
+  },
+  {
+    "table": "customer_activities",
+    "column": "id",
+    "type": "int(10)",
+    "nullable": "NO",
+    "default": null,
+    "extra": "auto_increment"
+  },
+  {
+    "table": "customer_activities",
+    "column": "user_id",
+    "type": "int(10)",
+    "nullable": "NO",
+    "default": null,
+    "extra": ""
+  },
+  {
+    "table": "customer_activities",
+    "column": "customer_id",
+    "type": "int(10)",
+    "nullable": "NO",
+    "default": null,
+    "extra": ""
+  },
+  {
+    "table": "customer_activities",
+    "column": "activity_type",
+    "type": "int(1)",
+    "nullable": "NO",
+    "default": null,
+    "extra": ""
+  },
+  {
+    "table": "customer_activities",
+    "column": "activity_at",
+    "type": "datetime",
+    "nullable": "NO",
+    "default": null,
+    "extra": ""
+  },
+  {
+    "table": "customer_activities",
+    "column": "content",
+    "type": "varchar(1000)",
+    "nullable": "NO",
+    "default": null,
+    "extra": ""
+  },
+  {
+    "table": "customer_activities",
+    "column": "next_contact_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "default": "NULL",
+    "extra": ""
+  },
+  {
+    "table": "customer_activities",
+    "column": "created",
+    "type": "datetime",
+    "nullable": "NO",
+    "default": "current_timestamp()",
+    "extra": ""
+  },
+  {
+    "table": "orders",
+    "column": "id",
+    "type": "int(10)",
+    "nullable": "NO",
+    "default": null,
+    "extra": "auto_increment"
+  },
+  {
+    "table": "orders",
+    "column": "user_id",
+    "type": "int(10)",
+    "nullable": "NO",
+    "default": null,
+    "extra": ""
+  },
+  {
+    "table": "orders",
+    "column": "customer_id",
+    "type": "int(10)",
+    "nullable": "NO",
+    "default": null,
+    "extra": ""
+  },
+  {
+    "table": "orders",
+    "column": "order_code",
+    "type": "varchar(20)",
+    "nullable": "NO",
+    "default": null,
+    "extra": ""
+  },
+  {
+    "table": "orders",
+    "column": "order_date",
+    "type": "date",
+    "nullable": "NO",
+    "default": null,
+    "extra": ""
+  },
+  {
+    "table": "orders",
+    "column": "product_name",
+    "type": "varchar(200)",
+    "nullable": "NO",
+    "default": null,
+    "extra": ""
+  },
+  {
+    "table": "orders",
+    "column": "quantity",
+    "type": "int(6)",
+    "nullable": "NO",
+    "default": null,
+    "extra": ""
+  },
+  {
+    "table": "orders",
+    "column": "unit_price",
+    "type": "decimal(12,0)",
+    "nullable": "NO",
+    "default": null,
+    "extra": ""
+  },
+  {
+    "table": "orders",
+    "column": "total_amount",
+    "type": "decimal(15,0)",
+    "nullable": "NO",
+    "default": null,
+    "extra": ""
+  },
+  {
+    "table": "orders",
+    "column": "payment_status",
+    "type": "int(1)",
+    "nullable": "NO",
+    "default": "1",
+    "extra": ""
+  },
+  {
+    "table": "orders",
+    "column": "paid_amount",
+    "type": "decimal(15,0)",
+    "nullable": "NO",
+    "default": "0",
+    "extra": ""
+  },
+  {
+    "table": "orders",
+    "column": "note",
+    "type": "text",
+    "nullable": "YES",
+    "default": "NULL",
+    "extra": ""
+  },
+  {
+    "table": "orders",
+    "column": "updated",
+    "type": "datetime",
+    "nullable": "NO",
+    "default": "current_timestamp()",
+    "extra": "on update current_timestamp()"
+  },
+  {
+    "table": "orders",
+    "column": "created",
+    "type": "datetime",
+    "nullable": "NO",
+    "default": "current_timestamp()",
+    "extra": ""
+  },
+  {
+    "table": "users",
+    "column": "id",
+    "type": "int(10)",
+    "nullable": "NO",
+    "default": null,
+    "extra": "auto_increment"
+  },
+  {
+    "table": "users",
+    "column": "email",
+    "type": "varchar(100)",
+    "nullable": "NO",
+    "default": null,
+    "extra": ""
+  },
+  {
+    "table": "users",
+    "column": "password",
+    "type": "varchar(255)",
+    "nullable": "NO",
+    "default": null,
+    "extra": ""
+  },
+  {
+    "table": "users",
+    "column": "name",
+    "type": "varchar(50)",
+    "nullable": "NO",
+    "default": null,
+    "extra": ""
+  },
+  {
+    "table": "users",
+    "column": "avatar",
+    "type": "varchar(250)",
+    "nullable": "NO",
+    "default": "''",
+    "extra": ""
+  },
+  {
+    "table": "users",
+    "column": "status",
+    "type": "int(1)",
+    "nullable": "NO",
+    "default": "0",
+    "extra": ""
+  },
+  {
+    "table": "users",
+    "column": "activation_token",
+    "type": "varchar(64)",
+    "nullable": "YES",
+    "default": "NULL",
+    "extra": ""
+  },
+  {
+    "table": "users",
+    "column": "token_expired",
+    "type": "datetime",
+    "nullable": "YES",
+    "default": "NULL",
+    "extra": ""
+  },
+  {
+    "table": "users",
+    "column": "last_login",
+    "type": "datetime",
+    "nullable": "YES",
+    "default": "NULL",
+    "extra": ""
+  },
+  {
+    "table": "users",
+    "column": "reset_requested",
+    "type": "int(1)",
+    "nullable": "NO",
+    "default": "0",
+    "extra": ""
+  },
+  {
+    "table": "users",
+    "column": "reset_requested_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "default": "NULL",
+    "extra": ""
+  },
+  {
+    "table": "users",
+    "column": "updated",
+    "type": "datetime",
+    "nullable": "NO",
+    "default": "current_timestamp()",
+    "extra": "on update current_timestamp()"
+  },
+  {
+    "table": "users",
+    "column": "created",
+    "type": "datetime",
+    "nullable": "NO",
+    "default": "current_timestamp()",
+    "extra": ""
+  }
+]

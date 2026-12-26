@@ -1,0 +1,18 @@
+vite v6.4.6 building for production...
+
+(!) outDir C:\Users\Admin\AppData\Local\Temp\crm_task10_1lka995q\dist is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+transforming...
+✓ 126 modules transformed.
+rendering chunks...
+computing gzip size...
+C:/Users/Admin/AppData/Local/Temp/crm_task10_1lka995q/dist/index.html                   0.44 kB │ gzip:   0.31 kB
+C:/Users/Admin/AppData/Local/Temp/crm_task10_1lka995q/dist/assets/index-CCKRufxn.css   11.15 kB │ gzip:   2.82 kB
+C:/Users/Admin/AppData/Local/Temp/crm_task10_1lka995q/dist/assets/index-Crj4kW9r.js   515.34 kB │ gzip: 168.03 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 901ms

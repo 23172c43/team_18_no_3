@@ -1,0 +1,144 @@
+TAP version 13
+# Subtest: Orders client uses existing axios configuration and unwrapped envelopes
+    # Subtest: list preserves filters, CSV statuses and abort signal; excludes tenant input
+    ok 1 - list preserves filters, CSV statuses and abort signal; excludes tenant input
+      ---
+      duration_ms: 1.9933
+      type: 'test'
+      ...
+    # Subtest: detail and customer picker use the existing endpoint modes
+    ok 2 - detail and customer picker use the existing endpoint modes
+      ---
+      duration_ms: 0.5584
+      type: 'test'
+      ...
+    # Subtest: validate and commit force the phase and serialize only editable fields
+    ok 3 - validate and commit force the phase and serialize only editable fields
+      ---
+      duration_ms: 0.5763
+      type: 'test'
+      ...
+    # Subtest: delete sends only id
+    ok 4 - delete sends only id
+      ---
+      duration_ms: 0.2097
+      type: 'test'
+      ...
+    # Subtest: 422 errors retain field errors through the shared interceptor
+    ok 5 - 422 errors retain field errors through the shared interceptor
+      ---
+      duration_ms: 0.7128
+      type: 'test'
+      ...
+    1..5
+ok 1 - Orders client uses existing axios configuration and unwrapped envelopes
+  ---
+  duration_ms: 4.924
+  type: 'test'
+  ...
+# Subtest: Profile API uses shared Axios contract
+    # Subtest: GET keeps credentials/signal and unwraps one envelope
+    ok 1 - GET keeps credentials/signal and unwraps one envelope
+      ---
+      duration_ms: 1.7312
+      type: 'test'
+      ...
+    # Subtest: object becomes FormData with optional avatar and no caller identity/email
+    ok 2 - object becomes FormData with optional avatar and no caller identity/email
+      ---
+      duration_ms: 1.302
+      type: 'test'
+      ...
+    # Subtest: an existing FormData remains intact
+    ok 3 - an existing FormData remains intact
+      ---
+      duration_ms: 0.2252
+      type: 'test'
+      ...
+    # Subtest: Registration validate/commit and activation coexist with Profile exports
+    ok 4 - Registration validate/commit and activation coexist with Profile exports
+      ---
+      duration_ms: 0.8129
+      type: 'test'
+      ...
+    # Subtest: password request includes only three editable fields
+    ok 5 - password request includes only three editable fields
+      ---
+      duration_ms: 0.2532
+      type: 'test'
+      ...
+    # Subtest: 422/401/403/500 preserve status/field errors; only 401 signals expired session
+    ok 6 - 422/401/403/500 preserve status/field errors; only 401 signals expired session
+      ---
+      duration_ms: 1.5736
+      type: 'test'
+      ...
+    1..6
+ok 2 - Profile API uses shared Axios contract
+  ---
+  duration_ms: 7.0912
+  type: 'test'
+  ...
+# Subtest: VND accepts DECIMAL strings, zero and large exact amounts; rejects missing and nonfinite data
+ok 3 - VND accepts DECIMAL strings, zero and large exact amounts; rejects missing and nonfinite data
+  ---
+  duration_ms: 0.9111
+  type: 'test'
+  ...
+# Subtest: VND preserves odd signed integer strings beyond Number.MAX_SAFE_INTEGER
+ok 4 - VND preserves odd signed integer strings beyond Number.MAX_SAFE_INTEGER
+  ---
+  duration_ms: 0.1014
+  type: 'test'
+  ...
+# Subtest: SQL dates keep their calendar date and SQL DATETIME is Vietnam time
+ok 5 - SQL dates keep their calendar date and SQL DATETIME is Vietnam time
+  ---
+  duration_ms: 0.5166
+  type: 'test'
+  ...
+# Subtest: zoned instants cross midnight into the correct Vietnam date
+ok 6 - zoned instants cross midnight into the correct Vietnam date
+  ---
+  duration_ms: 0.1096
+  type: 'test'
+  ...
+# Subtest: reject invalid dates rather than letting JS roll them into another month
+ok 7 - reject invalid dates rather than letting JS roll them into another month
+  ---
+  duration_ms: 0.1559
+  type: 'test'
+  ...
+# Subtest: care is due for the entire Vietnam day, including an appointment later today
+ok 8 - care is due for the entire Vietnam day, including an appointment later today
+  ---
+  duration_ms: 0.2029
+  type: 'test'
+  ...
+# Subtest: calendar day arithmetic works at month/year/leap boundaries and the UTC day split
+ok 9 - calendar day arithmetic works at month/year/leap boundaries and the UTC day split
+  ---
+  duration_ms: 0.1134
+  type: 'test'
+  ...
+# Subtest: formatting and overdue calculation are independent of the browser/system timezone
+ok 10 - formatting and overdue calculation are independent of the browser/system timezone
+  ---
+  duration_ms: 126.4226
+  type: 'test'
+  ...
+# Subtest: constants preserve DB codes, labels, sample colors and immutable options
+ok 11 - constants preserve DB codes, labels, sample colors and immutable options
+  ---
+  duration_ms: 0.5271
+  type: 'test'
+  ...
+1..11
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 191.0783

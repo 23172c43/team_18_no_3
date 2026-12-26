@@ -1,0 +1,192 @@
+[Sat Dec 26 21:22:55 2026] PHP 8.2.12 Development Server (http://127.0.0.1:53198) started
+[Sat Dec 26 21:22:56 2026] 127.0.0.1:53223 Accepted
+[Sat Dec 26 21:22:56 2026] 127.0.0.1:53223 [401]: GET /api/orders/index.php
+[Sat Dec 26 21:22:56 2026] 127.0.0.1:53223 Closing
+[Sat Dec 26 21:22:56 2026] 127.0.0.1:64451 Accepted
+[Sat Dec 26 21:22:56 2026] 127.0.0.1:64451 [200]: GET /api/user/profile.php?user_id=2
+[Sat Dec 26 21:22:56 2026] 127.0.0.1:64451 Closing
+[Sat Dec 26 21:22:56 2026] 127.0.0.1:64453 Accepted
+[Sat Dec 26 21:22:56 2026] 127.0.0.1:64453 [200]: GET /api/user/profile.php
+[Sat Dec 26 21:22:56 2026] 127.0.0.1:64453 Closing
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64461 Accepted
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64461 [401]: GET /api/user/profile.php
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64461 Closing
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64462 Accepted
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64462 [403]: GET /api/user/profile.php
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64462 Closing
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64465 Accepted
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64465 [401]: GET /api/user/profile.php
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64465 Closing
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64468 Accepted
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64468 [401]: GET /api/user/profile.php
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64468 Closing
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64470 Accepted
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64470 [401]: POST /api/user/change_password.php
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64470 Closing
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64471 Accepted
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64471 [403]: POST /api/user/change_password.php
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64471 Closing
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64474 Accepted
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64474 [401]: POST /api/user/change_password.php
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64474 Closing
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64477 Accepted
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64477 [401]: POST /api/user/change_password.php
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64477 Closing
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64479 Accepted
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64479 [405]: DELETE /api/user/profile.php
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64479 Closing
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64480 Accepted
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64480 [405]: GET /api/user/change_password.php
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64480 Closing
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64487 Accepted
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64487 [422]: POST /api/user/profile.php
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64487 Closing
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64489 Accepted
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64489 [422]: POST /api/user/profile.php
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64489 Closing
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64492 Accepted
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64492 [422]: POST /api/user/profile.php
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64492 Closing
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64494 Accepted
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64494 [422]: POST /api/user/profile.php
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64494 Closing
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64496 Accepted
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64496 [200]: POST /api/user/profile.php
+[Sat Dec 26 21:22:57 2026] 127.0.0.1:64496 Closing
+[Sat Dec 26 21:22:58 2026] 127.0.0.1:64505 Accepted
+[Sat Dec 26 21:22:58 2026] 127.0.0.1:64505 [200]: POST /api/user/profile.php
+[Sat Dec 26 21:22:58 2026] 127.0.0.1:64505 Closing
+[Sat Dec 26 21:22:58 2026] 127.0.0.1:64507 Accepted
+[Sat Dec 26 21:22:58 2026] 127.0.0.1:64507 [200]: POST /api/user/profile.php
+[Sat Dec 26 21:22:58 2026] 127.0.0.1:64507 Closing
+[Sat Dec 26 21:22:58 2026] 127.0.0.1:64509 Accepted
+[Sat Dec 26 21:22:58 2026] 127.0.0.1:64509 [200]: POST /api/user/profile.php
+[Sat Dec 26 21:22:58 2026] 127.0.0.1:64509 Closing
+[Sat Dec 26 21:22:58 2026] 127.0.0.1:64511 Accepted
+[Sat Dec 26 21:22:58 2026] 127.0.0.1:64511 [200]: POST /api/user/profile.php
+[Sat Dec 26 21:22:58 2026] 127.0.0.1:64511 Closing
+[Sat Dec 26 21:22:58 2026] 127.0.0.1:64519 Accepted
+[Sat Dec 26 21:22:58 2026] 127.0.0.1:64519 [200]: POST /api/user/profile.php
+[Sat Dec 26 21:22:58 2026] 127.0.0.1:64519 Closing
+[Sat Dec 26 21:22:58 2026] 127.0.0.1:64521 Accepted
+[Sat Dec 26 21:22:58 2026] 127.0.0.1:64521 [200]: POST /api/user/profile.php
+[Sat Dec 26 21:22:58 2026] 127.0.0.1:64521 Closing
+[Sat Dec 26 21:22:58 2026] 127.0.0.1:64524 Accepted
+[Sat Dec 26 21:22:58 2026] 127.0.0.1:64524 [200]: POST /api/user/profile.php
+[Sat Dec 26 21:22:58 2026] 127.0.0.1:64524 Closing
+[Sat Dec 26 21:22:58 2026] 127.0.0.1:64532 Accepted
+[Sat Dec 26 21:22:58 2026] 127.0.0.1:64532 [422]: POST /api/user/profile.php
+[Sat Dec 26 21:22:58 2026] 127.0.0.1:64532 Closing
+[Sat Dec 26 21:22:58 2026] 127.0.0.1:64534 Accepted
+[Sat Dec 26 21:22:58 2026] 127.0.0.1:64534 [422]: POST /api/user/profile.php
+[Sat Dec 26 21:22:58 2026] 127.0.0.1:64534 Closing
+[Sat Dec 26 21:22:58 2026] 127.0.0.1:64536 Accepted
+[Sat Dec 26 21:22:58 2026] 127.0.0.1:64536 [422]: POST /api/user/profile.php
+[Sat Dec 26 21:22:58 2026] 127.0.0.1:64536 Closing
+[Sat Dec 26 21:22:58 2026] 127.0.0.1:64539 Accepted
+[Sat Dec 26 21:22:58 2026] 127.0.0.1:64539 [422]: POST /api/user/profile.php
+[Sat Dec 26 21:22:58 2026] 127.0.0.1:64539 Closing
+[Sat Dec 26 21:22:58 2026] 127.0.0.1:64542 Accepted
+[Sat Dec 26 21:22:59 2026] 127.0.0.1:64542 [422]: POST /api/user/profile.php
+[Sat Dec 26 21:22:59 2026] 127.0.0.1:64542 Closing
+[Sat Dec 26 21:22:59 2026] 127.0.0.1:64544 Accepted
+[Sat Dec 26 21:22:59 2026] 127.0.0.1:64544 [422]: POST /api/user/profile.php
+[Sat Dec 26 21:22:59 2026] 127.0.0.1:64544 Closing
+[Sat Dec 26 21:22:59 2026] 127.0.0.1:64553 Accepted
+[Sat Dec 26 21:22:59 2026] 127.0.0.1:64553 [200]: POST /api/user/profile.php
+[Sat Dec 26 21:22:59 2026] 127.0.0.1:64553 Closing
+[Sat Dec 26 21:22:59 2026] 127.0.0.1:64561 Accepted
+[Sat Dec 26 21:22:59 2026] 127.0.0.1:64561 [200]: POST /api/user/profile.php
+[Sat Dec 26 21:22:59 2026] 127.0.0.1:64561 Closing
+[Sat Dec 26 21:22:59 2026] 127.0.0.1:64570 Accepted
+[Sat Dec 26 21:22:59 2026] 127.0.0.1:64570 [422]: POST /api/user/profile.php
+[Sat Dec 26 21:22:59 2026] 127.0.0.1:64570 Closing
+[Sat Dec 26 21:23:00 2026] 127.0.0.1:64579 Accepted
+[Sat Dec 26 21:23:00 2026] 127.0.0.1:64579 [200]: POST /api/user/profile.php
+[Sat Dec 26 21:23:00 2026] 127.0.0.1:64579 Closing
+[Sat Dec 26 21:23:00 2026] 127.0.0.1:64582 Accepted
+[Sat Dec 26 21:23:00 2026] 127.0.0.1:64582 [200]: POST /api/user/profile.php
+[Sat Dec 26 21:23:00 2026] 127.0.0.1:64582 Closing
+[Sat Dec 26 21:23:00 2026] 127.0.0.1:64585 Accepted
+[Sat Dec 26 21:23:00 2026] 127.0.0.1:64585 [200]: POST /api/user/profile.php
+[Sat Dec 26 21:23:00 2026] 127.0.0.1:64585 Closing
+[Sat Dec 26 21:23:00 2026] 127.0.0.1:64587 Accepted
+[Sat Dec 26 21:23:00 2026] 127.0.0.1:64587 [200]: POST /api/user/profile.php
+[Sat Dec 26 21:23:00 2026] 127.0.0.1:64587 Closing
+[Sat Dec 26 21:23:00 2026] 127.0.0.1:64595 Accepted
+[Sat Dec 26 21:23:00 2026] 127.0.0.1:64595 [200]: POST /api/user/profile.php
+[Sat Dec 26 21:23:00 2026] 127.0.0.1:64595 Closing
+[Sat Dec 26 21:23:00 2026] 127.0.0.1:64598 Accepted
+[Sat Dec 26 21:23:00 2026] 127.0.0.1:64598 [200]: POST /api/user/profile.php
+[Sat Dec 26 21:23:00 2026] 127.0.0.1:64598 Closing
+[Sat Dec 26 21:23:00 2026] 127.0.0.1:64606 Accepted
+[Sat Dec 26 21:23:00 2026] 127.0.0.1:64606 [200]: POST /api/user/profile.php
+[Sat Dec 26 21:23:00 2026] 127.0.0.1:64606 Closing
+[Sat Dec 26 21:23:00 2026] 127.0.0.1:64609 Accepted
+[Sat Dec 26 21:23:00 2026] Profile: update or cleanup failed.
+[Sat Dec 26 21:23:00 2026] 127.0.0.1:64609 [500]: POST /api/user/profile.php
+[Sat Dec 26 21:23:00 2026] 127.0.0.1:64609 Closing
+[Sat Dec 26 21:23:00 2026] 127.0.0.1:64611 Accepted
+[Sat Dec 26 21:23:00 2026] 127.0.0.1:64611 [200]: GET /api/user/profile.php
+[Sat Dec 26 21:23:00 2026] 127.0.0.1:64611 Closing
+[Sat Dec 26 21:23:01 2026] 127.0.0.1:64619 Accepted
+[Sat Dec 26 21:23:01 2026] 127.0.0.1:64619 [422]: POST /api/user/change_password.php
+[Sat Dec 26 21:23:01 2026] 127.0.0.1:64619 Closing
+[Sat Dec 26 21:23:01 2026] 127.0.0.1:64621 Accepted
+[Sat Dec 26 21:23:01 2026] 127.0.0.1:64621 [422]: POST /api/user/change_password.php
+[Sat Dec 26 21:23:01 2026] 127.0.0.1:64621 Closing
+[Sat Dec 26 21:23:01 2026] 127.0.0.1:64624 Accepted
+[Sat Dec 26 21:23:01 2026] 127.0.0.1:64624 [200]: GET /api/user/profile.php
+[Sat Dec 26 21:23:01 2026] 127.0.0.1:64624 Closing
+[Sat Dec 26 21:23:01 2026] 127.0.0.1:64632 Accepted
+[Sat Dec 26 21:23:01 2026] 127.0.0.1:64632 [422]: POST /api/user/change_password.php
+[Sat Dec 26 21:23:01 2026] 127.0.0.1:64632 Closing
+[Sat Dec 26 21:23:01 2026] 127.0.0.1:64634 Accepted
+[Sat Dec 26 21:23:01 2026] 127.0.0.1:64634 [422]: POST /api/user/change_password.php
+[Sat Dec 26 21:23:01 2026] 127.0.0.1:64634 Closing
+[Sat Dec 26 21:23:01 2026] 127.0.0.1:64636 Accepted
+[Sat Dec 26 21:23:01 2026] 127.0.0.1:64636 [422]: POST /api/user/change_password.php
+[Sat Dec 26 21:23:01 2026] 127.0.0.1:64636 Closing
+[Sat Dec 26 21:23:01 2026] 127.0.0.1:64638 Accepted
+[Sat Dec 26 21:23:01 2026] 127.0.0.1:64638 [422]: POST /api/user/change_password.php
+[Sat Dec 26 21:23:01 2026] 127.0.0.1:64638 Closing
+[Sat Dec 26 21:23:01 2026] 127.0.0.1:64640 Accepted
+[Sat Dec 26 21:23:02 2026] 127.0.0.1:64640 [422]: POST /api/user/change_password.php
+[Sat Dec 26 21:23:02 2026] 127.0.0.1:64640 Closing
+[Sat Dec 26 21:23:02 2026] 127.0.0.1:64642 Accepted
+[Sat Dec 26 21:23:02 2026] 127.0.0.1:64642 [422]: POST /api/user/change_password.php
+[Sat Dec 26 21:23:02 2026] 127.0.0.1:64642 Closing
+[Sat Dec 26 21:23:02 2026] 127.0.0.1:64650 Accepted
+[Sat Dec 26 21:23:02 2026] 127.0.0.1:64650 [200]: POST /api/user/change_password.php
+[Sat Dec 26 21:23:02 2026] 127.0.0.1:64650 Closing
+[Sat Dec 26 21:23:03 2026] 127.0.0.1:64656 Accepted
+[Sat Dec 26 21:23:03 2026] 127.0.0.1:64656 [200]: GET /api/user/profile.php
+[Sat Dec 26 21:23:03 2026] 127.0.0.1:64656 Closing
+[Sat Dec 26 21:23:03 2026] 127.0.0.1:64658 Accepted
+[Sat Dec 26 21:23:03 2026] 127.0.0.1:64658 [401]: GET /api/user/profile.php
+[Sat Dec 26 21:23:03 2026] 127.0.0.1:64658 Closing
+[Sat Dec 26 21:23:03 2026] 127.0.0.1:64665 Accepted
+[Sat Dec 26 21:23:03 2026] 127.0.0.1:64665 [200]: POST /api/user/change_password.php
+[Sat Dec 26 21:23:03 2026] 127.0.0.1:64665 Closing
+[Sat Dec 26 21:23:04 2026] 127.0.0.1:64678 Accepted
+[Sat Dec 26 21:23:05 2026] 127.0.0.1:64678 [200]: POST /api/user/change_password.php
+[Sat Dec 26 21:23:05 2026] 127.0.0.1:64678 Closing
+[Sat Dec 26 21:23:05 2026] 127.0.0.1:64696 Accepted
+[Sat Dec 26 21:23:05 2026] 127.0.0.1:64696 [200]: GET /api/user/profile.php
+[Sat Dec 26 21:23:05 2026] 127.0.0.1:64696 Closing
+[Sat Dec 26 21:23:05 2026] 127.0.0.1:64698 Accepted
+[Sat Dec 26 21:23:05 2026] 127.0.0.1:64698 [200]: GET /api/user/profile.php
+[Sat Dec 26 21:23:05 2026] 127.0.0.1:64698 Closing
+[Sat Dec 26 21:23:05 2026] 127.0.0.1:64707 Accepted
+[Sat Dec 26 21:23:06 2026] Profile: password change failed.
+[Sat Dec 26 21:23:06 2026] 127.0.0.1:64707 [500]: POST /api/user/change_password.php
+[Sat Dec 26 21:23:06 2026] 127.0.0.1:64707 Closing
+[Sat Dec 26 21:23:06 2026] 127.0.0.1:64710 Accepted
+[Sat Dec 26 21:23:06 2026] 127.0.0.1:64710 [200]: GET /api/user/profile.php
+[Sat Dec 26 21:23:06 2026] 127.0.0.1:64710 Closing
+[Sat Dec 26 21:23:06 2026] 127.0.0.1:64721 Accepted
+[Sat Dec 26 21:23:06 2026] 127.0.0.1:64721 [401]: POST /api/user/profile.php
+[Sat Dec 26 21:23:06 2026] 127.0.0.1:64721 Closing
+[Sat Dec 26 21:23:07 2026] 127.0.0.1:64730 Accepted
+[Sat Dec 26 21:23:07 2026] 127.0.0.1:64730 [401]: POST /api/user/change_password.php
+[Sat Dec 26 21:23:07 2026] 127.0.0.1:64730 Closing

@@ -60,7 +60,7 @@ def main():
     if destination.exists(): raise SystemExit('Destination exists; choose a new directory. Historical evidence is immutable.')
     destination.mkdir(parents=True)
     # Match TASK09's scoped convention: preserve captured bytes under autocrlf.
-    (destination/'.gitattributes').write_text('# Preserve TASK10 evidence bytes for SHA256 verification.\n* -text\n',encoding='utf-8')
+    (destination/'.gitattributes').write_text('# Preserve captured bytes; raw logs and patches contain intentional whitespace.\n* -text -whitespace\n',encoding='utf-8')
 
     def copy_text(path,target):
         text=path.read_text(encoding='utf-8',errors='replace')

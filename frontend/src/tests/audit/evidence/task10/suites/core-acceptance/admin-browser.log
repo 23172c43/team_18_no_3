@@ -1,0 +1,43 @@
+TAP version 13
+# Subtest: admin list filter and lock unlock real API
+ok 1 - admin list filter and lock unlock real API
+  ---
+  duration_ms: 871.4579
+  type: 'test'
+  ...
+# Subtest: admin search real results
+not ok 2 - admin search real results
+  ---
+  duration_ms: 701.5141
+  type: 'test'
+  location: 'D:\\NAM BON\\web\\team_18_no_3\\.task10-worktree\\frontend\\src\\tests\\audit\\task10.admin.browser.mjs:12:9'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    500 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 500
+  operator: 'strictEqual'
+  stack: |-
+    file:///D:/NAM%20BON/web/team_18_no_3/.task10-worktree/frontend/src/tests/audit/task10.admin.browser.mjs:57:12
+    runNextTicks (node:internal/process/task_queues:65:5)
+    process.processImmediate (node:internal/timers:541:9)
+    async TestContext.<anonymous> (file:///D:/NAM%20BON/web/team_18_no_3/.task10-worktree/frontend/src/tests/audit/task10.admin.browser.mjs:27:7)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+    async run (file:///D:/NAM%20BON/web/team_18_no_3/.task10-worktree/frontend/src/tests/audit/task10.admin.browser.mjs:12:3)
+    async file:///D:/NAM%20BON/web/team_18_no_3/.task10-worktree/frontend/src/tests/audit/task10.admin.browser.mjs:53:3
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2234.5584

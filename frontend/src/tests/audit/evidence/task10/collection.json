@@ -1,0 +1,25 @@
+{
+  "collected_at": "2026-12-26T14:25:59.580369+00:00",
+  "run_directory": "C:\\Users\\Admin\\AppData\\Local\\Temp\\crm_task10_1lka995q",
+  "child_directories": {
+    "orders-http": "C:\\Users\\Admin\\AppData\\Local\\Temp\\crm_orders_test__yslw2bg",
+    "dashboard-http": "C:\\Users\\Admin\\AppData\\Local\\Temp\\crm_orders_test_c63tay19",
+    "profile-http": "C:\\Users\\Admin\\AppData\\Local\\Temp\\crm_orders_test_foqrhj9p",
+    "sql": "C:\\Users\\Admin\\AppData\\Local\\Temp\\crm_orders_test_j2ssu7c9",
+    "orders-browser-adapter": "C:\\Users\\Admin\\AppData\\Local\\Temp\\crm_orders_test_mafrcrwi",
+    "dashboard-browser-adapter": "C:\\Users\\Admin\\AppData\\Local\\Temp\\crm_orders_test_e67pwvzw",
+    "profile-browser-adapter": "C:\\Users\\Admin\\AppData\\Local\\Temp\\crm_orders_test_2f0s1_am",
+    "postmerge-real": "C:\\Users\\Admin\\AppData\\Local\\Temp\\crm_orders_test_bk33fu__",
+    "core-acceptance": "C:\\Users\\Admin\\AppData\\Local\\Temp\\crm_orders_test_328njc0a"
+  },
+  "harness_head": "52b80fe0e08f50115f8fa62dd4d3391755399a64",
+  "counts": "Cases are leaf tests, SQL assertions are not added; 3 duplicate postmerge scenarios excluded.",
+  "exclusions": [
+    "datadir",
+    ".env",
+    "sessions",
+    "mail.log",
+    "uploaded fixtures",
+    "dependency directories"
+  ]
+}

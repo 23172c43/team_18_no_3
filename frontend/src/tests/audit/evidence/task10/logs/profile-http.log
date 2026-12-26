@@ -1,0 +1,28 @@
+ARTIFACTS: C:\Users\Admin\AppData\Local\Temp\crm_orders_test_foqrhj9p
+MariaDB: 10.4.32-MariaDB PHP: 8.2.12
+test_01_get_own_profile_no_secrets (__main__.ProfileHTTP.test_01_get_own_profile_no_secrets) ... ok
+test_02_access_and_methods (__main__.ProfileHTTP.test_02_access_and_methods) ... ok
+test_03_unicode_name_validation_and_identity_ignored (__main__.ProfileHTTP.test_03_unicode_name_validation_and_identity_ignored) ... ok
+test_04_jpg_jpeg_png_gif_random_filename (__main__.ProfileHTTP.test_04_jpg_jpeg_png_gif_random_filename) ... ok
+test_05_preserve_avatar_and_delete_managed_old_after_commit (__main__.ProfileHTTP.test_05_preserve_avatar_and_delete_managed_old_after_commit) ... ok
+test_06_reject_fake_svg_php_mismatched_mime_and_truncation (__main__.ProfileHTTP.test_06_reject_fake_svg_php_mismatched_mime_and_truncation) ... ok
+test_06b_accept_valid_image_containing_php_tag_bytes (__main__.ProfileHTTP.test_06b_accept_valid_image_containing_php_tag_bytes) ... ok
+test_06c_accept_real_jpeg_with_tag_bytes_in_compressed_pixels (__main__.ProfileHTTP.test_06c_accept_real_jpeg_with_tag_bytes_in_compressed_pixels) ... ok
+test_07_upload_size_limit (__main__.ProfileHTTP.test_07_upload_size_limit) ... ok
+test_08_path_traversal_and_other_or_default_avatars_never_deleted (__main__.ProfileHTTP.test_08_path_traversal_and_other_or_default_avatars_never_deleted) ... ok
+test_09_shared_avatar_is_preserved (__main__.ProfileHTTP.test_09_shared_avatar_is_preserved) ... ok
+test_10_db_failure_rolls_back_and_cleans_new_upload (__main__.ProfileHTTP.test_10_db_failure_rolls_back_and_cleans_new_upload) ... ok
+test_11_required_and_wrong_current_password_keep_session (__main__.ProfileHTTP.test_11_required_and_wrong_current_password_keep_session) ... ok
+test_12_new_password_rules_and_confirmation (__main__.ProfileHTTP.test_12_new_password_rules_and_confirmation) ... ok
+test_13_change_success_hash_rotation_new_session_old_invalid (__main__.ProfileHTTP.test_13_change_success_hash_rotation_new_session_old_invalid) ... ok
+test_14_unicode_32_characters_without_bcrypt_truncation (__main__.ProfileHTTP.test_14_unicode_32_characters_without_bcrypt_truncation) ... ok
+test_15_concurrent_old_password_requests_cannot_overwrite (__main__.ProfileHTTP.test_15_concurrent_old_password_requests_cannot_overwrite) ... CONCURRENCY: observed 2 independent LOCK WAIT transactions; winner 200, stale password 422
+ok
+test_16_password_db_failure_leaks_no_secrets_and_keeps_session (__main__.ProfileHTTP.test_16_password_db_failure_leaks_no_secrets_and_keeps_session) ... ok
+test_17_recheck_active_status_after_waiting_for_update_lock (__main__.ProfileHTTP.test_17_recheck_active_status_after_waiting_for_update_lock) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 10.782s
+
+OK
+Profile test artifacts: C:\Users\Admin\AppData\Local\Temp\crm_orders_test_foqrhj9p

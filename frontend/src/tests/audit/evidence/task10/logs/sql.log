@@ -1,0 +1,20 @@
+ARTIFACTS: C:\Users\Admin\AppData\Local\Temp\crm_orders_test_j2ssu7c9
+MariaDB: 10.4.32-MariaDB PHP: 8.2.12
+test_01_import_and_78_real_verify_assertions (__main__.DatabaseAudit.test_01_import_and_78_real_verify_assertions) ... DB: 78 SQL assertions; counts 1/4/7/5/8
+ok
+test_02_all_55_spec_fields_types_and_declared_defaults (__main__.DatabaseAudit.test_02_all_55_spec_fields_types_and_declared_defaults) ... DB: 55/55 specified fields/types/defaults match live metadata
+ok
+test_03_verify_rejects_incorrect_expectation (__main__.DatabaseAudit.test_03_verify_rejects_incorrect_expectation) ... ok
+test_04_seed_is_atomic_when_orders_insert_fails (__main__.DatabaseAudit.test_04_seed_is_atomic_when_orders_insert_fails) ... ok
+test_05_cli_fixtures_return_http_404 (__main__.DatabaseAudit.test_05_cli_fixtures_return_http_404) ... ok
+test_06_main_helper_basic_contract_and_seed_hashes (__main__.DatabaseAudit.test_06_main_helper_basic_contract_and_seed_hashes) ... MAIN HELPER OBSERVATIONS: {"requires_transaction": true, "user1_next": "DH000007", "user2_next": "DH000003", "max_suffix_not_last_id": "DH000101", "overflow_actual": null, "overflow_rejected": true, "overflow_valid_six_digits": true, "customer_overflow_rejected": true, "random_password_samples": 100, "samples_without_digit": 0, "seed_user_hashes_verify": true, "seed_admin_hash_verifies": true}
+EXTERNAL FINDING: PASS
+ok
+test_07_default_php_upload_fails_closed_when_gd_is_disabled (__main__.DatabaseAudit.test_07_default_php_upload_fails_closed_when_gd_is_disabled) ... DEFAULT PHP CONFIG: GD disabled; valid PNG fails closed with HTTP 500, DB unchanged
+ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.523s
+
+OK
+Database audit artifacts: C:\Users\Admin\AppData\Local\Temp\crm_orders_test_j2ssu7c9

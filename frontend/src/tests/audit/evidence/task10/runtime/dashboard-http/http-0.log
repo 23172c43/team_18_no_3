@@ -1,0 +1,59 @@
+[Sat Dec 26 21:22:48 2026] PHP 8.2.12 Development Server (http://127.0.0.1:50244) started
+[Sat Dec 26 21:22:49 2026] 127.0.0.1:50255 Accepted
+[Sat Dec 26 21:22:49 2026] 127.0.0.1:50255 [401]: GET /api/orders/index.php
+[Sat Dec 26 21:22:49 2026] 127.0.0.1:50255 Closing
+[Sat Dec 26 21:22:50 2026] 127.0.0.1:50264 Accepted
+[Sat Dec 26 21:22:50 2026] 127.0.0.1:50264 [401]: GET /api/dashboard/reminders.php
+[Sat Dec 26 21:22:50 2026] 127.0.0.1:50264 Closing
+[Sat Dec 26 21:22:50 2026] 127.0.0.1:50265 Accepted
+[Sat Dec 26 21:22:50 2026] 127.0.0.1:50265 [403]: GET /api/dashboard/reminders.php
+[Sat Dec 26 21:22:50 2026] 127.0.0.1:50265 Closing
+[Sat Dec 26 21:22:50 2026] 127.0.0.1:50268 Accepted
+[Sat Dec 26 21:22:50 2026] 127.0.0.1:50268 [401]: GET /api/dashboard/reminders.php
+[Sat Dec 26 21:22:50 2026] 127.0.0.1:50268 Closing
+[Sat Dec 26 21:22:50 2026] 127.0.0.1:50271 Accepted
+[Sat Dec 26 21:22:50 2026] 127.0.0.1:50271 [401]: GET /api/dashboard/reminders.php
+[Sat Dec 26 21:22:50 2026] 127.0.0.1:50271 Closing
+[Sat Dec 26 21:22:50 2026] 127.0.0.1:50273 Accepted
+[Sat Dec 26 21:22:50 2026] 127.0.0.1:50273 [405]: POST /api/dashboard/reminders.php
+[Sat Dec 26 21:22:50 2026] 127.0.0.1:50273 Closing
+[Sat Dec 26 21:22:50 2026] 127.0.0.1:50274 Accepted
+[Sat Dec 26 21:22:50 2026] 127.0.0.1:50274 [200]: GET /api/dashboard/reminders.php
+[Sat Dec 26 21:22:50 2026] 127.0.0.1:50274 Closing
+[Sat Dec 26 21:22:50 2026] 127.0.0.1:50278 Accepted
+[Sat Dec 26 21:22:50 2026] 127.0.0.1:50278 [401]: GET /api/dashboard/reminders.php
+[Sat Dec 26 21:22:50 2026] 127.0.0.1:50278 Closing
+[Sat Dec 26 21:22:50 2026] 127.0.0.1:50286 Accepted
+[Sat Dec 26 21:22:50 2026] 127.0.0.1:50286 [200]: GET /api/dashboard/reminders.php?user_id=2
+[Sat Dec 26 21:22:50 2026] 127.0.0.1:50286 Closing
+[Sat Dec 26 21:22:50 2026] 127.0.0.1:50289 Accepted
+[Sat Dec 26 21:22:50 2026] 127.0.0.1:50289 [200]: GET /api/dashboard/reminders.php?user_id=1
+[Sat Dec 26 21:22:50 2026] 127.0.0.1:50289 Closing
+[Sat Dec 26 21:22:51 2026] 127.0.0.1:53360 Accepted
+[Sat Dec 26 21:22:51 2026] 127.0.0.1:53360 [200]: GET /api/dashboard/reminders.php
+[Sat Dec 26 21:22:51 2026] 127.0.0.1:53360 Closing
+[Sat Dec 26 21:22:51 2026] 127.0.0.1:63190 Accepted
+[Sat Dec 26 21:22:51 2026] 127.0.0.1:63190 [200]: GET /api/dashboard/reminders.php
+[Sat Dec 26 21:22:51 2026] 127.0.0.1:63190 Closing
+[Sat Dec 26 21:22:51 2026] 127.0.0.1:53028 Accepted
+[Sat Dec 26 21:22:51 2026] 127.0.0.1:53028 [200]: GET /api/dashboard/reminders.php
+[Sat Dec 26 21:22:51 2026] 127.0.0.1:53028 Closing
+[Sat Dec 26 21:22:52 2026] 127.0.0.1:53094 Accepted
+[Sat Dec 26 21:22:52 2026] 127.0.0.1:53094 [200]: GET /api/dashboard/reminders.php
+[Sat Dec 26 21:22:52 2026] 127.0.0.1:53094 Closing
+[Sat Dec 26 21:22:52 2026] 127.0.0.1:53105 Accepted
+[Sat Dec 26 21:22:52 2026] 127.0.0.1:53105 [200]: GET /api/dashboard/reminders.php
+[Sat Dec 26 21:22:52 2026] 127.0.0.1:53105 Closing
+[Sat Dec 26 21:22:52 2026] 127.0.0.1:53145 Accepted
+[Sat Dec 26 21:22:52 2026] 127.0.0.1:53145 [200]: GET /api/dashboard/reminders.php
+[Sat Dec 26 21:22:52 2026] 127.0.0.1:53145 Closing
+[Sat Dec 26 21:22:52 2026] 127.0.0.1:53154 Accepted
+[Sat Dec 26 21:22:52 2026] 127.0.0.1:53154 [200]: GET /api/dashboard/reminders.php
+[Sat Dec 26 21:22:52 2026] 127.0.0.1:53154 Closing
+[Sat Dec 26 21:22:52 2026] 127.0.0.1:53174 Accepted
+[Sat Dec 26 21:22:52 2026] 127.0.0.1:53174 [200]: GET /api/dashboard/reminders.php
+[Sat Dec 26 21:22:52 2026] 127.0.0.1:53174 Closing
+[Sat Dec 26 21:22:53 2026] 127.0.0.1:53190 Accepted
+[Sat Dec 26 21:22:53 2026] Dashboard reminders: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'crm_no3_orders_test_21615c774b74.customer_activities' doesn't exist
+[Sat Dec 26 21:22:53 2026] 127.0.0.1:53190 [500]: GET /api/dashboard/reminders.php
+[Sat Dec 26 21:22:53 2026] 127.0.0.1:53190 Closing
