@@ -229,6 +229,14 @@ class ProfileHTTP(unittest.TestCase):
         stored = (ENV.avatars / avatar).read_bytes()
         self.assertNotIn(b'<?php', stored)
 
+    def test_06c_accept_real_jpeg_with_tag_bytes_in_compressed_pixels(self):
+        content = (ENV.images / 'noise.jpg').read_bytes()
+        self.assertIn(b'<?', content)
+        self.assertLess(len(content), 2 * 1024 * 1024)
+        avatar = self.api(fields={'name': 'Noise JPEG'}, files=[('noise.jpg', content, 'image/jpeg')])['data']['avatar']
+        self.assertRegex(avatar, r'^u1_[a-f0-9]{32}\.jpg$')
+        self.assertTrue((ENV.avatars / avatar).read_bytes().startswith(b'\xff\xd8'))
+
     def test_07_upload_size_limit(self):
         self.assertEqual(self.api(fields={'name': 'Large'}, files=[('large.png', b'x'*(2*1024*1024+1),
                          'image/png')], status=422)['errors']['avatar'], 'Avatar không vượt quá 2MB.')

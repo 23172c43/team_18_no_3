@@ -112,6 +112,7 @@ class DatabaseAudit(unittest.TestCase):
         self.assertEqual(report['user2_next'], 'DH000003')
         self.assertEqual(report['max_suffix_not_last_id'], 'DH000101')
         self.assertTrue(report['overflow_rejected'])
+        self.assertTrue(report['customer_overflow_rejected'])
         self.assertEqual(report['samples_without_digit'], 0)
         self.assertTrue(report['seed_user_hashes_verify'])
         self.assertTrue(report['seed_admin_hash_verifies'])

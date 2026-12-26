@@ -9,6 +9,14 @@ if ($mode === 'images') {
     imagepng($image, $argv[2] . '/valid.png');
     imagegif($image, $argv[2] . '/valid.gif');
     imagedestroy($image);
+    // Deterministic valid JPEG with compressed entropy bytes, no appended data.
+    mt_srand(10);
+    $noise = imagecreatetruecolor(512, 512);
+    for ($y = 0; $y < 512; $y++) {
+        for ($x = 0; $x < 512; $x++) imagesetpixel($noise, $x, $y, mt_rand(0, 0xffffff));
+    }
+    imagejpeg($noise, $argv[2] . '/noise.jpg', 90);
+    imagedestroy($noise);
     exit;
 }
 require_once $argv[2];

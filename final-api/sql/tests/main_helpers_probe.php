@@ -26,6 +26,13 @@ try {
     $report['overflow_rejected'] = true;
     $report['overflow_valid_six_digits'] = true;
 }
+$pdo->exec("UPDATE customers SET code='KH99999' WHERE id=1 AND user_id=1");
+try {
+    generateCustomerCode($pdo, 1);
+    $report['customer_overflow_rejected'] = false;
+} catch (OverflowException $error) {
+    $report['customer_overflow_rejected'] = true;
+}
 $pdo->rollBack();
 $missingDigit = 0;
 for ($i = 0; $i < 100; $i++) {
