@@ -150,14 +150,15 @@ class EvidenceControls(unittest.TestCase):
     def test_complete_valid_accounting(self):
         self.assertEqual(self.collect(), 0)
         result = verify(self.output)
-        self.assertEqual(result['product_verdict'], 'PASS')
+        # Full artifact collection does not establish SMTP/deployment acceptance.
+        self.assertEqual(result['product_verdict'], 'BLOCKED')
         self.assertEqual(result['required_suites'], 'PASS')
         self.assertEqual(result['test_cases']['PASS'], len(RAW_SUITES)-len(CHECKS)-1+len(CORE_RESULTS))
 
     def test_forged_product_pass_rejected(self):
         self.assertEqual(self.collect(), 0)
         metadata = self.read('collection.json')
-        metadata['product_verdict'] = 'FAIL'
+        metadata['product_verdict'] = 'PASS'
         write_json(self.output/'collection.json', metadata)
         reseal(self.output)
         with self.assertRaisesRegex(EvidenceError, 'product verdict'):

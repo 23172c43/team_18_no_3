@@ -129,6 +129,16 @@ def failure_status(raw, text=''):
     return 'ERROR'
 
 
+def product_verdict(counts, summary, incomplete=False):
+    if counts['FAIL'] or counts['ERROR']:
+        return 'FAIL'
+    if (incomplete or counts['BLOCKED'] or counts['NOT_TESTED']
+            or any(row.get('FAIL', 0) or row.get('ERROR', 0) or row.get('BLOCKED', 0)
+                   or row.get('NOT_TESTED', 0) for row in summary)):
+        return 'BLOCKED'
+    return 'PASS'
+
+
 def verify_coverage(evidence):
     """Reconstruct mandatory cases from logs/result files, independently of collector outputs.
 
@@ -153,7 +163,7 @@ def verify_coverage(evidence):
                 raise EvidenceError(f'Invalid count {label}/{key}')
         if 'execution_status' in row and row['execution_status'] not in EXECUTION_STATES:
             raise EvidenceError(f'Invalid execution status: {label}')
-    missing = REQUIRED_SUMMARIES - set(by_suite)
+    missing = (REQUIRED_SUMMARIES | COVERAGE_GROUPS) - set(by_suite)
     if missing:
         raise IncompleteEvidence(f'Missing mandatory summary suites: {sorted(missing)}')
     unexpected = set(by_suite) - REQUIRED_SUMMARIES - COVERAGE_GROUPS - {'core-acceptance'}
@@ -226,8 +236,7 @@ def verify_coverage(evidence):
         core_failed = any(r['status'] in {'FAIL', 'ERROR'} for r in expected if r['suite'] in CORE_RESULTS)
         if (by_suite['core-acceptance']['exit_code'] != 0) != core_failed:
             raise EvidenceError('Core exit code disagrees with independently loaded results')
-    verdict = 'FAIL' if counts['FAIL'] or counts['ERROR'] else (
-        'BLOCKED' if counts['BLOCKED'] or counts['NOT_TESTED'] or any(by_suite[s]['exit_code'] for s in CHECKS) else 'PASS')
+    verdict = product_verdict(counts, summary)
     if version == 2:
         metadata = read_json(evidence / 'collection.json')
         if metadata.get('collection_status') != 'COMPLETE' or metadata.get('execution_issues'):

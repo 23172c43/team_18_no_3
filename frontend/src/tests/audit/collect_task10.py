@@ -13,7 +13,7 @@ import shutil
 import subprocess
 from task10_evidence import (CHECKS, CORE_RESULTS, RAW_SUITES, EvidenceError,
                              case_counts, failure_status, inventory_rows, log_cases,
-                             read_json, result_cases)
+                             product_verdict, read_json, result_cases)
 
 ROOT=Path(__file__).resolve().parents[4]
 HERE=Path(__file__).resolve().parent
@@ -193,8 +193,7 @@ def collect(source, destination):
                         lines_over_240=[i+1 for i,line in enumerate(lines) if len(line)>240])
     style['admin_repeated_select_count']=(ROOT/'final-api/api/admin/users.php').read_text().count('SELECT u.id,u.email,u.name')
     counts=case_counts(inventory)
-    metadata['product_verdict']='FAIL' if counts['FAIL'] or counts['ERROR'] else (
-        'BLOCKED' if issues or counts['BLOCKED'] or counts['NOT_TESTED'] or any(s['FAIL'] for s in summary if s['suite'] in CHECKS) else 'PASS')
+    metadata['product_verdict']=product_verdict(counts,summary,incomplete=bool(issues))
     for name,value in [('summary.json',summary),('test-inventory.json',inventory),('collection.json',metadata),
                        ('raw-suite-results.json',sanitize(raw)),
                        ('php-runtime.json',diagnostics),('maintainability.json',style)]:
