@@ -28,6 +28,8 @@ def git(*args):
 
 
 def main():
+    # Resolve the moving ref exactly once for all checks and provenance.
+    baseline = git('rev-parse', 'origin/main')
     out = Path(tempfile.mkdtemp(prefix='crm_task10_'))
     print('TASK10 artifacts:', out, flush=True)
     child = os.environ | {'PYTHONDONTWRITEBYTECODE': '1', 'PYTHONIOENCODING': 'utf-8',
@@ -37,12 +39,14 @@ def main():
 
     def run(label, args, cwd=ROOT):
         start = time.monotonic()
+        execution_error = None
         with (out / (label + '.log')).open('wb') as log:
             try:
                 result = subprocess.run(args, cwd=cwd, env=child, stdout=log, stderr=subprocess.STDOUT)
                 code = result.returncode
             except OSError as exc:
                 log.write(('BLOCKED: ' + str(exc)).encode())
+                execution_error = str(exc)
                 code = 127
         text = (out / (label + '.log')).read_text(encoding='utf-8', errors='replace')
         node_counts = re.search(r'# tests (\d+).*?# pass (\d+).*?# fail (\d+)', text, re.S)
@@ -55,12 +59,16 @@ def main():
             failures = re.search(r'FAILED \((.*?)\)', text)
             fails = sum(int(n) for n in re.findall(r'(?:failures|errors)=(\d+)', failures[1])) if failures else 0
             passes = int(py_count[1]) - fails
-        elif code == 0:
-            passes = 1
-        else:
-            blocked = 1
+        elif label in {'environment','php-lint','runner-syntax','build','git-diff-check'}:
+            passes, fails = int(code == 0), int(code != 0)
+        if label == 'core-acceptance':
+            # Multiple child suites emit separate results. Do not present the
+            # first browser footer as the total Core case count.
+            passes = fails = blocked = 0
         summary.append(dict(suite=label, exit_code=code, PASS=passes, FAIL=fails,
-                            BLOCKED=blocked, NOT_TESTED=0, seconds=round(time.monotonic()-start, 2)))
+                            BLOCKED=blocked, NOT_TESTED=0, commands=args,
+                            execution_error=execution_error or (None if code == 0 else f'Process exited {code}; inspect {label}.log'),
+                            seconds=round(time.monotonic()-start, 2)))
         (out / 'summary.json').write_text(json.dumps(summary, indent=2), encoding='utf-8')
         print(f'{label}: exit {code}; PASS={passes} FAIL={fails} BLOCKED={blocked}', flush=True)
         return code
@@ -68,13 +76,13 @@ def main():
     tracked = git('ls-files').splitlines()
     production = [p for p in tracked if (p.startswith('final-api/') or p.startswith('frontend/'))
                   and '/tests/' not in p and not p.endswith('.md')]
-    changed = git('diff', '--name-only', 'origin/main', '--', *production)
+    changed = git('diff', '--name-only', baseline, '--', *production)
     if changed:
         raise RuntimeError('Production differs from the verified origin/main baseline: ' + changed)
     manifest = {p: hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in production}
     (out/'production-manifest.json').write_text(json.dumps(manifest, indent=2), encoding='utf-8')
     (out/'baseline.json').write_text(json.dumps(dict(date=dt.datetime.now(dt.timezone.utc).isoformat(),
-        main=git('rev-parse', 'origin/main'), initial=git('rev-parse', 'HEAD'),
+        main=baseline, initial=git('rev-parse', 'HEAD'),
         task09=git('rev-parse', 'origin/test/member3-core-e2e'), branch=git('branch', '--show-current'),
         overlay=[], dependency_junction=str(FRONT/'node_modules'),
         commands='See run_task10.py; child runners use owned TEMP servers only.'), indent=2), encoding='utf-8')
@@ -117,7 +125,8 @@ def main():
     run('postmerge-real', [sys.executable, str(HERE/'run_postmerge.py')])
     # Acceptance inherits all run_core cases, so run_core is not counted twice.
     run('core-acceptance', [sys.executable, str(HERE/'task10_acceptance.py')])
-    run('git-diff-check', ['git','diff','--check'])
+    run('git-diff-check', [sys.executable,str(HERE/'task10_whitespace.py'),
+                           '--repository',str(ROOT),'--baseline',baseline])
     assert all(hashlib.sha256((ROOT/p).read_bytes()).hexdigest()==h for p,h in manifest.items())
     print('Production manifest unchanged; TASK10 artifacts:', out, flush=True)
     return int(any(s['exit_code'] for s in summary))
