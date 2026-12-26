@@ -87,7 +87,9 @@ class Acceptance(t09.Acceptance):
     def test_admin_vietnamese_validation(self):
         self.admin()
         response = self.api('admin/users.php?page_size=11',status=422)
-        self.assertRegex(response['errors']['page_size'],r'[À-ỹ]')
+        # Approved by Thao in TASK10 review follow-up; No2 specifies 10/20 rows
+        # but does not prescribe this message verbatim.
+        self.assertEqual(response['errors']['page_size'],'Số dòng mỗi trang phải là 10 hoặc 20.')
 
     def test_admin_role_permissions(self):
         self.api('admin/users.php',status=401)
