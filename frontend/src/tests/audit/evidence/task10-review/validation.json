@@ -1,0 +1,17 @@
+{
+  "production_files": 78,
+  "production_unchanged": true,
+  "historical_evidence_files": 94,
+  "historical_bytes_unchanged": true,
+  "legacy_verifier": "PASS",
+  "legacy_case_counts": {
+    "PASS": 176,
+    "FAIL": 14,
+    "ERROR": 0,
+    "BLOCKED": 0,
+    "NOT_TESTED": 0
+  },
+  "legacy_product_verdict": "FAIL",
+  "targeted_php_diagnostics": [],
+  "known_secret_patterns": "PASS"
+}

@@ -1,0 +1,7 @@
+[
+  {
+    "id": "task10_acceptance.Acceptance.test_admin_vietnamese_validation",
+    "status": "FAIL",
+    "detail": "Traceback (most recent call last):\n  File \"D:\\NAM BON\\web\\team_18_no_3\\.task10-worktree\\frontend\\src\\tests\\audit\\task10_acceptance.py\", line 92, in test_admin_vietnamese_validation\n    self.assertEqual(response['errors']['page_size'],'Số dòng mỗi trang phải là 10 hoặc 20.')\nAssertionError: 'Page size must be 10 or 20.' != 'Số dòng mỗi trang phải là 10 hoặc 20.'\n- Page size must be 10 or 20.\n+ Số dòng mỗi trang phải là 10 hoặc 20.\n\n"
+  }
+]

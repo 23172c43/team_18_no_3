@@ -1,0 +1,17 @@
+test_admin_vietnamese_validation (task10_acceptance.Acceptance.test_admin_vietnamese_validation) ... FAIL
+
+======================================================================
+FAIL: test_admin_vietnamese_validation (task10_acceptance.Acceptance.test_admin_vietnamese_validation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\NAM BON\web\team_18_no_3\.task10-worktree\frontend\src\tests\audit\task10_acceptance.py", line 92, in test_admin_vietnamese_validation
+    self.assertEqual(response['errors']['page_size'],'Số dòng mỗi trang phải là 10 hoặc 20.')
+AssertionError: 'Page size must be 10 or 20.' != 'Số dòng mỗi trang phải là 10 hoặc 20.'
+- Page size must be 10 or 20.
++ Số dòng mỗi trang phải là 10 hoặc 20.
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.306s
+
+FAILED (failures=1)

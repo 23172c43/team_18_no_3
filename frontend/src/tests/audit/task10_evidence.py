@@ -104,7 +104,7 @@ def result_cases(path):
         if not isinstance(record, dict):
             raise EvidenceError(f'Invalid result record: {path}')
         identity, status = record.get('id', record.get('name')), record.get('status')
-        if not isinstance(identity, str) or not identity or status not in CASE_STATES:
+        if not isinstance(identity, str) or not identity or not isinstance(status, str) or status not in CASE_STATES:
             raise EvidenceError(f'Invalid result identity/status: {path}')
         output.append(dict(id=identity, status=status))
     if len({r['id'] for r in output}) != len(output):
@@ -161,7 +161,7 @@ def verify_coverage(evidence):
             number = row.get(key, 0)
             if type(number) is not int or number < 0:
                 raise EvidenceError(f'Invalid count {label}/{key}')
-        if 'execution_status' in row and row['execution_status'] not in EXECUTION_STATES:
+        if 'execution_status' in row and (not isinstance(row['execution_status'], str) or row['execution_status'] not in EXECUTION_STATES):
             raise EvidenceError(f'Invalid execution status: {label}')
     missing = (REQUIRED_SUMMARIES | COVERAGE_GROUPS) - set(by_suite)
     if missing:
@@ -178,6 +178,8 @@ def verify_coverage(evidence):
         if not isinstance(raw, list) or any(not isinstance(r, dict) for r in raw):
             raise EvidenceError('Invalid raw suite results')
         names = [r.get('suite') for r in raw]
+        if any(not isinstance(name, str) for name in names):
+            raise EvidenceError('Invalid raw suite identity')
         if len(set(names)) != len(names) or set(names) != set(RAW_SUITES):
             raise IncompleteEvidence('Raw suite set differs from mandatory execution plan')
         if 'core-acceptance' not in by_suite:
@@ -203,7 +205,7 @@ def verify_coverage(evidence):
     for label, filename in CORE_RESULTS.items():
         expected.extend(inventory_rows(label, result_cases(evidence / 'suites/core-acceptance' / filename)))
     for row in inventory:
-        if (not isinstance(row, dict) or row.get('status') not in CASE_STATES
+        if (not isinstance(row, dict) or not isinstance(row.get('status'), str) or row.get('status') not in CASE_STATES
                 or type(row.get('counted')) is not bool or not isinstance(row.get('id'), str)
                 or not isinstance(row.get('suite'), str)):
             raise EvidenceError('Invalid inventory status/counting flag')

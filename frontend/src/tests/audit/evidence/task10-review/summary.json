@@ -1,0 +1,19 @@
+{
+  "kind": "TASK10 review follow-up; not full regression",
+  "harness_tests": {
+    "PASS": 22,
+    "FAIL": 0
+  },
+  "targeted_product_tests": {
+    "PASS": 0,
+    "FAIL": 1
+  },
+  "technical_checks": {
+    "syntax": "PASS",
+    "whitespace": "PASS",
+    "legacy_verifier": "PASS"
+  },
+  "product_verdict": "FAIL",
+  "historical_evidence": "UNCHANGED; 176 PASS / 14 FAIL is not a new execution result",
+  "wording_approval": "Thao approved the exact Vietnamese message"
+}

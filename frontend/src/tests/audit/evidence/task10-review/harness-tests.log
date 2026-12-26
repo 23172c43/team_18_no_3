@@ -1,0 +1,27 @@
+test_cli_integrity_success_does_not_change_product_failure (test_task10_harness.EvidenceControls.test_cli_integrity_success_does_not_change_product_failure) ... ok
+test_collector_and_verifier_cli_incomplete_exit_codes (test_task10_harness.EvidenceControls.test_collector_and_verifier_cli_incomplete_exit_codes) ... ok
+test_complete_capture_with_product_failure_keeps_integrity_and_fail_verdict (test_task10_harness.EvidenceControls.test_complete_capture_with_product_failure_keeps_integrity_and_fail_verdict) ... ok
+test_complete_valid_accounting (test_task10_harness.EvidenceControls.test_complete_valid_accounting) ... ok
+test_directory_missing_http_results (test_task10_harness.EvidenceControls.test_directory_missing_http_results) ... ok
+test_environment_blocked_is_not_a_failed_or_invented_case (test_task10_harness.EvidenceControls.test_environment_blocked_is_not_a_failed_or_invented_case) ... ok
+test_forged_product_pass_rejected (test_task10_harness.EvidenceControls.test_forged_product_pass_rejected) ... ok
+test_invalid_result_json_is_preserved_and_rejected (test_task10_harness.EvidenceControls.test_invalid_result_json_is_preserved_and_rejected) ... ok
+test_inventory_omission_detected_from_logs_even_if_summary_adjusted (test_task10_harness.EvidenceControls.test_inventory_omission_detected_from_logs_even_if_summary_adjusted) ... ok
+test_legacy_capture_requires_no_migration (test_task10_harness.EvidenceControls.test_legacy_capture_requires_no_migration) ... ok
+test_missing_each_browser_result_is_incomplete (test_task10_harness.EvidenceControls.test_missing_each_browser_result_is_incomplete) ... ok
+test_missing_raw_suite_is_retained_as_incomplete (test_task10_harness.EvidenceControls.test_missing_raw_suite_is_retained_as_incomplete) ... ok
+test_nonzero_core_without_child_preserves_execution_and_zero_case_counts (test_task10_harness.EvidenceControls.test_nonzero_core_without_child_preserves_execution_and_zero_case_counts) ... ok
+test_parent_suite_cannot_invent_blocked_case_count (test_task10_harness.EvidenceControls.test_parent_suite_cannot_invent_blocked_case_count) ... ok
+test_summary_and_inventory_both_omit_mandatory_suite (test_task10_harness.EvidenceControls.test_summary_and_inventory_both_omit_mandatory_suite) ... ok
+test_unfinished_test_log_is_incomplete (test_task10_harness.EvidenceControls.test_unfinished_test_log_is_incomplete) ... ok
+test_unknown_result_status_rejected (test_task10_harness.EvidenceControls.test_unknown_result_status_rejected) ... ok
+test_clean_commit_passes_and_logs_all_three_scopes (test_task10_harness.WhitespaceControls.test_clean_commit_passes_and_logs_all_three_scopes) ... ok
+test_committed_trailing_whitespace_fails_with_clean_worktree (test_task10_harness.WhitespaceControls.test_committed_trailing_whitespace_fails_with_clean_worktree) ... ok
+test_scoped_raw_evidence_does_not_exempt_source_or_docs (test_task10_harness.WhitespaceControls.test_scoped_raw_evidence_does_not_exempt_source_or_docs) ... ok
+test_staged_whitespace_fails (test_task10_harness.WhitespaceControls.test_staged_whitespace_fails) ... ok
+test_unstaged_whitespace_fails (test_task10_harness.WhitespaceControls.test_unstaged_whitespace_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 3.894s
+
+OK

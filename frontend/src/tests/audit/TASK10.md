@@ -1,5 +1,7 @@
 # TASK10 — Post-merge Regression, Integration & Security Revalidation
 
+**Trạng thái bàn giao hiện tại:** nhánh `test/member3-final-revalidation` đã được push lên GitHub để review. Các SHA, ngày, 176 PASS / 14 FAIL và evidence bên dưới thuộc lượt capture lịch sử; không phải kết quả chạy lại trong review follow-up. Xem [TASK10_REVIEW.md](TASK10_REVIEW.md) cho thay đổi harness, wording đã duyệt và kết quả kiểm thử phần bị ảnh hưởng. Không mở PR, merge hoặc sửa production.
+
 Ngày thực thi: **26/12/2026, Asia/Saigon**. **TASK10 execution: COMPLETE** trong phạm vi kiểm thử và các giới hạn công khai bên dưới. **Product acceptance: FAIL**; chưa đủ điều kiện nghiệm thu toàn hệ thống.
 
 Kết quả cuối: **190 test case duy nhất: 176 PASS, 14 FAIL**. Ngoài ra có **5 technical checks PASS**, **2 nhóm dependency BLOCKED**, **5 nhóm coverage NOT TESTED**. Không cộng assertion SQL, Node parent wrapper hay lượt chạy lại vào số test case. Không dùng kết quả TASK09 lịch sử làm kết quả TASK10.
@@ -16,11 +18,11 @@ Kết quả cuối: **190 test case duy nhất: 176 PASS, 14 FAIL**. Ngoài ra c
 - Lượt full regression được tính: `%TEMP%/crm_task10_1lka995q/`, test harness lúc bắt đầu `5a992d8d5418a9fd0902d69f240dc153999f5c1e`.
 - Các thay đổi sau lượt full regression chỉ bổ sung baseline guard, evidence collector/verifier và tài liệu; không đổi business test hay production. Guard đã được kiểm tra trực tiếp, syntax checks và verifier chạy lại.
 - Final HEAD được ghi trong tin bàn giao cuối; xác minh bằng `git rev-parse HEAD`. Không ghi hash tự tham chiếu của chính documentation commit.
-- Sau documentation commit: **18 commit mới, ahead 18 / behind 0 so với origin/main**, working tree TASK10 sạch.
+- Tại thời điểm capture lịch sử, sau documentation commit `b9cad0a`: **18 commit mới, ahead 18 / behind 0 so với origin/main**, working tree TASK10 sạch. Các commit review follow-up được ghi riêng.
 - Workspace gốc vẫn ở TASK09; có directory worktree `.task10-worktree/` chưa tracked tại workspace gốc. Đây là worktree tạo cho TASK10, không phải thay đổi source của nhánh cũ.
 - Các local branch được giữ nguyên: `main=0b80d09`, `feature/orders-profile=e4ed91a`, `fix/member3-postmerge-tests=e2db7b1`, `test/member3-core-e2e=af49926`.
 
-**78 production files không đổi** theo SHA256 trước/sau và Git diff. Diff chỉ có tests, fixtures/helpers, runners, evidence và documentation. Không merge/cherry-pick TASK09 toàn nhánh; không đưa `feature/admin-ui-polish` vào baseline. Không push, mở PR, merge, cập nhật/đóng issue hoặc bắt đầu TASK11.
+**78 production files không đổi** theo SHA256 trước/sau và Git diff. Diff chỉ có tests, fixtures/helpers, runners, evidence và documentation. Không merge/cherry-pick TASK09 toàn nhánh; không đưa `feature/admin-ui-polish` vào baseline. Tại thời điểm capture lịch sử chưa push; sau đó đã push nhánh để review theo yêu cầu của Thao. Không mở PR, merge, cập nhật/đóng issue hoặc bắt đầu TASK11.
 
 Đã đọc global AGENTS.md; repository không có AGENTS.md bổ sung áp dụng. Đã kiểm tra README, CONTRACT, TASK_ASSIGNMENT, đặc tả No3, TASK07/08/09 và TESTING của SQL/Orders/Dashboard/Profile. GitHub Issue #6 (kèm 4 comments), #10 và PR #7/#8/#9/#11 được đọc qua connector; các PR đều merged, #6 closed, #10 open. Snapshot read-only được lưu cạnh báo cáo.
 
@@ -114,7 +116,7 @@ Screenshot/log chỉ dùng synthetic test accounts. Screenshot password plaintex
 - Actual: HTTP 200, password hash vẫn thay đổi; tạo mail log mới. Chứng minh thiếu guard bằng sequential replay/nonpending case; chưa tuyên bố đã chạy concurrent admin reset.
 - Location: `final-api/api/admin/user_action.php:12` chỉ có `WHERE id=:id`.
 - Evidence: `test_admin_reset_replay_requires_pending_flag`. Normal pending reset, reset flag clear, generated password verification và mail-failure rollback đều PASS.
-- Đề xuất: guard flag trong transaction theo No2, thống nhất tài liệu TASK_ASSIGNMENT đang khác đặc tả về giá trị flag.
+- Finding đã được xác nhận bởi đặc tả **No2, bước 2** (`docs/No3_quan_ly_khach_hang_crm.md:381`): conditional UPDATE phải có `reset_requested = 1`, kiểm tra affected rows và dừng khi không cập nhật được dòng nào. Quy tắc guard này không chờ quyết định mới. Đề xuất triển khai đúng No2; đồng bộ TASK_ASSIGNMENT đang khác đặc tả về giá trị flag.
 
 ### T10-04 — P2: Sai HTTP status khi User gọi Admin
 
@@ -133,6 +135,8 @@ Screenshot/log chỉ dùng synthetic test accounts. Screenshot password plaintex
 - Location: `customers/save.php:12`, `customers/activity.php:10`, `admin/users.php:11`, `app/common/helpers.php:9`.
 - Evidence: 4 locale HTTP/helper cases trong `http-results.json` và expected/actual trong full log. Không tuyên bố exhaustive verification mọi message chỉ từ bốn sample này.
 - Đề xuất: khôi phục message tiếng Việt, review success/error messages còn lại và bổ sung message matrix.
+
+Cập nhật review: assertion Admin `page_size` của lượt capture cũ chỉ kiểm tra ký tự Unicode, chưa đủ để chứng minh đúng wording. Thao đã duyệt expected message **“Số dòng mỗi trang phải là 10 hoặc 20.”** trong review follow-up. Test hiện dùng equality chính xác và đã chạy targeted; xem evidence mới trong `evidence/task10-review/`. Đặc tả No2 chỉ quy định 10/20 dòng, không cung cấp nguyên văn message này; không quy attribution wording đã duyệt thành câu nguyên văn từ đặc tả. Kết quả capture cũ không bị sửa.
 
 14 case FAIL tương ứng **8 nhóm lỗi sản phẩm/contract**: ba nhóm TASK09 còn lại và năm nhóm T10 trên. T09-01 có hai HTTP assertions, T09-05 hai viewport cases, T10-02 có HTTP + browser, T10-05 có bốn case. Không gọi đó là 14 lỗi độc lập.
 
@@ -196,7 +200,7 @@ Thay hai browser paths bằng installation sẵn có của máy chạy; runner P
 
 ## G. Commit inventory và file inventory
 
-Inventory tự động ở cuối báo cáo liệt kê các commit trước documentation commit cuối. Documentation commit được xác định bởi tin bàn giao và `git log`; tổng cộng 18 commit mới. Mỗi commit có mục đích thật, không empty commit hoặc chia theo số lượng giả tạo.
+Inventory ở cuối báo cáo giữ nguyên các commit trước documentation commit lịch sử `b9cad0a`; tổng cộng 18 commit ở lần bàn giao đó. Commit review follow-up nằm trong báo cáo riêng và `git log`. Mỗi commit có mục đích thật, không empty commit hoặc chia theo số lượng giả tạo.
 
 ## H. Final verdict và bàn giao
 
@@ -206,11 +210,11 @@ Inventory tự động ở cuối báo cáo liệt kê các commit trước docu
 - **Nhóm trưởng**: thống nhất Registration/Profile upload policy; xử lý registration password masking, Report responsive grid; phối hợp wrong-role status; cung cấp Apache/GD/upload/SMTP test environment và chốt monetary representation Report. TASK10 không đổi number/string contract.
 - **Thành viên 2**: sửa Activity datetime phút, Admin native search placeholders, reset pending guard, message tiếng Việt; format source và loại query lặp trong PR riêng đã được duyệt.
 - **Đề xuất TASK11**: các owner sửa đúng findings theo contract; Member3 retest targeted cases và full regression, bổ sung coverage concurrency/deployment được cấp. Đây chỉ là đề xuất, chưa triển khai TASK11.
-- Đã dừng ở bàn giao local commits để Thao và ChatGPT review; không push, mở PR, merge hay thay đổi Issue #6/#10.
+- Tại thời điểm capture lịch sử đã dừng ở local commits; sau đó nhánh đã được push để Thao và ChatGPT review theo yêu cầu. Review follow-up tiếp tục trên cùng nhánh, push thường, không force-push, mở PR, merge hay thay đổi Issue #6/#10.
 
-### G1. Commit inventory tr??c documentation commit cu?i
+### G1. Commit inventory trước documentation commit lịch sử
 
-| SHA | Commit / m?c ??ch |
+| SHA | Commit / mục đích |
 |---|---|
 | `0fc0af6` | test(task10): restore TASK09 coverage and sanitized HTTP evidence |
 | `6e80fbf` | test(task10): orchestrate isolated baseline regression and static checks |
@@ -230,9 +234,9 @@ Inventory tự động ở cuối báo cáo liệt kê các commit trước docu
 | `8d91908` | test(task10): preserve evidence bytes using existing scoped attributes |
 | `bc0d566` | test(task10): retain sanitized revalidation evidence and byte manifests |
 
-### G2. Files t?o ho?c s?a ngo?i evidence
+### G2. Files tạo hoặc sửa ngoài evidence ở lượt capture lịch sử
 
-T?t c? n?m trong tests/documentation; kh?ng c? production code thay ??i.
+Tất cả nằm trong tests/documentation; không có production code thay đổi.
 
 - `final-api/api/orders/tests/fixture.php`
 - `final-api/api/orders/tests/run_orders.py`
@@ -259,4 +263,4 @@ T?t c? n?m trong tests/documentation; kh?ng c? production code thay ??i.
 - `frontend/src/tests/member3-foundation.browser.mjs`
 - `frontend/src/tests/profile/vite_real.mjs`
 
-Evidence: 94 files ???c allowlist trong `evidence/task10/` (g?m manifest), ki?m tra n?i dung b?ng artifact manifest; kh?ng li?t k? l?p to?n b? screenshot/log ? ??y.
+Evidence lịch sử: 94 files được allowlist trong `evidence/task10/` (gồm manifest), kiểm tra nội dung bằng artifact manifest; không liệt kê lặp toàn bộ screenshot/log ở đây.

@@ -1,0 +1,7 @@
+Captured baseline SHA: 9e0a76d39cfda81a10f5ca521c2fa17292e85b9c
+committed branch diff: git diff --check 9e0a76d39cfda81a10f5ca521c2fa17292e85b9c HEAD
+committed branch diff: exit 0
+staged tracked changes: git diff --cached --check
+staged tracked changes: exit 0
+unstaged tracked changes: git diff --check
+unstaged tracked changes: exit 0

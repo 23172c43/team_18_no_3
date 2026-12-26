@@ -1,0 +1,2 @@
+# Scoped raw review evidence; keep exact bytes and intentional captured whitespace.
+* -text -whitespace

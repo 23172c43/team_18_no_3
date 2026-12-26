@@ -1,0 +1,21 @@
+ARTIFACTS: C:\Users\Admin\AppData\Local\Temp\crm_orders_test_sqsk4yj4
+MariaDB: 10.4.32-MariaDB PHP: 8.2.12
+test_admin_vietnamese_validation (task10_acceptance.Acceptance.test_admin_vietnamese_validation) ... FAIL
+
+======================================================================
+FAIL: test_admin_vietnamese_validation (task10_acceptance.Acceptance.test_admin_vietnamese_validation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\NAM BON\web\team_18_no_3\.task10-worktree\frontend\src\tests\audit\task10_acceptance.py", line 92, in test_admin_vietnamese_validation
+    self.assertEqual(response['errors']['page_size'],'Số dòng mỗi trang phải là 10 hoặc 20.')
+AssertionError: 'Page size must be 10 or 20.' != 'Số dòng mỗi trang phải là 10 hoặc 20.'
+- Page size must be 10 or 20.
++ Số dòng mỗi trang phải là 10 hoặc 20.
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.306s
+
+FAILED (failures=1)
+
+TASK10 review targeted artifacts: C:\Users\Admin\AppData\Local\Temp\crm_orders_test_sqsk4yj4

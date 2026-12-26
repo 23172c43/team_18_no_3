@@ -65,7 +65,7 @@ def collect(source, destination):
     raw_by_suite={}
     for row in raw:
         label=row.get('suite')
-        if label in raw_by_suite or label not in RAW_SUITES:
+        if not isinstance(label,str) or label in raw_by_suite or label not in RAW_SUITES:
             issues.append(f'Duplicate or unknown raw suite: {label}')
         else:
             raw_by_suite[label]=row

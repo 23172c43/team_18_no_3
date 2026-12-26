@@ -1,0 +1,14 @@
+{
+  "kind": "TASK10 review follow-up; not a full regression capture",
+  "started_from": "b9cad0a672ed59971c559e5b308a8786b4e5b085",
+  "production_baseline": "9e0a76d39cfda81a10f5ca521c2fa17292e85b9c",
+  "harness_head": "c344b0c5e970461c43ebf933da738bd22338fe98",
+  "date": "2026-12-26T14:56:43.844378+00:00",
+  "expected_admin_page_size": "Số dòng mỗi trang phải là 10 hoặc 20.",
+  "approved_by": "Thao",
+  "wording_source": "Explicit approval in this review session; No2 only prescribes 10/20 rows",
+  "harness_diff_base": "b9cad0a672ed59971c559e5b308a8786b4e5b085",
+  "harness_diff": "harness.diff",
+  "harness_source_manifest": "harness-source-manifest.json",
+  "note": "Follow-up type-validation guards tested in the working tree are included in the diff and source hashes; targeted assertion unchanged after its recorded run."
+}

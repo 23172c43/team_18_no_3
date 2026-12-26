@@ -1,0 +1,73 @@
+[
+  {
+    "name": "harness-tests",
+    "command": [
+      "C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "frontend/src/tests/audit",
+      "-p",
+      "test_task10_harness.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "executed_at": "2026-12-26T14:59:29.007754+00:00"
+  },
+  {
+    "name": "syntax",
+    "command": [
+      "C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "frontend/src/tests/audit/task10_checks.py",
+      "syntax"
+    ],
+    "exit_code": 0,
+    "executed_at": "2026-12-26T14:59:29.587556+00:00"
+  },
+  {
+    "name": "whitespace",
+    "command": [
+      "C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "D:\\NAM BON\\web\\team_18_no_3\\.task10-worktree\\frontend\\src\\tests\\audit\\task10_whitespace.py",
+      "--repository",
+      "D:\\NAM BON\\web\\team_18_no_3\\.task10-worktree",
+      "--baseline",
+      "9e0a76d39cfda81a10f5ca521c2fa17292e85b9c"
+    ],
+    "exit_code": 0,
+    "executed_at": "2026-12-26T14:56:39.817026+00:00"
+  },
+  {
+    "name": "legacy-verifier",
+    "command": [
+      "C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "frontend/src/tests/audit/verify_task10.py",
+      "frontend/src/tests/audit/evidence/task10"
+    ],
+    "exit_code": 0,
+    "executed_at": "2026-12-26T14:59:29.697003+00:00"
+  },
+  {
+    "name": "targeted-localization",
+    "command": [
+      "C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "D:\\NAM BON\\web\\team_18_no_3\\.task10-worktree\\frontend\\src\\tests\\audit\\run_task10_targeted.py"
+    ],
+    "exit_code": 1,
+    "executed_at": "2026-12-26T14:56:43.821196+00:00"
+  },
+  {
+    "name": "final-whitespace-after-staging",
+    "command": [
+      "C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "D:\\NAM BON\\web\\team_18_no_3\\.task10-worktree\\frontend\\src\\tests\\audit\\task10_whitespace.py",
+      "--repository",
+      "D:\\NAM BON\\web\\team_18_no_3\\.task10-worktree",
+      "--baseline",
+      "9e0a76d39cfda81a10f5ca521c2fa17292e85b9c"
+    ],
+    "exit_code": 0,
+    "executed_at": "2026-12-26T15:00:02.250268+00:00"
+  }
+]

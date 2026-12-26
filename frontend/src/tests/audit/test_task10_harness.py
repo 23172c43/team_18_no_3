@@ -108,10 +108,13 @@ class EvidenceControls(unittest.TestCase):
             verify(self.output)
 
     def test_unknown_result_status_rejected(self):
-        write_json(self.child/'http-results.json', [dict(id='synthetic',status='GREEN')])
-        self.assertEqual(self.collect(), 2)
-        with self.assertRaisesRegex(EvidenceError, 'identity/status'):
-            verify(self.output)
+        for index,status in enumerate(['GREEN', None, [], {}]):
+            with self.subTest(status=status):
+                self.output=self.root/('invalid-status-'+str(index))
+                write_json(self.child/'http-results.json', [dict(id='synthetic',status=status)])
+                self.assertEqual(self.collect(), 2)
+                with self.assertRaisesRegex(EvidenceError, 'identity/status'):
+                    verify(self.output)
 
     def test_missing_raw_suite_is_retained_as_incomplete(self):
         write_json(self.source/'summary.json', [r for r in self.raw if r['suite']!='units'])

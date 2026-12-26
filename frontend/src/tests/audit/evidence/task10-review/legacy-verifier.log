@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "test_cases": {
+    "PASS": 176,
+    "FAIL": 14,
+    "ERROR": 0,
+    "BLOCKED": 0,
+    "NOT_TESTED": 0
+  },
+  "product_verdict": "FAIL",
+  "duplicates_excluded": 3,
+  "required_suites": "PASS",
+  "completeness": "PASS",
+  "artifacts": 93,
+  "production_files": 78,
+  "technical_checks": 5,
+  "screenshots": 37,
+  "artifact_integrity": "PASS",
+  "known_secret_pattern_scan": "PASS",
+  "php_runtime": "PASS"
+}
