@@ -68,6 +68,9 @@ def main():
     tracked = git('ls-files').splitlines()
     production = [p for p in tracked if (p.startswith('final-api/') or p.startswith('frontend/'))
                   and '/tests/' not in p and not p.endswith('.md')]
+    changed = git('diff', '--name-only', 'origin/main', '--', *production)
+    if changed:
+        raise RuntimeError('Production differs from the verified origin/main baseline: ' + changed)
     manifest = {p: hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in production}
     (out/'production-manifest.json').write_text(json.dumps(manifest, indent=2), encoding='utf-8')
     (out/'baseline.json').write_text(json.dumps(dict(date=dt.datetime.now(dt.timezone.utc).isoformat(),
