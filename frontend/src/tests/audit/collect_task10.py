@@ -94,6 +94,11 @@ def main():
                 inventory.append(record)
             counts=collections.Counter(r['status'] for r in records if not(label=='postmerge-real' and r['id'] in duplicates))
             suite|={k:counts[k] for k in ['PASS','FAIL','BLOCKED','NOT_TESTED']}
+        elif re.search(r'Ran \d+ tests?',text):
+            names=re.findall(r'^(test_\S+) \(([^)]+)\) \.\.\.',text,re.M)
+            failed=set(re.findall(r'^(?:FAIL|ERROR): (test_\S+)',text,re.M))
+            for method,identity in names:
+                inventory.append(dict(id=identity,suite=label,status='FAIL' if method in failed else 'PASS',counted=True))
         summary.append(suite)
     # Read only named allowlisted files from each private environment.
     for label,private in children.items():
@@ -119,6 +124,17 @@ def main():
             inventory.extend(dict(id=r.get('id',r.get('name')),suite=label,status=r['status'],counted=True) for r in records)
     for name in ['baseline.json','production-manifest.json']:
         copy_text(source/name,name)
+    for name in ['dependency-versions.json']:
+        if (source/name).is_file(): copy_text(source/name,name)
+    for label,status,reason in [
+        ('smtp-delivery','BLOCKED','No authorized isolated SMTP environment; only MAIL_DRIVER=log exercised.'),
+        ('apache-upload-deployment','BLOCKED','Actual Apache GD configuration and upload handler security unavailable.'),
+        ('concurrent-core-writers','NOT_TESTED','Concurrent registration/activation/import races.'),
+        ('activity-delete-concurrency','NOT_TESTED','Concurrent activity deletion/reschedule interleavings.'),
+        ('admin-reset-concurrency-avatar-safety','NOT_TESTED','Concurrent admin reset requests and admin shared-avatar deletion.'),
+        ('report-chart-precision-snapshot','NOT_TESTED','Exact plotted tooltips above JS safe integer and concurrent report snapshots.'),
+        ('batch-races-avatar-safety','NOT_TESTED','Batch concurrent activation and shared/path-manipulated avatars.')]:
+        summary.append(dict(suite=label,**{k:int(k==status) for k in ['PASS','FAIL','BLOCKED','NOT_TESTED']},unit='coverage group',reason=reason))
     metadata=dict(collected_at=dt.datetime.now(dt.timezone.utc).isoformat(),
       run_directory=str(source),child_directories={k:str(v) for k,v in children.items()},
       harness_head=subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip(),

@@ -51,6 +51,10 @@ class Environment:
         self.sequence = 0
 
     def spawn(self, args, label, **kwargs):
+        if args[0] == self.php and '-S' in args:
+            uploads = self.root / 'uploads'
+            uploads.mkdir(exist_ok=True)
+            args = args[:1] + ['-d', f'upload_tmp_dir={uploads}'] + args[1:]
         log = open(self.root / f"{label}.log", "wb")
         self.handles.append(log)
         proc = subprocess.Popen(args, stdout=log, stderr=log,
