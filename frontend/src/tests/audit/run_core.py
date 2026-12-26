@@ -50,6 +50,16 @@ class CoreHTTP(unittest.TestCase):
         except urllib.error.HTTPError as error:
             response = error
         body = json.loads(response.read())
+        # TASK10 evidence: synthetic accounts only; omit secrets and token URLs.
+        def clean(value):
+            if isinstance(value, dict):
+                return {k: ('[REDACTED]' if any(x in k.lower() for x in ['password', 'token']) else clean(v)) for k, v in value.items()}
+            if isinstance(value, list): return [clean(v) for v in value]
+            return value
+        with (ENV.root / 'core-http.jsonl').open('a', encoding='utf-8') as log:
+            log.write(json.dumps(dict(test=self.id(), path=path, method=request.get_method(),
+                fields=clean(payload or {}), expected=status, actual=response.status,
+                response=clean(body)), ensure_ascii=False)+'\n')
         self.assertEqual(response.status, status, body)
         self.assertEqual(body['success'], status == 200)
         return body
