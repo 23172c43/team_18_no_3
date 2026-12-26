@@ -4,7 +4,6 @@ Usage: python collect_task10.py TEMP/crm_task10_RUN [--destination PATH]
 An existing destination is rejected to preserve previous evidence.
 """
 import argparse
-import collections
 import datetime as dt
 import hashlib
 import json
@@ -12,6 +11,9 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+from task10_evidence import (CHECKS, CORE_RESULTS, RAW_SUITES, EvidenceError,
+                             case_counts, failure_status, inventory_rows, log_cases,
+                             read_json, result_cases)
 
 ROOT=Path(__file__).resolve().parents[4]
 HERE=Path(__file__).resolve().parent
@@ -30,33 +32,9 @@ def sanitize(value):
     return value
 
 
-def tap_cases(text):
-    """Count leaf tests; Node parent wrappers are not independent test cases."""
-    stack=[]
-    cases=[]
-    for line in text.splitlines():
-        start=re.match(r'^(\s*)# Subtest: (.*)',line)
-        if start:
-            level=len(start[1])
-            if stack and level>stack[-1]['level']: stack[-1]['parent']=True
-            stack.append(dict(level=level,name=start[2],parent=False))
-        result=re.match(r'^(\s*)(not ok|ok) \d+ - (.*)',line)
-        if result:
-            level=len(result[1])
-            if stack and stack[-1]['level']==level:
-                frame=stack.pop()
-                if not frame['parent']:
-                    cases.append(dict(id=frame['name'],status='PASS' if result[2]=='ok' else 'FAIL'))
-    return cases
-
-
-def main():
-    parser=argparse.ArgumentParser()
-    parser.add_argument('artifacts',type=Path)
-    parser.add_argument('--destination',type=Path,default=HERE/'evidence/task10')
-    args=parser.parse_args()
-    source=args.artifacts.resolve()
-    destination=args.destination.resolve()
+def collect(source, destination):
+    """Return 0 for complete collection (including product FAIL), 2 if incomplete."""
+    source, destination = Path(source).resolve(), Path(destination).resolve()
     if destination.exists(): raise SystemExit('Destination exists; choose a new directory. Historical evidence is immutable.')
     destination.mkdir(parents=True)
     # Match TASK09's scoped convention: preserve captured bytes under autocrlf.
@@ -64,43 +42,71 @@ def main():
 
     def copy_text(path,target):
         text=path.read_text(encoding='utf-8',errors='replace')
-        if path.suffix in ['.json','.jsonl']:
-            if path.suffix=='.json': text=json.dumps(sanitize(json.loads(text)),ensure_ascii=False,indent=2)
-            else: text='\n'.join(json.dumps(sanitize(json.loads(line)),ensure_ascii=False) for line in text.splitlines() if line)+'\n'
-        else: text=sanitize(text)
+        try:
+            if path.suffix == '.json': text=json.dumps(sanitize(json.loads(text)),ensure_ascii=False,indent=2)
+            elif path.suffix == '.jsonl': text='\n'.join(json.dumps(sanitize(json.loads(line)),ensure_ascii=False) for line in text.splitlines() if line)+'\n'
+            else: text=sanitize(text)
+        except ValueError:
+            # Preserve malformed evidence and report incomplete execution below.
+            text=sanitize(text)
         (destination/target).parent.mkdir(parents=True,exist_ok=True)
         (destination/target).write_text(text,encoding='utf-8')
 
     summary=[]
     inventory=[]
-    raw=json.loads((source/'summary.json').read_text())
+    issues=[]
+    try:
+        raw=read_json(source/'summary.json')
+        if not isinstance(raw,list) or any(not isinstance(r,dict) for r in raw):
+            raise EvidenceError('Raw summary must be a list of suite records')
+    except EvidenceError as error:
+        raw=[]
+        issues.append(str(error))
+    raw_by_suite={}
+    for row in raw:
+        label=row.get('suite')
+        if label in raw_by_suite or label not in RAW_SUITES:
+            issues.append(f'Duplicate or unknown raw suite: {label}')
+        else:
+            raw_by_suite[label]=row
     children={}
-    for suite in raw:
-        label=suite['suite']
+    for label in RAW_SUITES:
+        original=raw_by_suite.get(label)
+        suite=dict(suite=label,unit='check' if label in CHECKS else 'test cases',
+                   exit_code=None if original is None else original.get('exit_code'),
+                   raw_result=sanitize(original),execution_status='COMPLETE',reason='',
+                   **case_counts([]))
+        text=''
         path=source/(label+'.log')
-        copy_text(path,'logs/'+path.name)
-        text=path.read_text(encoding='utf-8',errors='replace')
+        if path.is_file():
+            copy_text(path,'logs/'+path.name)
+            text=path.read_text(encoding='utf-8',errors='replace')
+        if original is None or type(suite['exit_code']) is not int or not path.is_file():
+            suite['execution_status']=failure_status(original or {},text)
+            suite['reason']=f'Missing raw execution result, exit code or mandatory log: {label}'
+            issues.append(suite['reason'])
         for match in re.findall(r'(?:ARTIFACTS:|[Aa]rtifacts:)\s*([^\r\n]+)',text):
             candidate=Path(match.strip())
             if candidate.is_dir(): children[label]=candidate
-        if label=='core-acceptance': continue
-        records=tap_cases(text)
-        if records:
-            # These three repeated scenarios are already counted by Core acceptance.
-            duplicates={'Customers API accepts boolean and numeric need_contact after PR 8',
-              'REGRESSION: Dashboard to Customers must load filtered records without 422',
-              'REGRESSION: login return preserves customer_id and selects the owned customer'}
-            for record in records:
-                record['suite']=label
-                record['counted']=not (label=='postmerge-real' and record['id'] in duplicates)
-                inventory.append(record)
-            counts=collections.Counter(r['status'] for r in records if not(label=='postmerge-real' and r['id'] in duplicates))
-            suite|={k:counts[k] for k in ['PASS','FAIL','BLOCKED','NOT_TESTED']}
-        elif re.search(r'Ran \d+ tests?',text):
-            names=re.findall(r'^(test_\S+) \(([^)]+)\) \.\.\.',text,re.M)
-            failed=set(re.findall(r'^(?:FAIL|ERROR): (test_\S+)',text,re.M))
-            for method,identity in names:
-                inventory.append(dict(id=identity,suite=label,status='FAIL' if method in failed else 'PASS',counted=True))
+        if label=='core-acceptance':
+            suite['unit']='suite execution'
+        elif label in CHECKS:
+            if type(suite['exit_code']) is int:
+                suite['PASS']=int(suite['exit_code']==0)
+                suite['FAIL']=int(suite['exit_code']!=0)
+        else:
+            try:
+                records=inventory_rows(label,log_cases(text))
+                inventory.extend(records)
+                suite.update(case_counts(records))
+                if suite['exit_code'] not in (0,None) and not any(r['status'] in {'FAIL','ERROR'} for r in records):
+                    raise EvidenceError(f'Nonzero process exit without failing cases: {label}')
+                if suite['exit_code']==0 and any(r['status'] in {'FAIL','ERROR'} for r in records):
+                    raise EvidenceError(f'Zero process exit with failing cases: {label}')
+            except EvidenceError as error:
+                suite['execution_status']=failure_status(original or {},text)
+                suite['reason']=str(error)
+                issues.append(f'{label}: {error}')
         summary.append(suite)
     # Read only named allowlisted files from each private environment.
     for label,private in children.items():
@@ -117,15 +123,47 @@ def main():
             target.parent.mkdir(parents=True,exist_ok=True)
             shutil.copy2(path,target)
     acceptance=children.get('core-acceptance')
-    if acceptance:
-        for label,name in [('core-http-sql','http-results.json'),('core-browser-real','browser-results.json'),
-                           ('admin-browser-real','admin-browser-results.json')]:
-            records=json.loads((acceptance/name).read_text(encoding='utf-8'))
-            counts=collections.Counter(r['status'] for r in records)
-            summary.append(dict(suite=label,**{k:counts[k] for k in ['PASS','FAIL','BLOCKED','NOT_TESTED']}))
-            inventory.extend(dict(id=r.get('id',r.get('name')),suite=label,status=r['status'],counted=True) for r in records)
+    parent=next(row for row in summary if row['suite']=='core-acceptance')
+    for label,name in CORE_RESULTS.items():
+        suite=dict(suite=label,unit='test cases',execution_status='COMPLETE',reason='',**case_counts([]))
+        try:
+            if acceptance is None:
+                raise EvidenceError('Missing core-acceptance child artifact directory')
+            records=inventory_rows(label,result_cases(acceptance/name))
+            inventory.extend(records)
+            suite.update(case_counts(records))
+            if any(r['status'] in {'BLOCKED','NOT_TESTED'} for r in records):
+                raise EvidenceError('Mandatory results contain unexecuted cases')
+        except EvidenceError as error:
+            suite['execution_status']=failure_status(raw_by_suite.get('core-acceptance',{}),
+                (source/'core-acceptance.log').read_text(errors='replace') if (source/'core-acceptance.log').is_file() else '')
+            suite['reason']=str(error)
+            parent['execution_status']=suite['execution_status']
+            parent['reason']+='; '+str(error)
+            issues.append(f'{label}: {error}')
+        summary.append(suite)
+    core_records=[r for r in inventory if r['suite'] in CORE_RESULTS]
+    if parent['execution_status']=='COMPLETE':
+        core_failed=any(r['status'] in {'FAIL','ERROR'} for r in core_records)
+        if (parent['exit_code']==0 and core_failed) or (parent['exit_code'] not in (0,None) and not core_failed):
+            parent['execution_status']='ERROR'
+            parent['reason']='Core process exit disagrees with completed case results'
+            issues.append(parent['reason'])
+    baseline=None
     for name in ['baseline.json','production-manifest.json']:
-        copy_text(source/name,name)
+        if (source/name).is_file():
+            copy_text(source/name,name)
+            try:
+                value=read_json(source/name)
+                if not isinstance(value,dict) or not value:
+                    raise EvidenceError('Expected nonempty provenance object: '+name)
+                if name=='baseline.json':
+                    if not isinstance(value.get('main'),str) or not re.fullmatch(r'[a-f0-9]{40}',value['main']):
+                        raise EvidenceError('Invalid captured baseline SHA')
+                    baseline=value['main']
+            except EvidenceError as error:
+                issues.append(str(error))
+        else: issues.append('Missing mandatory provenance artifact: '+name)
     for name in ['dependency-versions.json']:
         if (source/name).is_file(): copy_text(source/name,name)
     for label,status,reason in [
@@ -137,7 +175,8 @@ def main():
         ('report-chart-precision-snapshot','NOT_TESTED','Exact plotted tooltips above JS safe integer and concurrent report snapshots.'),
         ('batch-races-avatar-safety','NOT_TESTED','Batch concurrent activation and shared/path-manipulated avatars.')]:
         summary.append(dict(suite=label,**{k:int(k==status) for k in ['PASS','FAIL','BLOCKED','NOT_TESTED']},unit='coverage group',reason=reason))
-    metadata=dict(collected_at=dt.datetime.now(dt.timezone.utc).isoformat(),
+    metadata=dict(schema_version=2,collection_status='INCOMPLETE' if issues else 'COMPLETE',
+      execution_issues=issues,collected_at=dt.datetime.now(dt.timezone.utc).isoformat(),
       run_directory=str(source),child_directories={k:str(v) for k,v in children.items()},
       harness_head=subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip(),
       counts='Cases are leaf tests, SQL assertions are not added; 3 duplicate postmerge scenarios excluded.',
@@ -153,18 +192,32 @@ def main():
         style[name]=dict(lines=len(lines),max_line_length=max(map(len,lines)),
                         lines_over_240=[i+1 for i,line in enumerate(lines) if len(line)>240])
     style['admin_repeated_select_count']=(ROOT/'final-api/api/admin/users.php').read_text().count('SELECT u.id,u.email,u.name')
+    counts=case_counts(inventory)
+    metadata['product_verdict']='FAIL' if counts['FAIL'] or counts['ERROR'] else (
+        'BLOCKED' if issues or counts['BLOCKED'] or counts['NOT_TESTED'] or any(s['FAIL'] for s in summary if s['suite'] in CHECKS) else 'PASS')
     for name,value in [('summary.json',summary),('test-inventory.json',inventory),('collection.json',metadata),
+                       ('raw-suite-results.json',sanitize(raw)),
                        ('php-runtime.json',diagnostics),('maintainability.json',style)]:
         (destination/name).write_text(json.dumps(value,ensure_ascii=False,indent=2),encoding='utf-8')
-    diff=subprocess.check_output(['git','-C',str(ROOT),'diff','--binary','origin/main','--',
+    diff=subprocess.check_output(['git','-C',str(ROOT),'diff','--binary',baseline,'--',
        'frontend/src/tests','final-api/api/orders/tests','final-api/api/user/tests','final-api/sql/tests',
-       ':(exclude)frontend/src/tests/audit/evidence/**', ':(exclude)**/*.md'])
+       ':(exclude)frontend/src/tests/audit/evidence/**', ':(exclude)**/*.md'],stderr=subprocess.PIPE) if baseline else b''
     (destination/'harness.diff').write_bytes(diff)
     manifest={str(p.relative_to(destination)).replace('\\','/'):hashlib.sha256(p.read_bytes()).hexdigest()
               for p in destination.rglob('*') if p.is_file()}
     (destination/'manifest.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')
     print(json.dumps(summary,indent=2))
     print('Evidence:',destination)
+    print('Collection:',metadata['collection_status'],'Product:',metadata['product_verdict'])
+    return 2 if issues else 0
 
 
-if __name__=='__main__': main()
+def main():
+    parser=argparse.ArgumentParser(description='Exit 0: complete capture, 2: incomplete; product FAIL is preserved separately.')
+    parser.add_argument('artifacts',type=Path)
+    parser.add_argument('--destination',type=Path,default=HERE/'evidence/task10')
+    args=parser.parse_args()
+    return collect(args.artifacts,args.destination)
+
+
+if __name__=='__main__': raise SystemExit(main())
