@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "url": "https://github.com/23172c43/team_18_no_3/issues/6#issuecomment-7701099937",
+      "body": "Mình đã hoàn thành TASK 08 và cập nhật PR #7 lên HEAD `e2db7b1`.\n\nĐã tích hợp Core mới trên main và chạy lại kiểm thử. Build, unit, Orders, Dashboard, Profile và 7 ca HTTP/SQL Core mới đều PASS.\n\nHai regression vẫn FAIL:\n- @doanminhkhue25: `need_contact=true` gây HTTP 422.\n- @23172c43: đăng nhập lại làm mất query `customer_id`.\n\nCác vấn đề helper, GD/Apache và kiểu tiền Report vẫn cần phối hợp theo Issue #6.\n\nBáo cáo: https://github.com/23172c43/team_18_no_3/blob/fix/member3-postmerge-tests/frontend/src/tests/audit/TASK08.md\n\nPR #7 hiện vẫn Draft, chưa đề nghị merge cho đến khi xử lý các lỗi chặn và kiểm thử lại.",
+      "user": {
+        "login": "thao-181",
+        "name": "thao-181",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/166579271?v=4",
+        "id": 166579271
+      },
+      "id": 7701099937,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": "2026-12-14T13:49:11Z",
+      "updated_at": "2026-12-14T13:49:11Z",
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<p dir=\"auto\">Mình đã hoàn thành TASK 08 và cập nhật PR <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6983824292\" data-permission-text=\"Title is private\" data-url=\"https://github.com/23172c43/team_18_no_3/issues/7\" data-hovercard-type=\"pull_request\" data-hovercard-url=\"/23172c43/team_18_no_3/pull/7/hovercard\" href=\"https://github.com/23172c43/team_18_no_3/pull/7\">#7</a> lên HEAD <code class=\"notranslate\">e2db7b1</code>.</p>\n<p dir=\"auto\">Đã tích hợp Core mới trên main và chạy lại kiểm thử. Build, unit, Orders, Dashboard, Profile và 7 ca HTTP/SQL Core mới đều PASS.</p>\n<p dir=\"auto\">Hai regression vẫn FAIL:</p>\n<ul dir=\"auto\">\n<li><a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/doanminhkhue25/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/doanminhkhue25\">@doanminhkhue25</a>: <code class=\"notranslate\">need_contact=true</code> gây HTTP 422.</li>\n<li><a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/23172c43/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/23172c43\">@23172c43</a>: đăng nhập lại làm mất query <code class=\"notranslate\">customer_id</code>.</li>\n</ul>\n<p dir=\"auto\">Các vấn đề helper, GD/Apache và kiểu tiền Report vẫn cần phối hợp theo Issue <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6983655629\" data-permission-text=\"Title is private\" data-url=\"https://github.com/23172c43/team_18_no_3/issues/6\" data-hovercard-type=\"issue\" data-hovercard-url=\"/23172c43/team_18_no_3/issues/6/hovercard\" href=\"https://github.com/23172c43/team_18_no_3/issues/6\">#6</a>.</p>\n<p dir=\"auto\">Báo cáo: <a href=\"https://github.com/23172c43/team_18_no_3/blob/fix/member3-postmerge-tests/frontend/src/tests/audit/TASK08.md\">https://github.com/23172c43/team_18_no_3/blob/fix/member3-postmerge-tests/frontend/src/tests/audit/TASK08.md</a></p>\n<p dir=\"auto\">PR <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6983824292\" data-permission-text=\"Title is private\" data-url=\"https://github.com/23172c43/team_18_no_3/issues/7\" data-hovercard-type=\"pull_request\" data-hovercard-url=\"/23172c43/team_18_no_3/pull/7/hovercard\" href=\"https://github.com/23172c43/team_18_no_3/pull/7\">#7</a> hiện vẫn Draft, chưa đề nghị merge cho đến khi xử lý các lỗi chặn và kiểm thử lại.</p>"
+    },
+    {
+      "url": "https://github.com/23172c43/team_18_no_3/issues/6#issuecomment-7737459788",
+      "body": "Mình đã hoàn thành TASK 09 – kiểm thử E2E Core mới trên main `0b80d091`.\n\n**Kết quả: 63 PASS, 7 FAIL, 1 BLOCKED (SMTP).** Có 5 lỗi ứng dụng được xác nhận.\n\n**@23172c43 – Nhóm trưởng:**\n- P1: Đăng ký chấp nhận file GIF có nội dung PHP nối thêm. Kiểm thử chưa xác nhận thực thi mã, nhưng file gốc đang được lưu mà không mã hóa lại như Profile.\n- P1: Trang xác nhận đăng ký hiển thị mật khẩu và mật khẩu nhập lại dưới dạng văn bản rõ.\n- P2: Đăng nhập lại làm mất query `customer_id`.\n- P2: Report tràn ngang trên màn hình 375px và 320px.\n\n**@doanminhkhue25 – Thành viên 2:**\n- P1: Customers vẫn gửi `need_contact=true/false`, API trả 422, khiến danh sách Customers lỗi kể cả sau khi import CSV thành công.\n\nMình đã giữ nguyên các assertion FAIL, không sửa production code của thành viên khác.\n\nBáo cáo và bằng chứng:\nhttps://github.com/23172c43/team_18_no_3/blob/test/member3-core-e2e/frontend/src/tests/audit/TASK09.md\n\nNhờ mọi người ưu tiên xử lý lỗi P1. Sau khi có bản sửa, mình sẽ chạy lại E2E và kiểm thử hồi quy để hỗ trợ nghiệm thu.",
+      "user": {
+        "login": "thao-181",
+        "name": "thao-181",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/166579271?v=4",
+        "id": 166579271
+      },
+      "id": 7737459788,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": "2026-12-15T13:59:57Z",
+      "updated_at": "2026-12-15T13:59:57Z",
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<p dir=\"auto\">Mình đã hoàn thành TASK 09 – kiểm thử E2E Core mới trên main <code class=\"notranslate\">0b80d091</code>.</p>\n<p dir=\"auto\"><strong>Kết quả: 63 PASS, 7 FAIL, 1 BLOCKED (SMTP).</strong> Có 5 lỗi ứng dụng được xác nhận.</p>\n<p dir=\"auto\"><strong><a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/23172c43/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/23172c43\">@23172c43</a> – Nhóm trưởng:</strong></p>\n<ul dir=\"auto\">\n<li>P1: Đăng ký chấp nhận file GIF có nội dung PHP nối thêm. Kiểm thử chưa xác nhận thực thi mã, nhưng file gốc đang được lưu mà không mã hóa lại như Profile.</li>\n<li>P1: Trang xác nhận đăng ký hiển thị mật khẩu và mật khẩu nhập lại dưới dạng văn bản rõ.</li>\n<li>P2: Đăng nhập lại làm mất query <code class=\"notranslate\">customer_id</code>.</li>\n<li>P2: Report tràn ngang trên màn hình 375px và 320px.</li>\n</ul>\n<p dir=\"auto\"><strong><a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/doanminhkhue25/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/doanminhkhue25\">@doanminhkhue25</a> – Thành viên 2:</strong></p>\n<ul dir=\"auto\">\n<li>P1: Customers vẫn gửi <code class=\"notranslate\">need_contact=true/false</code>, API trả 422, khiến danh sách Customers lỗi kể cả sau khi import CSV thành công.</li>\n</ul>\n<p dir=\"auto\">Mình đã giữ nguyên các assertion FAIL, không sửa production code của thành viên khác.</p>\n<p dir=\"auto\">Báo cáo và bằng chứng:<br>\n<a href=\"https://github.com/23172c43/team_18_no_3/blob/test/member3-core-e2e/frontend/src/tests/audit/TASK09.md\">https://github.com/23172c43/team_18_no_3/blob/test/member3-core-e2e/frontend/src/tests/audit/TASK09.md</a></p>\n<p dir=\"auto\">Nhờ mọi người ưu tiên xử lý lỗi P1. Sau khi có bản sửa, mình sẽ chạy lại E2E và kiểm thử hồi quy để hỗ trợ nghiệm thu.</p>"
+    },
+    {
+      "url": "https://github.com/23172c43/team_18_no_3/issues/6#issuecomment-7738281619",
+      "body": "đã sửa:\nP1: PHP mặc định chưa bật GD, upload avatar hợp lệ trả 500; cần xác minh bảo mật thư mục upload trên Apache.\nP2: ProtectedRoute chưa giữ query string sau đăng nhập.\nP2: Header thiếu thời gian đăng nhập theo đặc tả.",
+      "user": {
+        "login": "23172c43",
+        "name": "23172c43",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/169478812?v=4",
+        "id": 169478812
+      },
+      "id": 7738281619,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": "2026-12-15T14:27:43Z",
+      "updated_at": "2026-12-15T14:27:43Z",
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<p dir=\"auto\">đã sửa:<br>\nP1: PHP mặc định chưa bật GD, upload avatar hợp lệ trả 500; cần xác minh bảo mật thư mục upload trên Apache.<br>\nP2: ProtectedRoute chưa giữ query string sau đăng nhập.<br>\nP2: Header thiếu thời gian đăng nhập theo đặc tả.</p>"
+    },
+    {
+      "url": "https://github.com/23172c43/team_18_no_3/issues/6#issuecomment-7740560465",
+      "body": "## Thành viên 2 – Đã xử lý các lỗi thuộc phạm vi phụ trách\n\nĐã sửa các lỗi tích hợp trên nhánh `fix/issue-6-member2`:\n\n- **P1 – `customers/save.php`:** sửa cú pháp khóa bản ghi thành `LIMIT 1 FOR UPDATE`.\n- **P1 – `need_contact`:** chuẩn hóa giá trị frontend/backend về `0/1`, đồng thời vẫn hỗ trợ giá trị boolean dạng chuỗi.\n- **P2 – `customers/activity.php`:** kiểm tra ngày không tồn tại bằng cách đối chiếu lại giá trị sau khi parse.\n- **P2 – `helpers.php`:** chặn sinh mã khách hàng/đơn hàng vượt quá số chữ số cho phép.\n- **P2 – `helpers.php`:** mật khẩu ngẫu nhiên luôn chứa ít nhất một chữ số.\n- **P3 – `customers/index.php`:** từ chối `page=0`.\n- Khi xóa activity, customer được khóa trong transaction để cập nhật `next_contact_at` an toàn hơn.\n\nĐã kiểm tra:\n\n- PHP lint: PASS.\n- `npm run build`: PASS.\n- `git diff --check`: PASS.\n",
+      "user": {
+        "login": "doanminhkhue25",
+        "name": "doanminhkhue25",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/230329151?v=4",
+        "id": 230329151
+      },
+      "id": 7740560465,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": "2026-12-15T15:41:55Z",
+      "updated_at": "2026-12-15T15:41:55Z",
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<h2 dir=\"auto\">Thành viên 2 – Đã xử lý các lỗi thuộc phạm vi phụ trách</h2>\n<p dir=\"auto\">Đã sửa các lỗi tích hợp trên nhánh <code class=\"notranslate\">fix/issue-6-member2</code>:</p>\n<ul dir=\"auto\">\n<li><strong>P1 – <code class=\"notranslate\">customers/save.php</code>:</strong> sửa cú pháp khóa bản ghi thành <code class=\"notranslate\">LIMIT 1 FOR UPDATE</code>.</li>\n<li><strong>P1 – <code class=\"notranslate\">need_contact</code>:</strong> chuẩn hóa giá trị frontend/backend về <code class=\"notranslate\">0/1</code>, đồng thời vẫn hỗ trợ giá trị boolean dạng chuỗi.</li>\n<li><strong>P2 – <code class=\"notranslate\">customers/activity.php</code>:</strong> kiểm tra ngày không tồn tại bằng cách đối chiếu lại giá trị sau khi parse.</li>\n<li><strong>P2 – <code class=\"notranslate\">helpers.php</code>:</strong> chặn sinh mã khách hàng/đơn hàng vượt quá số chữ số cho phép.</li>\n<li><strong>P2 – <code class=\"notranslate\">helpers.php</code>:</strong> mật khẩu ngẫu nhiên luôn chứa ít nhất một chữ số.</li>\n<li><strong>P3 – <code class=\"notranslate\">customers/index.php</code>:</strong> từ chối <code class=\"notranslate\">page=0</code>.</li>\n<li>Khi xóa activity, customer được khóa trong transaction để cập nhật <code class=\"notranslate\">next_contact_at</code> an toàn hơn.</li>\n</ul>\n<p dir=\"auto\">Đã kiểm tra:</p>\n<ul dir=\"auto\">\n<li>PHP lint: PASS.</li>\n<li><code class=\"notranslate\">npm run build</code>: PASS.</li>\n<li><code class=\"notranslate\">git diff --check</code>: PASS.</li>\n</ul>"
+    }
+  ],
+  "url": "https://github.com/23172c43/team_18_no_3/issues/6",
+  "title": "23172c43/team_18_no_3 Issue #6 comments",
+  "display_url": "https://github.com/23172c43/team_18_no_3/issues/6",
+  "display_title": "23172c43/team_18_no_3 Issue #6 comments"
+}
