@@ -61,6 +61,11 @@ test('Member 3 React foundation in Chromium', async (t) => {
           unpaid_order_count: 0, unpaid_amount: '0' }, customers: [], orders: [] },
       } });
       if (url.pathname === '/api/user/profile.php') return route.fulfill({ json: { success: true, message: '', data: identity } });
+      if (url.pathname === '/api/admin/users.php') return route.fulfill({ json: {
+        success: true, message: '', data: { items: [],
+          summary: { total: 0, active: 0, pending: 0, locked: 0, reset_requested: 0 },
+          pagination: { page: 1, page_size: 10, total: 0, total_pages: 1 } },
+      } });
       // Core pages now perform real reads on mount; route/layout fixtures model
       // those envelopes without claiming to exercise Core business behavior.
       if (url.pathname === '/api/user/activate.php') return route.fulfill({ json: {
@@ -216,7 +221,7 @@ test('Member 3 React foundation in Chromium', async (t) => {
       const page = await pageFor(admin);
       await visit(page, '/admin', 'Trang chủ Admin');
       assert.equal(await page.locator('.crm-nav a').count(), 2);
-      await page.getByRole('link', { name: 'Quản lý user', exact: true }).click();
+      await page.locator('.crm-nav').getByRole('link', { name: 'Quản lý user', exact: true }).click();
       await page.getByRole('heading', { name: 'Quản lý user', exact: true }).waitFor();
       assert.equal(await page.locator('.crm-nav a[aria-current="page"]').count(), 1);
       await page.locator('.crm-account summary').click();

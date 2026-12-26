@@ -28,12 +28,12 @@ async function login(page, password = 'DemoCrm2026') {
   await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click();
 }
 
-test('Customers API rejects need_contact=true with real 422; numeric 1 works', () => withPage(async (page) => {
+test('Customers API accepts boolean and numeric need_contact after PR 8', () => withPage(async (page) => {
   await login(page);
   await page.waitForURL('**/home');
-  const invalid = await page.request.get(base + '/api/customers/index.php?need_contact=true');
-  assert.equal(invalid.status(), 422);
-  assert.ok((await invalid.json()).errors.need_contact);
+  const compatible = await page.request.get(base + '/api/customers/index.php?need_contact=true');
+  assert.equal(compatible.status(), 200);
+  assert.ok((await compatible.json()).data.items.length > 0);
   const valid = await page.request.get(base + '/api/customers/index.php?need_contact=1');
   assert.equal(valid.status(), 200);
   assert.ok((await valid.json()).data.items.length > 0);
