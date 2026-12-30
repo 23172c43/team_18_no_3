@@ -80,6 +80,9 @@ body { margin: 0; }
 .crm-shell .btn.danger { color: #8A1F1F; border-color: #C45E5E; }
 .crm-shell .btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 16px; }
 .crm-shell .btns.l { justify-content: flex-start; }
+/* Thu nhỏ nút theo chiều dọc trên trang admin */
+.crm-shell .blk > .btns.l .btn { min-height: 30px; padding: 3px 12px; }
+.crm-shell .blk > .btns.l { margin-top: 8px; }
 .crm-shell .table-wrap { width: 100%; overflow-x: auto; }
 .crm-shell table.lst { width: 100%; border-collapse: collapse; font-size: 13px; }
 .crm-shell .lst th { background: var(--sky); color: #fff; text-align: left; padding: 8px 12px; font-weight: 600; white-space: nowrap; }
@@ -97,8 +100,9 @@ body { margin: 0; }
 .crm-shell .crm-alert-success { color: #1F6B3A; background: #EAF7EE; border-color: #A9D9B8; }
 .crm-shell .crm-alert-warning { color: #8A4B12; background: #FFF3E6; border-color: #F0C9A0; }
 .crm-shell .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
-.crm-shell .kpi { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; }
+.crm-shell .kpi { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 .crm-shell .kpi .v { font-size: 22px; font-weight: 700; }
+.crm-shell .kpi .lbl { font-size: 13px; color: var(--crm-muted); }
 .crm-shell .pg { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
 .crm-shell .nw { white-space: nowrap; }
 .crm-shell .center { text-align: center; }
